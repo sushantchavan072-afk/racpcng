@@ -4,7 +4,10 @@ import { Photo, EventList, Section, Cards, Stats, Testimonials, Faq, JoinBand, B
 import { imageExists } from '../lib/images';
 import { ArrowUpRight, Play, QuoteMark } from '../components/icons';
 
-export const metadata = { title: { absolute: `${club.name} | An invitation to serve, beautifully` } };
+export const metadata = {
+  title: { absolute: `${club.name} | An invitation to serve, beautifully` },
+  description: `${club.name} is a circle of students and young professionals in Pune who serve the city through Rotaract. ${club.district}.`,
+};
 export const revalidate = 3600; // re-check hourly so past events leave the Upcoming list
 
 export default function Home() {

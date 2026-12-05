@@ -2,7 +2,7 @@ import { sponsorTiers, waysToHelp, stats, PERSON_FIELDS } from '../../data/club'
 import { PageHero, Section, Cards, Stats, ButtonLink } from '../../components/site';
 import Form from '../../components/form';
 
-export const metadata = { title: 'Sponsorship' };
+export const metadata = { title: 'Sponsorship', description: 'Partner with the club on a project, an avenue or the whole year, and see exactly where your support goes.' };
 
 export default function Sponsorship() {
   return (

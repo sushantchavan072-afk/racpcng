@@ -2,7 +2,7 @@ import { avenues, joinCommitments, faqGroups, PERSON_FIELDS } from '../../data/c
 import { PageHero, Section, Cards, Faq } from '../../components/site';
 import Form from '../../components/form';
 
-export const metadata = { title: 'Join the club' };
+export const metadata = { title: 'Join the club', description: 'How to become a member of Rotaract Club of Pune Camp Next Gen: who can join, what we ask and how to apply.' };
 
 export default function Join() {
   return (

@@ -2,7 +2,7 @@ import { avenues, PERSON_FIELDS } from '../../data/club';
 import { PageHero } from '../../components/site';
 import Form from '../../components/form';
 
-export const metadata = { title: 'Board application' };
+export const metadata = { title: 'Board application', description: "Apply to serve on the club’s board of directors for the coming Rotaract year." };
 
 export default function BodApplication() {
   return (

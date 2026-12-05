@@ -1,7 +1,7 @@
 import { district, districtGovernor, drr } from '../../data/rotary';
 import { PageHero, Section, Cards, Stats, LeaderMessage } from '../../components/site';
 
-export const metadata = { title: 'District 3131' };
+export const metadata = { title: 'District 3131', description: 'Rotaract District 3131: the district our club belongs to, its leadership and its theme for the year.' };
 
 export default function District() {
   return (

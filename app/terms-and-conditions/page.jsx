@@ -1,7 +1,7 @@
 import { club } from '../../data/club';
 import LegalPage from '../../components/legal';
 
-export const metadata = { title: 'Terms & conditions' };
+export const metadata = { title: 'Terms & conditions', description: "The terms that apply when you use this website or take part in the club’s events." };
 
 export default function Terms() {
   return (

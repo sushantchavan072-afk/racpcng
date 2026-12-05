@@ -37,6 +37,13 @@ export const club = {
 };
 
 /** Optional form backend (Formspree, Getform, Google Apps Script). When set, forms POST here instead of opening email. */
+/** The public address of the site, for sitemap, share links and structured data. */
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL
+  || (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`)
+  || 'http://localhost:3000'
+).replace(/\/$/, '');
+
 export const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT || '';
 
 export const NAV = [

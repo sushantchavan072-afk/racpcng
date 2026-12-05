@@ -1,7 +1,7 @@
 import { faqGroups } from '../../data/club';
 import { PageHero, Section, Faq } from '../../components/site';
 
-export const metadata = { title: 'FAQs' };
+export const metadata = { title: 'FAQs', description: 'Answers to common questions about joining, meetings, fees and service with the club.' };
 
 export default function Faqs() {
   return (

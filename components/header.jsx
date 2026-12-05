@@ -11,11 +11,13 @@ const SOCIAL = [
   ['instagram', 'Instagram', Instagram],
 ];
 
-export function Logo() {
+/** The official club lockup from Rotary's Brand Center when the club has added it, otherwise the star. */
+export function Logo({ hasClubLogo }) {
   return (
     <Link href="/" className="logo" aria-label={`${club.name}, home`}>
-      <Star />
-      <span>{club.logoLines[0]}<br />{club.logoLines[1]}</span>
+      {hasClubLogo
+        ? <img src="/images/logos/club-logo.svg" alt={club.name} className="logo__lockup" /> // eslint-disable-line @next/next/no-img-element
+        : <><Star /><span>{club.logoLines[0]}<br />{club.logoLines[1]}</span></>}
     </Link>
   );
 }
@@ -34,7 +36,7 @@ export function Socials() {
   );
 }
 
-export default function Header() {
+export default function Header({ hasClubLogo = false }) {
   const pathname = usePathname();
   // The menu remembers the page it was opened on, so moving to another page closes it.
   const [openOn, setOpenOn] = useState(null);
@@ -57,7 +59,7 @@ export default function Header() {
 
   return (
     <header className={`header${compact ? ' header--compact' : ''}${open ? ' is-open' : ''}`}>
-      <Logo />
+      <Logo hasClubLogo={hasClubLogo} />
       <button className="header__toggle" aria-expanded={open} aria-controls="site-nav" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
         <Menu open={open} />
       </button>

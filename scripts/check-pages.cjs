@@ -68,6 +68,7 @@ const CHECKS = [
       return bad.length ? bad.join(', ') : null;
     });
   } },
+  { name: 'meta-description', widths: [1440], run: (page) => page.evaluate(() => (document.querySelector('meta[name=description]')?.content.trim() ? null : 'no description')) },
 ];
 
 (async () => {

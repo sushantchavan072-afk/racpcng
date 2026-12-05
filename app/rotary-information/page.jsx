@@ -1,7 +1,7 @@
 import { rotary, riPresident } from '../../data/rotary';
 import { PageHero, Section, Cards, Stats, LeaderMessage } from '../../components/site';
 
-export const metadata = { title: 'Rotary International' };
+export const metadata = { title: 'Rotary International', description: "Rotary International: its vision, mission, the Four-Way Test and this year’s leadership messages." };
 
 export default function RotaryInfo() {
   return (

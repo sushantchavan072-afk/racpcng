@@ -1,7 +1,7 @@
 import { avenues } from '../../data/club';
 import { PageHero, Section, Cards } from '../../components/site';
 
-export const metadata = { title: 'Avenues of service' };
+export const metadata = { title: 'Avenues of service', description: 'The seven avenues of service through which the club works in Pune, from community service to public image.' };
 
 export default function Avenues() {
   return (

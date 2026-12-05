@@ -1,7 +1,7 @@
 import { club, coreMembers, boardOfDirectors, chairpersons } from '../../data/club';
 import { PageHero, Section, MemberGrid } from '../../components/site';
 
-export const metadata = { title: 'Our team' };
+export const metadata = { title: 'Our team', description: 'The board, directors and chairs who lead Rotaract Club of Pune Camp Next Gen this year.' };
 
 export default function Teams() {
   return (

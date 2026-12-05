@@ -1,7 +1,7 @@
 import { club, clubFacts, coreMembers, stats, values } from '../../data/club';
 import { PageHero, Photo, Section, Cards, Stats, MemberGrid, FamilyLogos, ButtonLink } from '../../components/site';
 
-export const metadata = { title: 'About' };
+export const metadata = { title: 'About', description: 'The story of Rotaract Club of Pune Camp Next Gen: who we are, what we stand for and how the club began.' };
 
 export default function About() {
   return (

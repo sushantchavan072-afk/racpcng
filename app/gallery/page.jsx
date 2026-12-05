@@ -1,7 +1,7 @@
 import { gallery } from '../../data/club';
 import { PageHero, Photo, Section } from '../../components/site';
 
-export const metadata = { title: 'Gallery' };
+export const metadata = { title: 'Gallery', description: "Photographs from the club’s service projects and fellowship evenings across Pune." };
 
 export default function Gallery() {
   return (

@@ -5,7 +5,7 @@ import { Socials } from '../../components/header';
 import { ArrowUpRight } from '../../components/icons';
 import Form from '../../components/form';
 
-export const metadata = { title: 'Contact' };
+export const metadata = { title: 'Contact', description: 'Write to Rotaract Club of Pune Camp Next Gen. Every message is read and answered by a member of the board.' };
 
 export default function Contact() {
   return (

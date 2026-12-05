@@ -3,7 +3,7 @@ import { postsNewestFirst, formatDate } from '../../data/club';
 import { PageHero, Photo, Section } from '../../components/site';
 import { ArrowUpRight } from '../../components/icons';
 
-export const metadata = { title: 'Stories' };
+export const metadata = { title: 'Stories', description: "Stories from the club’s journal: projects, people and the thinking behind our year of service." };
 
 export default function Blog() {
   return (

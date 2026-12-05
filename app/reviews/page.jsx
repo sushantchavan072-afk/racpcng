@@ -1,7 +1,7 @@
 import { PageHero, Section, Testimonials } from '../../components/site';
 import Form from '../../components/form';
 
-export const metadata = { title: 'Reviews' };
+export const metadata = { title: 'Reviews', description: 'What members, partners and volunteers say about working with the club.' };
 
 export default function Reviews() {
   return (

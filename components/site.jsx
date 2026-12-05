@@ -225,12 +225,14 @@ export function JoinBand() {
   );
 }
 
-export function Footer() {
+export function Footer({ hasClubLogo = false }) {
   return (
     <footer className="footer">
       <div className="footer__top">
         <div>
-          <p className="footer__name"><Star size={36} /> {club.name}</p>
+          {hasClubLogo
+            ? <img src="/images/logos/club-logo.svg" alt={club.name} className="footer__lockup" /> // eslint-disable-line @next/next/no-img-element
+            : <p className="footer__name"><Star size={36} /> {club.name}</p>}
           <p className="footer__muted">{club.district} · Sponsored by the {club.sponsor}</p>
         </div>
         <Socials />

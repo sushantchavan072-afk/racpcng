@@ -1,7 +1,7 @@
 import { club } from '../../data/club';
 import LegalPage from '../../components/legal';
 
-export const metadata = { title: 'Privacy policy' };
+export const metadata = { title: 'Privacy policy', description: 'How the club collects, uses and protects the information you share through this website.' };
 
 export default function Privacy() {
   return (
