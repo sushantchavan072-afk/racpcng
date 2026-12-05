@@ -67,6 +67,30 @@ const CHECKS = [
       return bad.length ? bad.join(', ') : null;
     });
   } },
+  { name: 'rows-rise-together', widths: [1440, 390], run: (page) => page.evaluate(() => {
+    // Items side by side must rise with the same delay, or for a moment they sit at different heights.
+    const rows = new Map();
+    for (const el of document.querySelectorAll('.rv.in')) {
+      const key = el.parentElement;
+      if (!rows.has(key)) rows.set(key, new Map());
+      const top = Math.round(el.offsetTop);
+      const seen = rows.get(key);
+      const i = el.style.getPropertyValue('--i');
+      if (seen.has(top) && seen.get(top).i !== i) return `<${el.tagName.toLowerCase()} class="${el.className}"> delay ${i}, its row-mate ${seen.get(top).i}`;
+      seen.set(top, { i });
+    }
+    return null;
+  }) },
+  { name: 'counters-land-exactly', widths: [1440], routes: ['/', '/rotary-information', '/district-3131'], run: async (page) => {
+    await page.waitForTimeout(1900);
+    return page.evaluate(async () => {
+      const html = new DOMParser().parseFromString(await (await fetch(location.href)).text(), 'text/html');
+      const want = [...html.querySelectorAll('.stats__item dd')].map((d) => d.textContent);
+      const got = [...document.querySelectorAll('.stats__item dd')].map((d) => d.textContent);
+      if (getComputedStyle(document.querySelector('.stats__item dd')).fontVariantNumeric.indexOf('tabular-nums') < 0) return 'counters are not tabular-nums (digits wobble while counting)';
+      return want.join() === got.join() ? null : `ended at ${got.join(' | ')}, want ${want.join(' | ')}`;
+    });
+  } },
   { name: 'meta-description', widths: [1440], run: (page) => page.evaluate(() => (document.querySelector('meta[name=description]')?.content.trim() ? null : 'no description')) },
   { name: 'no-sideways-scroll', widths: [320], run: (page) => page.evaluate(() => {
     if (document.documentElement.scrollWidth <= innerWidth) return null;

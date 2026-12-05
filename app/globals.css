@@ -427,12 +427,14 @@ body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not
 .index-list h2 { font-weight: 200; font-size: clamp(38px, 5.6vw, 84px); line-height: 1; letter-spacing: -.055em; transition: transform .5s var(--ease); }
 .index-list small { color: var(--cream); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .24em; }
 .index-list p { color: rgba(255, 255, 255, .7); font-size: 17px; max-width: 520px; }
-.index-list svg { width: 34px; height: 34px; justify-self: end; transition: transform .5s var(--ease); }
+.index-list__arrow { justify-self: end; display: block; transition: transform .5s var(--ease); }
+.index-list__icon { display: inline-block; margin-right: .35em; vertical-align: .08em; color: var(--cream); transition: color .4s var(--ease); }
+.index-list a:hover .index-list__icon { color: #9a6a32; }
 .index-list a:hover { background: var(--cream); color: var(--text); }
 .index-list a:hover small { color: #9a6a32; }
 .index-list a:hover p { color: #5c5651; }
 .index-list a:hover h2 { transform: translateX(14px); }
-.index-list a:hover svg { transform: rotate(45deg); }
+.index-list a:hover .index-list__arrow { transform: rotate(45deg); }
 @media (min-width: 900px) { .index-list a { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 40px; align-items: center; gap: 40px; } .index-list .index-list__meta { display: grid; gap: 10px; } }
 
 /* Teams: feature portraits, and a roster */
@@ -704,3 +706,14 @@ body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not
 .ctx.is-side .ctx-item { padding-right: 22px; }
 @media (prefers-reduced-motion: reduce) { .ctx, .ctx.is-leaving { animation: none; } .ctx-hl { transition: none; } }
 @media print { .ctx { display: none !important; } }
+
+/* Numbers that count or sit in columns use equal-width digits, so they never wobble or misalign. */
+.stats__item dd, .hero-stat b, .next-event__date, .event__date, .steps li::before, .avenue-facts dd, .post-list time, .theme__lines b { font-variant-numeric: tabular-nums lining-nums; }
+
+/* Animated line icons (components/icons.jsx Icon, from the 21st.dev Animated Icon set) */
+.card__icon { color: var(--cream); line-height: 0; }
+.contact-row li > [data-slot='animated-icon'] { color: #9a6a32; line-height: 0; }
+[data-slot='animated-icon'] { display: inline-flex; vertical-align: middle; }
+/* The icon set ships Tailwind utility classes; this site has no Tailwind, so its outline look is set here. */
+svg[data-slot='icon'] { width: 20px; height: 20px; flex: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; fill: none; overflow: visible; }
+.contact-row li > [data-slot='animated-icon'] { justify-self: start; }

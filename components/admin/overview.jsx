@@ -135,10 +135,10 @@ function ProjectsChart({ events, yearStart, label, month, onMonth }) {
       <svg className="adm-chart" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={`Projects each month: ${months.map(({ m }, i) => `${MONTHS[m]} ${counts[i]}`).join(', ')}`}>
         <defs>
           <linearGradient id={`${id}g`} x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
-            <stop offset="0" stopColor="#f4a261" /><stop offset=".45" stopColor="#e9c46a" /><stop offset="1" stopColor="#8bd17c" />
+            <stop offset="0" stopColor="#9a6a32" /><stop offset=".45" stopColor="#f0ae5c" /><stop offset="1" stopColor="#efe3c6" />
           </linearGradient>
           <linearGradient id={`${id}h`} x1="0" x2={W} y1="0" y2="0" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#8bd17c" /><stop offset=".35" stopColor="#f28b82" /><stop offset=".7" stopColor="#f6c453" /><stop offset="1" stopColor="#8bd17c" />
+            <stop offset="0" stopColor="#efe3c6" /><stop offset=".35" stopColor="#9a6a32" /><stop offset=".7" stopColor="#f0ae5c" /><stop offset="1" stopColor="#efe3c6" />
           </linearGradient>
           <pattern id={`${id}p`} width="4.6" height="10" patternUnits="userSpaceOnUse"><rect width="1.8" height="10" fill="#fff" /></pattern>
           <mask id={`${id}m`}><rect width={W} height={H} fill={`url(#${id}p)`} /></mask>

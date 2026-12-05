@@ -102,7 +102,7 @@ export const quote = {
 /* ---------------- Avenues of service (aims, focus areas and some initiatives: SAMPLE) ---------------- */
 // lead: the board role that directs the avenue (see data/content/team.json).
 export const avenues = [
-  { slug: 'community-service', name: 'Community Service', focus: 'Pune, first and always', lead: 'Community Service Director',
+  { slug: 'community-service', icon: 'heart', name: 'Community Service', focus: 'Pune, first and always', lead: 'Community Service Director',
     text: 'Health camps, school partnerships and restorations of shared spaces, conceived alongside the very people they serve.',
     intro: [
       'Community Service is the heart of the club. We begin every project by listening: to residents, teachers, doctors and the volunteers already at work in the neighbourhood.',
@@ -118,7 +118,7 @@ export const avenues = [
       { name: 'Urban Roots', body: 'A Miyawaki-method urban forest planted with NIBM Forest Volunteers, dense and native, grown to last.' },
       { name: 'Independence Day at Access Life', body: 'A day spent with children battling cancer and their parents, marking the nation’s freedom together.' },
     ] },
-  { slug: 'professional-development', name: 'Professional Development', focus: 'Mastery, shared', lead: 'Professional Assistance Officer',
+  { slug: 'professional-development', icon: 'briefcase', name: 'Professional Development', focus: 'Mastery, shared', lead: 'Professional Assistance Officer',
     text: 'Intimate masterclasses, mentorship and candid conversations with accomplished professionals.',
     intro: [
       'Professional Development brings members face to face with people who are very good at what they do, in rooms small enough for real questions.',
@@ -133,7 +133,7 @@ export const avenues = [
     signature: [
       { name: 'Rescue Ready', body: 'First aid and CPR training led by Dr. Dipali Mule, co-hosted with three Rotaract clubs of Pune.' },
     ] },
-  { slug: 'club-service', name: 'Club Service', focus: 'The art of belonging', lead: 'Club Service Director',
+  { slug: 'club-service', icon: 'users', name: 'Club Service', focus: 'The art of belonging', lead: 'Club Service Director',
     text: 'Fellowship evenings, inductions and the quiet stewardship that keeps a close-knit circle thriving.',
     intro: [
       'Club Service looks after the people who do the work. A member who feels at home stays, and a member who stays brings a friend.',
@@ -149,7 +149,7 @@ export const avenues = [
       { name: 'Club Awards', body: 'A getaway at Sorina Villa, Khadakwasla, with games, Mafia and awards for the members who carried the year.' },
       { name: 'Sunday Funday', body: 'An afternoon for prospects: twisted movie trailers, board drawing and live bingo.' },
     ] },
-  { slug: 'international-service', name: 'International Service', focus: 'A world of friends', lead: 'International Service Officer',
+  { slug: 'international-service', icon: 'send', name: 'International Service', focus: 'A world of friends', lead: 'International Service Officer',
     text: 'Twin-club exchanges and global Rotaract initiatives, thoughtfully adapted to what Pune can deliver with excellence.',
     intro: [
       'International Service connects the club with Rotaractors in other countries, through twin clubs, joint projects and letters that turn into friendships.',
@@ -164,7 +164,7 @@ export const avenues = [
     signature: [
       { name: 'Letters Across Borders', body: 'Pen-pal pairings between our members and a twin club, ending in a joint service day.' },
     ] },
-  { slug: 'public-relations', name: 'Public Relations', focus: 'Stories told with care', lead: 'Public Relations Officer',
+  { slug: 'public-relations', icon: 'message-circle', name: 'Public Relations', focus: 'Stories told with care', lead: 'Public Relations Officer',
     text: 'Every project chronicled with honesty and elegance, so partners and future members see our work as it truly is.',
     intro: [
       'Public Relations tells the club’s story outside the club: to the press, to partners and to the students who might join us next year.',
@@ -179,7 +179,7 @@ export const avenues = [
     signature: [
       { name: 'The Journal', body: 'The club’s own stories on this website, written by members after each project.' },
     ] },
-  { slug: 'dei', name: 'Diversity, Equity & Inclusion', focus: 'A seat for everyone', lead: 'DEI Director',
+  { slug: 'dei', icon: 'flower', name: 'Diversity, Equity & Inclusion', focus: 'A seat for everyone', lead: 'DEI Director',
     text: 'Ensuring every background in the city finds a warm welcome at our table.',
     intro: [
       'Diversity, Equity and Inclusion makes sure the club looks like Pune: every language, faith, ability and income at the same table.',
@@ -194,7 +194,7 @@ export const avenues = [
     signature: [
       { name: 'Open Table', body: 'A free monthly evening where members bring a friend who has never been to a Rotaract event.' },
     ] },
-  { slug: 'public-image', name: 'Public Image', focus: 'The signature', lead: 'Public Image Director',
+  { slug: 'public-image', icon: 'camera', name: 'Public Image', focus: 'The signature', lead: 'Public Image Director',
     text: 'A consistent, considered identity that lets the club’s work be recognised across the district.',
     intro: [
       'Public Image keeps the club looking like itself, in every poster, post, banner and badge.',

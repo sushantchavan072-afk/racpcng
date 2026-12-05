@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { club, ALL_PAGES, FAMILY_LOGOS, dateParts, upcomingEvents, reviews, allFaqs, coreMembers } from '../data/club';
-import { Star, ArrowUpRight, QuoteMark, Plus } from './icons';
+import { Star, ArrowUpRight, Icon, QuoteMark, Plus } from './icons';
 import { Socials } from './header';
 import { Avatar } from './avatar';
 import { imageExists } from '../lib/images';
@@ -69,6 +69,7 @@ export function Cards({ items, numbered = false }) {
       {items.map((c, i) => (
         <li key={c.title} className="card">
           {numbered && <span className="tile">{String(i + 1).padStart(2, '0')}</span>}
+          {c.icon && <span className="card__icon"><Icon name={c.icon} size={30} /></span>}
           <h3>{c.title}</h3>
           <p>{c.body}</p>
           {c.href && <Link href={c.href} className="link-arrow">{c.cta ?? 'Discover'} <ArrowUpRight /></Link>}

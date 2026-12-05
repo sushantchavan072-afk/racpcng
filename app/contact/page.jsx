@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { club, PERSON_FIELDS } from '../../data/club';
 import { PageHero, Section, Faq } from '../../components/site';
 import { Socials } from '../../components/header';
-import { ArrowUpRight } from '../../components/icons';
+import { ArrowUpRight, Icon } from '../../components/icons';
 import Form from '../../components/form';
 
 export const metadata = { title: 'Contact', description: 'Write to Rotaract Club of Pune Camp Next Gen. Every message is read and answered by a member of the board.' };
@@ -15,9 +15,9 @@ export default function Contact() {
       </PageHero>
       <Section tone="light">
         <ul className="contact-row">
-          <li><h2>General enquiries</h2><p>For questions about the club, membership, our gatherings or volunteering.</p><a href="#message" className="link-arrow">Write to us <ArrowUpRight /></a></li>
-          <li><h2>Patronage</h2><p>For schools, houses and organisations who wish to partner with the club.</p><Link href="/sponsorship" className="link-arrow">Explore patronage <ArrowUpRight /></Link></li>
-          <li><h2>Visit us</h2><p>We gather twice a month at {club.meetingPlace}.</p><a href={club.mapUrl} target="_blank" rel="noopener noreferrer" className="link-arrow">Open map <ArrowUpRight /></a></li>
+          <li><Icon name="at-sign" size={28} /><h2>General enquiries</h2><p>For questions about the club, membership, our gatherings or volunteering.</p><a href="#message" className="link-arrow">Write to us <ArrowUpRight /></a></li>
+          <li><Icon name="gem" size={28} /><h2>Patronage</h2><p>For schools, houses and organisations who wish to partner with the club.</p><Link href="/sponsorship" className="link-arrow">Explore patronage <ArrowUpRight /></Link></li>
+          <li><Icon name="pin" size={28} /><h2>Visit us</h2><p>We gather twice a month at {club.meetingPlace}.</p><a href={club.mapUrl} target="_blank" rel="noopener noreferrer" className="link-arrow">Open map <ArrowUpRight /></a></li>
         </ul>
       </Section>
       <section className="split split--top" id="message">

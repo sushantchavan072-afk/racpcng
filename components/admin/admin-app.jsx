@@ -4,7 +4,7 @@ import { useCallback, useDeferredValue, useEffect, useRef, useState } from 'reac
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import Image from 'next/image';
-import { FaAddressCard, FaArrowLeft, FaArrowUpRightFromSquare, FaCalendarDays, FaHouse, FaImages, FaIndianRupeeSign, FaQuoteLeft, FaRightFromBracket, FaUsers, FaRegEye, FaRegEyeSlash, FaArrowRightToBracket, FaArrowRight, FaCircleCheck, FaPenToSquare, FaArrowsRotate, FaTableColumns, FaPlus, FaAddressBook } from 'react-icons/fa6';
+import { FaArrowUpRightFromSquare, FaRightFromBracket, FaRegEye, FaRegEyeSlash, FaArrowRightToBracket, FaArrowRight, FaCircleCheck, FaPenToSquare, FaArrowsRotate, FaTableColumns } from 'react-icons/fa6';
 import EventsTab, { blankEvent } from './events';
 import TeamTab, { LISTS } from './team';
 import { GalleryTab, ReviewsTab, DetailsTab } from './more';
@@ -13,7 +13,7 @@ import FinanceTab, { rotaractYearOf, rupees } from './finance';
 import MembersTab from './members';
 import { Field, api, whenSaved } from './shared';
 import { tidyDraft } from './tidy';
-import { LuCalendarDays, LuContactRound, LuHouse, LuIdCard, LuImages, LuIndianRupee, LuQuote, LuUsers } from 'react-icons/lu';
+import { Icon } from '../icons';
 
 /**
  * The club's admin page (/admin): events, team, gallery, reviews and club details, without code.
@@ -24,18 +24,20 @@ import { LuCalendarDays, LuContactRound, LuHouse, LuIdCard, LuImages, LuIndianRu
 
 const KINDS = { events: 'Events', team: 'Team', gallery: 'Gallery', reviews: 'Reviews', site: 'Club details', finance: 'Finance' };
 const CONTENT = ['events', 'team', 'gallery', 'reviews', 'site']; // saved through /api/admin/content; finance has its own
+// Menu icons: the 21st.dev Animated Icon set (components/icons.jsx), moving when their button is hovered.
+const anim = (name) => function MenuIcon({ size = 16 }) { return <Icon name={name} size={size + 2} />; };
 const SECTIONS = [
-  ['overview', 'Overview', 'Home', FaHouse],
-  ['events', 'Events', 'Events', FaCalendarDays],
-  ['team', 'Team', 'Team', FaUsers],
-  ['members', 'Members', 'Members', FaAddressBook],
-  ['gallery', 'Gallery', 'Gallery', FaImages],
-  ['reviews', 'Reviews', 'Reviews', FaQuoteLeft],
-  ['finance', 'Finance', 'Finance', FaIndianRupeeSign],
-  ['site', 'Club details', 'Details', FaAddressCard],
+  ['overview', 'Overview', 'Home', anim('house')],
+  ['events', 'Events', 'Events', anim('calendar-days')],
+  ['team', 'Team', 'Team', anim('users')],
+  ['members', 'Members', 'Members', anim('user')],
+  ['gallery', 'Gallery', 'Gallery', anim('image')],
+  ['reviews', 'Reviews', 'Reviews', anim('message-square')],
+  ['finance', 'Finance', 'Finance', anim('wallet')],
+  ['site', 'Club details', 'Details', anim('settings')],
 ];
-// The phone navbar uses line icons (in the same order as SECTIONS).
-const DOCK_ICONS = { overview: LuHouse, events: LuCalendarDays, team: LuUsers, members: LuContactRound, gallery: LuImages, reviews: LuQuote, finance: LuIndianRupee, site: LuIdCard };
+// The phone navbar uses the same line icons (in the same order as SECTIONS).
+const DOCK_ICONS = Object.fromEntries(SECTIONS.map(([k, , , I]) => [k, I]));
 // The current section's name and icon take one of the club colours, a different one each time.
 const ACTIVE_HUES = ['#1c1918']; // the current section: ink, like the rest of the site
 const UPLOAD_BUDGET = 3.4 * 1024 * 1024; // base64 photo data per save (Vercel's request limit is 4.5 MB)
@@ -466,12 +468,12 @@ export default function AdminApp() {
           </nav>
           <span className="adm-side-label"><span className="adm-side-letter" aria-hidden="true">Q</span><span className="adm-side-text">Quick add</span></span>
           <div className="adm-side-nav">
-            <button type="button" className="adm-side-item" title="New event" onClick={addEvent}><FaPlus size={14} aria-hidden="true" /><span className="adm-side-text">New event</span></button>
-            <button type="button" className="adm-side-item" title="Income or expense" onClick={() => go('finance')}><FaIndianRupeeSign size={14} aria-hidden="true" /><span className="adm-side-text">Income or expense</span></button>
-            <a className="adm-side-item" href="/" target="_blank" rel="noreferrer" title="View website"><FaArrowUpRightFromSquare size={14} aria-hidden="true" /><span className="adm-side-text">View website</span></a>
+            <button type="button" className="adm-side-item" title="New event" onClick={addEvent}><Icon name="plus" size={16} /><span className="adm-side-text">New event</span></button>
+            <button type="button" className="adm-side-item" title="Income or expense" onClick={() => go('finance')}><Icon name="credit-card" size={16} /><span className="adm-side-text">Income or expense</span></button>
+            <a className="adm-side-item" href="/" target="_blank" rel="noreferrer" title="View website"><Icon name="external-link" size={16} /><span className="adm-side-text">View website</span></a>
           </div>
           <div className="adm-side-foot">
-            <button type="button" className="adm-side-item adm-side-signout" title="Sign out" onClick={signOut}><FaRightFromBracket size={16} aria-hidden="true" /><span className="adm-side-text">Sign out</span></button>
+            <button type="button" className="adm-side-item adm-side-signout" title="Sign out" onClick={signOut}><Icon name="log-out" size={18} /><span className="adm-side-text">Sign out</span></button>
           </div>
         </aside>
         <div className="adm-panel">

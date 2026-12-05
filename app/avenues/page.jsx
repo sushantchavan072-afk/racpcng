@@ -1,7 +1,7 @@
 import { avenues } from '../../data/club';
 import Link from 'next/link';
 import { PageHero, Section } from '../../components/site';
-import { ArrowUpRight } from '../../components/icons';
+import { ArrowUpRight, Icon } from '../../components/icons';
 
 export const metadata = { title: 'Avenues of service', description: 'The seven avenues of service through which the club works in Pune, from community service to public image.' };
 
@@ -13,9 +13,9 @@ export default function Avenues() {
         <nav className="index-list" aria-label="Avenues">
           {avenues.map((a) => (
             <Link key={a.slug} href={`/avenues/${a.slug}`}>
-              <h2>{a.name}</h2>
+              <h2><span className="index-list__icon"><Icon name={a.icon} size={36} /></span>{a.name}</h2>
               <span className="index-list__meta"><small>{a.focus}</small><p>{a.text}</p></span>
-              <ArrowUpRight />
+              <span className="index-list__arrow"><ArrowUpRight size={34} /></span>
             </Link>
           ))}
         </nav>
