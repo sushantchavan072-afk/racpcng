@@ -91,6 +91,20 @@ const CHECKS = [
       return want.join() === got.join() ? null : `ended at ${got.join(' | ')}, want ${want.join(' | ')}`;
     });
   } },
+  { name: 'smooth-animations', widths: [1440], routes: ['/'], run: (page) => page.evaluate(() => {
+    // Only transform and opacity animate on the compositor; blur, letter-spacing and box sizes are redrawn every frame.
+    const bad = [];
+    for (const sheet of document.styleSheets) {
+      let rules; try { rules = [...sheet.cssRules]; } catch { continue; }
+      const walk = (list) => list.forEach((r) => {
+        if (r.cssRules && !(r instanceof CSSKeyframesRule)) walk([...r.cssRules]);
+        if (r instanceof CSSKeyframesRule && /filter|letter-spacing|background-position|\b(width|height|top|left|margin|padding)\s*:/.test(r.cssText)) bad.push(r.name);
+      });
+      walk(rules);
+    }
+    if (document.documentElement.style.getPropertyValue('--mx')) bad.push('pointer writes --mx on <html> every move');
+    return bad.length ? [...new Set(bad)].join(', ') : null;
+  }) },
   { name: 'meta-description', widths: [1440], run: (page) => page.evaluate(() => (document.querySelector('meta[name=description]')?.content.trim() ? null : 'no description')) },
   { name: 'no-sideways-scroll', widths: [320], run: (page) => page.evaluate(() => {
     if (document.documentElement.scrollWidth <= innerWidth) return null;

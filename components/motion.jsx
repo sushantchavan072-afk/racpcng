@@ -1,6 +1,8 @@
 'use client';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
 
 // Everything that rises into view as you scroll. Items in the same row arrive together (never a step apart, which
 // reads as misaligned); rows that arrive together follow one another.
@@ -32,6 +34,25 @@ export function countUp(el) {
 
 export default function Motion() {
   const pathname = usePathname();
+  const admin = pathname.startsWith('/admin');
+  const lenisRef = useRef(null);
+
+  // Smooth, weighted scrolling for mouse wheels and trackpads. Touch screens keep their native scrolling; reduced
+  // motion and the Admin Portal (an app, with its own scrolling panels) keep the browser's.
+  useEffect(() => {
+    if (admin || matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const lenis = new Lenis({
+      autoRaf: true, lerp: 0.085, anchors: { offset: -90 },
+      prevent: (node) => Boolean(node.closest?.('.pill-select-list, .date-pop, .ctx, textarea, [data-lenis-prevent]')),
+    });
+    lenisRef.current = lenis;
+    return () => { lenis.destroy(); lenisRef.current = null; };
+  }, [admin]);
+
+  // A new page starts at the top (smooth scrolling would otherwise carry the old position across).
+  useEffect(() => {
+    if (!location.hash) lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+  }, [pathname]);
 
   // Scroll reveals and counters, re-armed on every page.
   useEffect(() => {
@@ -53,14 +74,14 @@ export default function Motion() {
     return () => io.disconnect();
   }, [pathname]);
 
-  // Pointer: the hero spotlight and cards that tilt toward it.
+  // Pointer: cards that tilt toward it, updated at most once a frame.
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce), (hover: none)').matches) return;
-    const root = document.documentElement;
-    let tilted = null;
-    const onMove = (e) => {
-      root.style.setProperty('--mx', `${e.clientX}px`);
-      root.style.setProperty('--my', `${e.clientY}px`);
+    let tilted = null, frame = 0, last = null;
+    const onMove = (e) => { last = e; if (!frame) frame = requestAnimationFrame(tilt); };
+    const tilt = () => {
+      frame = 0;
+      const e = last;
       const el = e.target.closest?.('.card, .quotes figure, .tiers > li, .contact-cards li, .post-card, .play');
       if (tilted && tilted !== el) { tilted.style.removeProperty('--rx'); tilted.style.removeProperty('--ry'); }
       tilted = el;
@@ -71,7 +92,7 @@ export default function Motion() {
       el.style.setProperty('--ry', `${(x - 0.5) * 12}deg`);
     };
     addEventListener('pointermove', onMove, { passive: true });
-    return () => removeEventListener('pointermove', onMove);
+    return () => { removeEventListener('pointermove', onMove); cancelAnimationFrame(frame); };
   }, []);
 
   return null;
