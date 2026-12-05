@@ -3,9 +3,9 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { club, NAV } from '../data/club';
+import { club, NAV, ALL_PAGES } from '../data/club';
 import { FaInstagram, FaFacebookF, FaLinkedinIn, FaYoutube } from 'react-icons/fa6';
-import { Menu } from './icons';
+import { Menu, Plus } from './icons';
 
 const SOCIAL = [
   ['instagram', 'Instagram', FaInstagram],
@@ -37,6 +37,35 @@ export function Socials() {
   );
 }
 
+/** Phones: a dark sheet with every page, in three groups that open one at a time. */
+function MobileMenu({ open, pathname, close }) {
+  const here = ALL_PAGES.findIndex(([, links]) => links.some(([, href]) => pathname.startsWith(href)));
+  const [picked, setPicked] = useState(null); // [pathname, group] the visitor opened by hand
+  const group = picked?.[0] === pathname ? picked[1] : here;
+  return (
+    <div className={`mnav${open ? ' is-open' : ''}`} id="site-nav" inert={!open} data-lenis-prevent>
+      <nav aria-label="All pages">
+        <Link className="mnav__home" href="/" onClick={close} aria-current={pathname === '/' ? 'page' : undefined}>Home</Link>
+        {ALL_PAGES.map(([title, links], i) => (
+          <div key={title} className={`mnav__group${group === i ? ' is-open' : ''}`}>
+            <button type="button" aria-expanded={group === i} aria-controls={`mnav-${i}`} onClick={() => setPicked([pathname, group === i ? -1 : i])}>
+              {title}<Plus size={20} />
+            </button>
+            <div className="mnav__drop" id={`mnav-${i}`}>
+              <ul>
+                {links.map(([label, href]) => (
+                  <li key={href}><Link href={href} onClick={close} aria-current={pathname.startsWith(href) ? 'page' : undefined}>{label}</Link></li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))}
+      </nav>
+      <Socials />
+    </div>
+  );
+}
+
 export default function Header() {
   const pathname = usePathname();
   // The menu remembers the page it was opened on, so moving to another page closes it.
@@ -47,7 +76,8 @@ export default function Header() {
     if (!open) return;
     const onKey = (e) => e.key === 'Escape' && setOpenOn(null);
     addEventListener('keydown', onKey);
-    return () => removeEventListener('keydown', onKey);
+    document.documentElement.classList.add('menu-open');
+    return () => { removeEventListener('keydown', onKey); document.documentElement.classList.remove('menu-open'); };
   }, [open]);
   // After the first screen, the header shrinks into a bar that stays at the top.
   const [compact, setCompact] = useState(false);
@@ -59,21 +89,24 @@ export default function Header() {
   }, []);
 
   return (
-    <header className={`header${compact ? ' header--compact' : ''}${open ? ' is-open' : ''}`}>
-      <Logo />
-      <button className="header__toggle" aria-expanded={open} aria-controls="site-nav" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
-        <Menu open={open} />
-      </button>
-      <div className="header__side" id="site-nav">
-        <Socials />
-        <nav aria-label="Main">
-          <ul>
-            {NAV.map((n) => (
-              <li key={n.href}><Link href={n.href} aria-current={pathname.startsWith(n.href) ? 'page' : undefined}>{n.label}</Link></li>
-            ))}
-          </ul>
-        </nav>
-      </div>
-    </header>
+    <>
+      <MobileMenu open={open} pathname={pathname} close={() => setOpenOn(null)} />
+      <header className={`header${compact ? ' header--compact' : ''}${open ? ' is-open' : ''}`}>
+        <Logo />
+        <button className="header__toggle" aria-expanded={open} aria-controls="site-nav" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
+          <Menu />
+        </button>
+        <div className="header__side">
+          <Socials />
+          <nav aria-label="Main">
+            <ul>
+              {NAV.map((n) => (
+                <li key={n.href}><Link href={n.href} aria-current={pathname.startsWith(n.href) ? 'page' : undefined}>{n.label}</Link></li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </header>
+    </>
   );
 }

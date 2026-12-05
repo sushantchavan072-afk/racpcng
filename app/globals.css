@@ -72,11 +72,38 @@ summary, button, .btn, .link-arrow, .header__side a, .faces, .socials a { -webki
 .header__side nav a:hover, .header__side nav a[aria-current] { color: var(--cream); }
 
 
-/* Phone menu: a dark sheet under the header bar */
-.header.is-open { position: fixed; inset: 0; background: var(--ink); flex-wrap: wrap; align-content: flex-start; }
-.header.is-open .header__side { display: flex; flex-direction: column; gap: 28px; width: 100%; margin-top: 56px; }
-.header.is-open nav ul { display: grid; gap: 18px; }
-.header.is-open nav a { font-size: 38px; letter-spacing: -.05em; }
+/* Phone menu: a dark sheet behind the header bar (components/header.jsx MobileMenu), every page in three dropdowns */
+.header.is-open { position: fixed; }
+html.menu-open { overflow: hidden; }
+.mnav { position: fixed; inset: 0; z-index: 19; display: flex; flex-direction: column; gap: 36px; overflow-y: auto; overscroll-behavior: contain;
+  padding: 112px var(--pad) calc(32px + env(safe-area-inset-bottom)); background: var(--ink); color: #fff;
+  visibility: hidden; opacity: 0; transform: translateY(-14px); transition: opacity .3s ease, transform .5s var(--ease), visibility 0s .5s; }
+.mnav.is-open { visibility: visible; opacity: 1; transform: none; transition: opacity .3s ease, transform .5s var(--ease), visibility 0s; }
+.mnav nav { display: grid; }
+.mnav nav > * { opacity: 0; transform: translateY(16px); transition: opacity .3s ease, transform .6s var(--ease); }
+.mnav.is-open nav > * { opacity: 1; transform: none; }
+.mnav.is-open nav > :nth-child(2) { transition-delay: .05s; }
+.mnav.is-open nav > :nth-child(3) { transition-delay: .1s; }
+.mnav.is-open nav > :nth-child(4) { transition-delay: .15s; }
+.mnav__home, .mnav__group > button { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 18px 0; border-bottom: 1px solid rgba(255, 255, 255, .12);
+  background: none; color: inherit; font: inherit; font-size: 30px; font-weight: 300; letter-spacing: -.045em; text-align: left; cursor: pointer; }
+.mnav__home[aria-current] { color: var(--cream); }
+.mnav__group > button svg { flex: none; transition: transform .45s var(--ease); }
+.mnav__group.is-open > button svg { transform: rotate(45deg); }
+.mnav__drop { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
+.mnav__group.is-open .mnav__drop { grid-template-rows: 1fr; }
+.mnav__drop ul { min-height: 0; overflow: hidden; }
+.mnav__drop li:first-child { padding-top: 8px; }
+.mnav__drop li:last-child { padding-bottom: 12px; }
+.mnav__drop a { display: block; padding: 9px 0; color: rgba(255, 255, 255, .72); font-size: 19px; letter-spacing: -.02em; transition: color .2s; }
+.mnav__drop a:hover, .mnav__drop a[aria-current] { color: var(--cream); }
+.mnav .socials { margin-top: auto; }
+/* The three bars fold into a cross */
+.burger path { transform-origin: 13px 13px; transition: transform .45s var(--ease), opacity .25s ease; }
+.header__toggle[aria-expanded='true'] .burger path:nth-child(1) { transform: rotate(45deg) translateY(8px); }
+.header__toggle[aria-expanded='true'] .burger path:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.header__toggle[aria-expanded='true'] .burger path:nth-child(3) { transform: rotate(-45deg) translateY(-8px); }
+@media (min-width: 900px) { .mnav { display: none; } }
 
 @media (min-width: 900px) {
   .header { padding: 34px var(--pad); }
@@ -90,7 +117,6 @@ summary, button, .btn, .link-arrow, .header__side a, .faces, .socials a { -webki
 .header--compact .logo { gap: 10px; font-size: 14px; }
 .header--compact .logo__wheel { width: 28px; height: 28px; }
 .header--compact .header__toggle { margin: 0 -8px 0 0; }
-.header--compact.is-open { height: auto; inset: 0; padding: 12px var(--pad); align-items: flex-start; }
 @media (min-width: 900px) {
   .header--compact .header__side { flex-direction: row; align-items: center; }
   .header--compact .socials { display: none; }
@@ -636,10 +662,6 @@ body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not
 .header__side nav a { position: relative; }
 .header__side nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease); }
 .header__side nav a:hover::after, .header__side nav a[aria-current]::after { transform: scaleX(1); transform-origin: left; }
-.header.is-open nav li { animation: menu-in .7s var(--ease) both; }
-.header.is-open nav li:nth-child(2) { animation-delay: .06s; } .header.is-open nav li:nth-child(3) { animation-delay: .12s; }
-.header.is-open nav li:nth-child(4) { animation-delay: .18s; } .header.is-open nav li:nth-child(5) { animation-delay: .24s; }
-@keyframes menu-in { from { opacity: 0; transform: translateX(-32px); } }
 
 /* Hero: the headline rises into place (transform and opacity only, so it stays on the GPU) */
 .hero { overflow: hidden; }
