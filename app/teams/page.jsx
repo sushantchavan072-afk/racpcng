@@ -6,10 +6,10 @@ export const metadata = { title: 'Our team' };
 export default function Teams() {
   return (
     <>
-      <PageHero eyebrow={`Rotaract year ${club.rotaractYear}`} title={<>The people <em>behind it</em></>} lead="A core team, a board with one director per avenue, and chairs who run our long-running projects." />
-      <Section tone="light" eyebrow="Core team" title="Leading the year"><MemberGrid members={coreMembers} bios /></Section>
-      <Section eyebrow="Board of directors" title="One for every avenue"><MemberGrid members={boardOfDirectors} /></Section>
-      <Section tone="light" eyebrow="Chairpersons" title="Keeping projects going"><MemberGrid members={chairpersons} /></Section>
+      <PageHero eyebrow={`Rotaract year ${club.rotaractYear}`} title={<>The <em>members</em></>} lead="A core team, a board with a director for every avenue, and chairs who steward our signature initiatives." />
+      <Section tone="light" eyebrow="The core team" title="Presiding over the year"><MemberGrid members={coreMembers} bios /></Section>
+      <Section eyebrow="Board of directors" title="A director for every avenue"><MemberGrid members={boardOfDirectors} /></Section>
+      <Section tone="light" eyebrow="Chairpersons" title="Stewards of our signature initiatives"><MemberGrid members={chairpersons} /></Section>
       <JoinBand />
     </>
   );

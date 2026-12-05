@@ -19,9 +19,9 @@ export default async function Avenue({ params }) {
   const own = events.filter((e) => e.avenue === a.name).sort((x, y) => y.date.localeCompare(x.date));
   return (
     <>
-      <PageHero eyebrow={a.focus} title={a.name} lead={a.text}><ButtonLink href="/avenues">All avenues</ButtonLink></PageHero>
+      <PageHero eyebrow={a.focus} title={a.name} lead={a.text}><ButtonLink href="/avenues">Every avenue</ButtonLink></PageHero>
       {leads.length > 0 && <Section tone="light" eyebrow="Led by" title="Avenue director"><MemberGrid members={leads} /></Section>}
-      <EventList events={own} title="Projects" empty="Projects for this avenue are being planned." />
+      <EventList events={own} title="Initiatives" empty="Projects for this avenue are being planned." />
       <JoinBand />
     </>
   );

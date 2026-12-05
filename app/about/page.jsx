@@ -6,11 +6,11 @@ export const metadata = { title: 'About' };
 export default function About() {
   return (
     <>
-      <PageHero eyebrow="About us" title={<>A family that <em>serves</em></>} lead={club.intro}>
-        <ButtonLink href="/events">See our work</ButtonLink>
+      <PageHero eyebrow="Our story" title={<>A circle of <em>quiet devotion</em></>} lead={club.intro}>
+        <ButtonLink href="/events">Discover our work</ButtonLink>
       </PageHero>
 
-      <Section tone="light" eyebrow="What we stand for" title="Three values, kept simple">
+      <Section tone="light" eyebrow="Our principles" title="Three principles, held dearly">
         <Cards items={values} />
       </Section>
 
@@ -23,20 +23,20 @@ export default function About() {
           <h2>A young club in the oldest part of the city</h2>
           <p>The club was chartered in {club.charteredOn} by a handful of friends who kept meeting at the same café in Camp and kept asking the same question: why do so few people our age know what Rotaract is?</p>
           <p>We plan around exams and office hours, keep meetings short, and put every new member on a project in their first month.</p>
-          <ButtonLink href="/join">Join the club</ButtonLink>
+          <ButtonLink href="/join">Request an invitation</ButtonLink>
         </div>
       </section>
 
-      <Section tone="light" eyebrow="Charter facts" title="The club on paper">
+      <Section tone="light" eyebrow="Charter facts" title="The particulars">
         <dl className="facts facts--light">{clubFacts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       </Section>
 
-      <Section eyebrow={`Rotaract year ${club.rotaractYear}`} title="Meet the core team">
+      <Section eyebrow={`Rotaract year ${club.rotaractYear}`} title="The core team">
         <MemberGrid members={coreMembers.slice(0, 4)} />
-        <ButtonLink href="/teams">Meet everyone</ButtonLink>
+        <ButtonLink href="/teams">Meet every member</ButtonLink>
       </Section>
 
-      <Section tone="light" eyebrow="The Rotary family" title="Rotary, Rotaract and Interact" lead="Every Rotaract club is sponsored by a Rotary club. Interact is the school-age wing.">
+      <Section tone="light" eyebrow="The Rotary family" title="Rotary, Rotaract and Interact" lead="Every Rotaract club is sponsored by a Rotary club; Interact welcomes the school years. One family, across generations.">
         <FamilyLogos />
       </Section>
 

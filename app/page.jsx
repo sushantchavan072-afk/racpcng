@@ -4,7 +4,7 @@ import { Photo, EventList, NextMeetingCard, Section, Cards, Stats, Testimonials,
 import { JoinFaces } from '../components/header';
 import { ArrowUpRight, Play, QuoteMark } from '../components/icons';
 
-export const metadata = { title: { absolute: `${club.name} | Take a step toward the change` } };
+export const metadata = { title: { absolute: `${club.name} | An invitation to serve, beautifully` } };
 export const revalidate = 3600; // re-check hourly so past events leave the Upcoming list
 
 export default function Home() {
@@ -41,22 +41,22 @@ export default function Home() {
 
       <EventList events={upcomingEvents()} />
 
-      <Section tone="light" eyebrow="Seven avenues" title={<>Find your way <em>to serve</em></>} lead={club.intro}>
+      <Section tone="light" eyebrow="Seven avenues" title={<>The many forms <em>of giving</em></>} lead={club.intro}>
         <Cards items={avenues.slice(0, 3).map((a) => ({ title: a.name, body: a.text, href: `/avenues/${a.slug}` }))} />
-        <ButtonLink href="/avenues" dark>See all avenues</ButtonLink>
+        <ButtonLink href="/avenues" dark>Explore every avenue</ButtonLink>
       </Section>
 
       <Stats stats={stats} />
 
-      <Section eyebrow="Get involved" title="Six ways to help">
+      <Section eyebrow="Take part" title="Six ways to take part">
         <Cards items={waysToHelp} />
       </Section>
 
-      <Section tone="light" eyebrow="Reviews" title="In their words">
+      <Section tone="light" eyebrow="Testimonials" title="Kind words">
         <Testimonials />
       </Section>
 
-      <Section eyebrow="FAQs" title="Questions, answered">
+      <Section eyebrow="FAQs" title="At your service">
         <Faq />
       </Section>
 

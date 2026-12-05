@@ -8,9 +8,9 @@ export default function Events() {
   const past = pastEvents();
   return (
     <>
-      <PageHero eyebrow="Events" title={<>Come as you <em>are</em></>} lead="Meetings, drives and fellowships. Everyone is welcome at their first one." />
+      <PageHero eyebrow="Calendar" title={<>The season <em>ahead</em></>} lead="Gatherings, initiatives and evenings of fellowship. Your first visit is always on us." />
       <EventList events={upcomingEvents()} />
-      {past.length > 0 && <EventList events={past} title="Past events" />}
+      {past.length > 0 && <EventList events={past} title="Seasons past" />}
       <JoinBand />
     </>
   );

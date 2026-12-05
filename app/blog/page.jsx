@@ -8,7 +8,7 @@ export const metadata = { title: 'Stories' };
 export default function Blog() {
   return (
     <>
-      <PageHero eyebrow="Stories" title={<>Notes from <em>the field</em></>} lead="What we did, what worked, what did not, and how to get involved." />
+      <PageHero eyebrow="Journal" title={<>The <em>journal</em></>} lead="Reflections, chronicles and the occasional confession, written by our members." />
       <Section tone="light">
         <ul className="posts">
           {postsNewestFirst.map((p) => (
@@ -18,7 +18,7 @@ export default function Blog() {
                 <p className="post-card__meta">{p.tag} · {formatDate(p.date)}</p>
                 <h2>{p.title}</h2>
                 <p>{p.excerpt}</p>
-                <span className="link-arrow">Read <ArrowUpRight /></span>
+                <span className="link-arrow">Read the piece <ArrowUpRight /></span>
               </Link>
             </li>
           ))}

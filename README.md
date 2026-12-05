@@ -2,6 +2,7 @@
 
 Built with Next.js, the same stack as the Khopoli club site.
 
+- **Voice:** refined and warm, never exclusive (membership stays open to anyone 18+). Accent words are set in Cormorant Garamond italic; labels in spaced capitals.
 - **Design:** dark, warm, editorial: a full-bleed photo hero with a light headline, a four-tile highlights strip (photo, quote, video, next meeting) and an "Upcoming" event list with date tiles. Font: Manrope.
 - **Content:** club content lives in **`data/club.js`**; district and Rotary facts in **`data/rotary.js`**. Everything marked `SAMPLE` (team, events, stories, reviews, contact details) is hypothetical: replace it before going live.
 - **Photos:** see `public/images/README.md`.

@@ -40,7 +40,7 @@ export function JoinFaces() {
   return (
     <div className="faces">
       {coreMembers.slice(0, 2).map((m) => <Avatar key={m.name} member={m} />)}
-      <Link href="/join" className="faces__plus" aria-label="Join the club"><Plus /></Link>
+      <Link href="/join" className="faces__plus" aria-label="Become a member"><Plus /></Link>
     </div>
   );
 }

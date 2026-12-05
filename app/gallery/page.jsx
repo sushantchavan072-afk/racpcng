@@ -6,7 +6,7 @@ export const metadata = { title: 'Gallery' };
 export default function Gallery() {
   return (
     <>
-      <PageHero eyebrow="Gallery" title={<>Moments that <em>stayed</em></>} lead="Photographs from our projects, fellowships and meetings." />
+      <PageHero eyebrow="Gallery" title={<>Moments, <em>kept</em></>} lead="A private album of our projects, fellowships and evenings together." />
       <Section tone="light">
         <ul className="gallery">
           {gallery.map((g) => (

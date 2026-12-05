@@ -57,7 +57,7 @@ export function Cards({ items, numbered = true }) {
           {numbered && <span className="tile">{String(i + 1).padStart(2, '0')}</span>}
           <h3>{c.title}</h3>
           <p>{c.body}</p>
-          {c.href && <Link href={c.href} className="link-arrow">{c.cta ?? 'Learn more'} <ArrowUpRight /></Link>}
+          {c.href && <Link href={c.href} className="link-arrow">{c.cta ?? 'Discover'} <ArrowUpRight /></Link>}
         </li>
       ))}
     </ol>
@@ -147,7 +147,7 @@ export function LeaderMessage({ leader }) {
         <p className="leader__role">{leader.role}</p>
         {leader.highlight && <blockquote>{leader.highlight}</blockquote>}
         <details>
-          <summary>Read the full message</summary>
+          <summary>Read the message in full</summary>
           <p>{leader.greeting}</p>
           {leader.message.map((p) => <p key={p}>{p}</p>)}
           <p className="leader__signoff">{leader.signoff.map((l) => <span key={l}>{l}</span>)}</p>
@@ -157,7 +157,7 @@ export function LeaderMessage({ leader }) {
   );
 }
 
-export function EventList({ events, title = 'Upcoming', empty = 'New dates are on the way. Follow us to hear first.' }) {
+export function EventList({ events, title = 'Upcoming', empty = 'The next season is being composed. Follow us to hear first.' }) {
   const [first, ...rest] = events;
   return (
     <section className="upcoming" aria-label={title}>
@@ -192,16 +192,16 @@ export function NextMeetingCard() {
   const when = next && dateParts(next.date);
   return (
     <div className="card-white">
-      <h2 className="card-white__title">{next ? next.title.split('|')[0].trim() : 'Weekly Club Meeting'}</h2>
+      <h2 className="card-white__title">{next ? next.title.split('|')[0].trim() : 'An evening with the club'}</h2>
       <p className="card-white__meta">{next ? `${when.month} ${when.day}${next.time ? `, ${next.time}` : ''}` : club.meetingPlace}</p>
-      <Link href={next ? `/events/${next.slug}` : '/events'} className="link-arrow">Learn more <ArrowUpRight /></Link>
+      <Link href={next ? `/events/${next.slug}` : '/events'} className="link-arrow">Discover <ArrowUpRight /></Link>
       <span className="card-white__star"><Star size={52} width={1.4} /></span>
     </div>
   );
 }
 
 /** A giant line of text that slides across forever. */
-export function Marquee({ words = ['Service above self', club.shortName, 'Take a step toward the change', club.district] }) {
+export function Marquee({ words = ['Service above self', club.shortName, 'An invitation to serve, beautifully', club.district] }) {
   const line = words.map((w) => <span key={w}>{w}<Star size={40} width={1.6} /></span>);
   return (
     <div className="marquee" aria-hidden="true">
@@ -215,10 +215,10 @@ export function JoinBand() {
   return (
     <Photo src="hero.jpg" className="join-band photo--hero">
       <div className="join-band__inner">
-        <h2 className="display">Together, we can <em>make a difference</em></h2>
+        <h2 className="display">Leave the world <em>more beautiful</em></h2>
         <div className="join-band__actions">
-          <ButtonLink href="/join">Join the club</ButtonLink>
-          <Link href="/sponsorship" className="glass btn btn--inline btn--glass">Sponsor a project <ArrowUpRight /></Link>
+          <ButtonLink href="/join">Request an invitation</ButtonLink>
+          <Link href="/sponsorship" className="glass btn btn--inline btn--glass">Become a patron <ArrowUpRight /></Link>
         </div>
       </div>
     </Photo>
@@ -243,7 +243,7 @@ export function Footer() {
           </div>
         ))}
         <div>
-          <p className="footer__muted">Write to us</p>
+          <p className="footer__muted">Correspondence</p>
           <ul>
             <li><a href={`mailto:${club.email}`}>{club.email}</a></li>
             <li><a href={club.mapUrl} target="_blank" rel="noopener noreferrer">{club.meetingPlace}</a></li>

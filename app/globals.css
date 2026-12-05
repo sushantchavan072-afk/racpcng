@@ -18,7 +18,8 @@ h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-em { font-style: normal; color: var(--cream); }
+/* Accent words: an italic serif against the light sans, the classic luxury pairing */
+em { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 500; font-size: 1.08em; letter-spacing: -.01em; color: var(--cream); }
 :focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
 .skip { position: absolute; left: -9999px; z-index: 100; }
 .skip:focus { left: 12px; top: 12px; background: var(--cream); color: var(--text); padding: 8px 12px; }
@@ -26,8 +27,8 @@ em { font-style: normal; color: var(--cream); }
 /* ---------- Type ---------- */
 .display { font-weight: 300; font-size: clamp(46px, 7.4vw, 104px); line-height: .98; letter-spacing: -.055em; }
 .display span { display: block; }
-.eyebrow { color: var(--cream); font-size: 15px; letter-spacing: .02em; margin-bottom: 18px; }
-.section-title { font-weight: 300; font-size: clamp(36px, 4.5vw, 56px); letter-spacing: -.045em; margin-bottom: 32px; }
+.eyebrow { color: var(--cream); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .32em; margin-bottom: 20px; }
+.section-title { font-weight: 300; font-size: clamp(36px, 4.5vw, 56px); line-height: 1.08; letter-spacing: -.045em; margin-bottom: 32px; }
 
 /* ---------- Buttons & links ---------- */
 .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 52px; padding: 0 28px;

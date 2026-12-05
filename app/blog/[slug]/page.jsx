@@ -26,7 +26,7 @@ export default async function Post({ params }) {
             : b.quote ? <blockquote key={i}>{b.quote}</blockquote>
             : b.list ? <ul key={i}>{b.list.map((li) => <li key={li}>{li}</li>)}</ul>
             : <p key={i}>{b.p}</p>)}
-          <ButtonLink href="/blog" dark>More stories</ButtonLink>
+          <ButtonLink href="/blog" dark>Continue reading</ButtonLink>
         </article>
       </Section>
       <JoinBand />

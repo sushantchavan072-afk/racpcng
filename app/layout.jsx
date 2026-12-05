@@ -1,4 +1,5 @@
 import '@fontsource-variable/manrope';
+import '@fontsource/cormorant-garamond/500-italic.css';
 import './globals.css';
 import Header from '../components/header';
 import { Footer } from '../components/site';
@@ -14,7 +15,7 @@ const SITE_URL = (
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: club.name, template: `%s | ${club.name}` },
-  description: `${club.name}: young people in ${club.town} serving the city together. ${club.district}, sponsored by the ${club.sponsor}.`,
+  description: `${club.name}: a distinguished circle of young leaders in Pune, devoted to service and to one another. ${club.district}, sponsored by the ${club.sponsor}.`,
   openGraph: { siteName: club.name, type: 'website', images: ['/images/hero.jpg'] },
 };
 
