@@ -775,3 +775,9 @@ body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not
 /* The icon set ships Tailwind utility classes; this site has no Tailwind, so its outline look is set here. */
 svg[data-slot='icon'] { width: 20px; height: 20px; flex: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; fill: none; overflow: visible; }
 .contact-row li > [data-slot='animated-icon'] { justify-self: start; }
+
+/* Shooting stars (components/shooting-stars.jsx): a bright head and a warm tail, moved only by transform */
+.shooting { position: fixed; inset: 0; z-index: 90; overflow: hidden; pointer-events: none; }
+.shooting i { position: absolute; width: 170px; height: 2px; border-radius: 2px; opacity: 0; transform-origin: 0 50%; will-change: transform, opacity;
+  background: linear-gradient(90deg, #fff7e6, rgba(240, 174, 92, .75) 16%, transparent); box-shadow: 0 0 10px rgba(240, 174, 92, .45); }
+.shooting i::before { content: ''; position: absolute; top: -2px; left: -2px; width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 12px 3px rgba(255, 220, 170, .9); }
