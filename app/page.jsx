@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { club, quote, upcomingEvents, stats, waysToHelp, avenues } from '../data/club';
-import { Photo, EventList, NextMeetingCard, Section, Cards, Stats, Testimonials, Faq, JoinBand, ButtonLink } from '../components/site';
+import { Photo, EventList, NextMeetingCard, Section, Cards, Stats, Testimonials, Faq, JoinBand, ButtonLink, Marquee } from '../components/site';
 import { JoinFaces } from '../components/header';
 import { ArrowUpRight, Play, QuoteMark } from '../components/icons';
 
@@ -12,6 +12,7 @@ export default function Home() {
     <>
       <section className="hero">
         <Photo src="hero.jpg" className="hero__photo photo--hero" label="Club members at a service project" />
+        <div className="spotlight" aria-hidden="true" />
         <div className="hero__copy">
           <div className="mobile-only"><JoinFaces /></div>
           <h1 className="display">
@@ -21,6 +22,8 @@ export default function Home() {
           <Link href="/join" className="btn mobile-only">Join us <ArrowUpRight /></Link>
         </div>
       </section>
+
+      <Marquee />
 
       <section className="strip" aria-label="Highlights">
         <figure className="testimonial">

@@ -44,6 +44,8 @@ Same page structure as the Khopoli club site, in this site's own dark, warm desi
 
 Not carried over from Khopoli: the admin area, finance and reimbursements, the AI assistant and blog pagination.
 
+**Motion:** page transitions; headline, light-ray and spotlight effects on the hero; a scrolling text band; reveal-on-scroll, count-up numbers and cursor-tilted cards and glass (`components/motion.jsx` and the Motion part of `app/globals.css`); and a scroll progress line. All of it switches off when the visitor's device asks for reduced motion.
+
 Screenshots of every page, desktop and phone, are in `docs/screens/`.
 
 ## Editing common things

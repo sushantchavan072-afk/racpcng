@@ -200,6 +200,16 @@ export function NextMeetingCard() {
   );
 }
 
+/** A giant line of text that slides across forever. */
+export function Marquee({ words = ['Service above self', club.shortName, 'Take a step toward the change', club.district] }) {
+  const line = words.map((w) => <span key={w}>{w}<Star size={40} width={1.6} /></span>);
+  return (
+    <div className="marquee" aria-hidden="true">
+      <div className="marquee__track">{line}{line}</div>
+    </div>
+  );
+}
+
 /** Closing call to action on most pages. */
 export function JoinBand() {
   return (

@@ -3,6 +3,7 @@ import './globals.css';
 import Header from '../components/header';
 import { Footer } from '../components/site';
 import { club } from '../data/club';
+import Motion from '../components/motion';
 
 const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL
@@ -27,6 +28,8 @@ export default function RootLayout({ children }) {
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <Motion />
+        <div className="progress" aria-hidden="true" />
       </body>
     </html>
   );
