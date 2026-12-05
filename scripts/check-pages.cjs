@@ -58,18 +58,9 @@ const CHECKS = [
     await page.evaluate(() => scrollTo(0, 2000));
     await page.waitForTimeout(300);
     return page.evaluate(async () => {
-      const bad = [];
-      // Phones: the header scrolls away and the bottom bar stays.
-      if (innerWidth < 900) {
-        const t = document.querySelector('.tabbar');
-        await Promise.all(t.getAnimations().map((a) => a.finished));
-        const r = t.getBoundingClientRect();
-        if (getComputedStyle(t).position !== 'fixed') bad.push('tabbar not fixed');
-        if (r.bottom > innerHeight || r.top < innerHeight / 2) bad.push(`tabbar at ${Math.round(r.top)}..${Math.round(r.bottom)}`);
-        return bad.length ? bad.join(', ') : null;
-      }
       const h = document.querySelector('.header');
       await Promise.all(h.getAnimations().map((a) => a.finished));
+      const bad = [];
       if (!h.classList.contains('header--compact')) bad.push('no header--compact');
       if (getComputedStyle(h).position !== 'fixed') bad.push('not fixed');
       if (h.getBoundingClientRect().top !== 0) bad.push(`top ${h.getBoundingClientRect().top}`);
