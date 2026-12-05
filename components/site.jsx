@@ -64,14 +64,14 @@ export function Cards({ items, numbered = true }) {
   );
 }
 
-/** Numbers in liquid-glass panes over a photo. */
-export function Stats({ stats, photo = 'together.jpg' }) {
+/** A dark band of large numbers. */
+export function Stats({ stats }) {
   return (
-    <Photo src={photo} className="stats photo--table">
+    <div className="stats">
       <dl className="stats__grid">
-        {stats.map((s) => <div key={s.label} className="glass stats__item"><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
+        {stats.map((s) => <div key={s.label} className="stats__item"><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
       </dl>
-    </Photo>
+    </div>
   );
 }
 
@@ -136,7 +136,7 @@ export function LeaderMessage({ leader }) {
     <article className="leader">
       <div className="leader__side">
         <Image src={leader.photo} alt={leader.name} width={480} height={600} sizes="(max-width: 900px) 100vw, 30vw" className="leader__photo" />
-        <div className="glass leader__theme">
+        <div className="leader__theme">
           <Image src={leader.themeLogo.src} alt={leader.themeLogo.alt} width={leader.themeLogo.w} height={leader.themeLogo.h} sizes="160px" />
           <p><small>{leader.themeLabel}</small>{leader.theme}</p>
         </div>
@@ -218,7 +218,7 @@ export function JoinBand() {
         <h2 className="display">Leave the world <em>more beautiful</em></h2>
         <div className="join-band__actions">
           <ButtonLink href="/join">Request an invitation</ButtonLink>
-          <Link href="/sponsorship" className="glass btn btn--inline btn--glass">Become a patron <ArrowUpRight /></Link>
+          <Link href="/sponsorship" className="btn btn--inline btn--outline">Become a patron <ArrowUpRight /></Link>
         </div>
       </div>
     </Photo>

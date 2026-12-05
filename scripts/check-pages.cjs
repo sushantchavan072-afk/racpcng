@@ -1,0 +1,54 @@
+// Page checks against a running build: BASE=http://localhost:3100 node scripts/check-pages.cjs
+const { chromium } = require('playwright');
+
+const BASE = process.env.BASE || 'http://localhost:3100';
+const ROUTES = ['/', '/about', '/teams', '/avenues', '/avenues/community-service', '/avenues/public-image', '/events', '/events/club-assembly',
+  '/blog', '/blog/why-next-gen', '/gallery', '/reviews', '/sponsorship', '/contact', '/join', '/bod-application', '/faqs',
+  '/district-3131', '/rotary-information', '/privacy-policy', '/terms-and-conditions'];
+const WIDTHS = [1440, 390, 320];
+
+const CHECKS = [
+  { name: 'no-page-errors', run: async (page) => (page.errors.length ? page.errors.join('; ') : null) },
+  { name: 'no-glass-or-italic', run: (page) => page.evaluate(() => {
+    for (const el of document.querySelectorAll('body *')) {
+      const s = getComputedStyle(el);
+      if (s.backdropFilter && s.backdropFilter !== 'none') return `backdrop-filter on ${el.className}`;
+      const ownText = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+      if (ownText && s.fontStyle === 'italic') return `italic on <${el.tagName.toLowerCase()} class="${el.className}">`;
+    }
+    return null;
+  }) },
+];
+
+(async () => {
+  const browser = await chromium.launch();
+  let failed = 0;
+  const only = process.env.ONLY;
+  for (const width of WIDTHS) {
+    for (const reducedMotion of ['no-preference']) {
+      const ctx = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion });
+      for (const route of ROUTES) {
+        const page = await ctx.newPage();
+        page.errors = []; page.requests = {};
+        page.on('pageerror', (e) => page.errors.push(e.message));
+        page.on('request', (r) => { page.requests[r.url()] = (page.requests[r.url()] || 0) + 1; });
+        await page.goto(BASE + route, { waitUntil: 'networkidle' });
+        await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); } scrollTo(0, 0); });
+        await page.waitForTimeout(300);
+        for (const c of CHECKS) {
+          if (only && c.name !== only) continue;
+          if (c.widths && !c.widths.includes(width)) continue;
+          if (c.routes && !c.routes.includes(route)) continue;
+          const detail = await c.run(page, route, width);
+          if (detail) { failed++; console.log(`FAIL ${c.name} ${route} @${width}: ${detail}`); }
+        }
+        await page.close();
+      }
+      await ctx.close();
+    }
+  }
+  await browser.close();
+  for (const c of CHECKS) if (!only || c.name === only) console.log(`checked ${c.name}`);
+  console.log(failed ? `${failed} failure(s)` : 'PASS all');
+  process.exit(failed ? 1 : 0);
+})();

@@ -15,8 +15,8 @@ export default function RotaryInfo() {
       <Stats stats={rotary.stats} photo="hero.jpg" />
       <Section eyebrow="Vision and mission" title="What Rotary is for">
         <div className="two-col">
-          <div className="glass pane"><p className="eyebrow">Vision</p><p>{rotary.vision}</p></div>
-          <div className="glass pane"><p className="eyebrow">Mission</p><p>{rotary.mission}</p></div>
+          <div className="pane"><p className="eyebrow">Vision</p><p>{rotary.vision}</p></div>
+          <div className="pane"><p className="eyebrow">Mission</p><p>{rotary.mission}</p></div>
         </div>
       </Section>
       <Section tone="light" eyebrow="Timeline" title="Moments that shaped Rotary">

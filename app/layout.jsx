@@ -1,5 +1,4 @@
 import '@fontsource-variable/manrope';
-import '@fontsource/cormorant-garamond/500-italic.css';
 import './globals.css';
 import Header from '../components/header';
 import { Footer } from '../components/site';

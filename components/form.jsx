@@ -31,7 +31,7 @@ export default function Form({ title, intro, subject, fields, submitLabel = 'Sen
   }
 
   return (
-    <form className="form glass" onSubmit={onSubmit}>
+    <form className="form" onSubmit={onSubmit}>
       {title && <h2 className="form__title">{title}</h2>}
       {intro && <p className="form__intro">{intro}</p>}
       {fields.map(({ name, label, options, rows, ...rest }) => (

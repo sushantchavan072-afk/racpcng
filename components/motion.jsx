@@ -48,7 +48,7 @@ export default function Motion() {
     return () => io.disconnect();
   }, [pathname]);
 
-  // Pointer: the hero spotlight, glass highlights that follow the cursor, and cards that tilt toward it.
+  // Pointer: the hero spotlight and cards that tilt toward it.
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce), (hover: none)').matches) return;
     const root = document.documentElement;
@@ -56,14 +56,12 @@ export default function Motion() {
     const onMove = (e) => {
       root.style.setProperty('--mx', `${e.clientX}px`);
       root.style.setProperty('--my', `${e.clientY}px`);
-      const el = e.target.closest?.('.glass, .card, .quotes figure, .tiers > li, .contact-cards li, .post-card, .play');
+      const el = e.target.closest?.('.card, .quotes figure, .tiers > li, .contact-cards li, .post-card, .play');
       if (tilted && tilted !== el) { tilted.style.removeProperty('--rx'); tilted.style.removeProperty('--ry'); }
       tilted = el;
       if (!el) return;
       const r = el.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      el.style.setProperty('--gx', `${x * 100}%`);
-      el.style.setProperty('--gy', `${y * 100}%`);
       el.style.setProperty('--rx', `${(0.5 - y) * 10}deg`);
       el.style.setProperty('--ry', `${(x - 0.5) * 12}deg`);
     };
