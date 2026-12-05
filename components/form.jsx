@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { club, FORM_ENDPOINT } from '../data/club';
 import { ArrowUpRight } from './icons';
+import { HONEYPOT, isSpam } from '../lib/forms';
 
 /**
  * One form for every page. fields: [{ name, label, type?, required?, options?, rows?, pattern?, title?, autoComplete? }]
@@ -13,7 +14,9 @@ export default function Form({ title, intro, subject, fields, submitLabel = 'Sen
   async function onSubmit(e) {
     e.preventDefault();
     const form = e.currentTarget;
-    const data = { form: subject, ...Object.fromEntries(new FormData(form)) };
+    const data = Object.fromEntries(new FormData(form));
+    if (isSpam(data)) { form.reset(); setStatus('Thank you! We will be in touch soon.'); return; } // a bot: look normal, send nothing
+    delete data[HONEYPOT];
     if (!FORM_ENDPOINT) {
       const body = fields.map((f) => `${f.label}: ${data[f.name] ?? ''}`).join('\n');
       location.href = `mailto:${club.email}?subject=${encodeURIComponent(`${subject}: ${club.name}`)}&body=${encodeURIComponent(body)}`;
@@ -21,8 +24,15 @@ export default function Form({ title, intro, subject, fields, submitLabel = 'Sen
     }
     setStatus('Sending…');
     try {
-      const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      // Google Apps Script only accepts "simple" requests from a browser, so for it the JSON goes as plain text.
+      const toSheets = /script\.google(usercontent)?\.com/.test(FORM_ENDPOINT);
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: toSheets ? { 'Content-Type': 'text/plain;charset=utf-8' } : { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ _form: subject, _subject: `${subject}: ${club.name}`, ...data }),
+      });
       if (!res.ok) throw new Error(res.statusText);
+      if (toSheets && !(await res.json().catch(() => null))?.ok) throw new Error('not saved');
       form.reset();
       setStatus('Thank you! We will be in touch soon.');
     } catch {
@@ -34,6 +44,9 @@ export default function Form({ title, intro, subject, fields, submitLabel = 'Sen
     <form className="form" onSubmit={onSubmit}>
       {title && <h2 className="form__title">{title}</h2>}
       {intro && <p className="form__intro">{intro}</p>}
+      <div className="hp" aria-hidden="true">
+        <label>Company website<input name={HONEYPOT} tabIndex={-1} autoComplete="off" /></label>
+      </div>
       {fields.map(({ name, label, options, rows, ...rest }) => (
         <label key={name}>
           {label}{rest.required && <span aria-hidden="true"> *</span>}

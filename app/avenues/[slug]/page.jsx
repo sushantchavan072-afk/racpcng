@@ -68,7 +68,7 @@ export default async function Avenue({ params }) {
           <h2>Bring an idea, a venue or a pair of hands</h2>
           <p>Partners, volunteers and members with a project in mind are welcome. The director replies personally.</p>
         </div>
-        <Form title={`Work with ${a.name}`} subject={`Avenue: ${a.name}`} fields={[
+        <Form title={`Work with ${a.name}`} subject={`${a.name} avenue`} fields={[
           ...PERSON_FIELDS.slice(0, 2),
           { name: 'message', label: 'Message', rows: 4, required: true },
         ]} />
