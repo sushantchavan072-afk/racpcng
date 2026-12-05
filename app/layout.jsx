@@ -5,6 +5,7 @@ import { Footer } from '../components/site';
 import { club, SITE_URL } from '../data/club';
 import { imageExists } from '../lib/images';
 import Motion from '../components/motion';
+import ContextMenu from '../components/ui/context-menu';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -36,6 +37,7 @@ export default function RootLayout({ children }) {
         <main id="main">{children}</main>
         <Footer hasClubLogo={hasClubLogo} />
         <Motion />
+        <ContextMenu />
         <div className="progress" aria-hidden="true" />
       </body>
     </html>

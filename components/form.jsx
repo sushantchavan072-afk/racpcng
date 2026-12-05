@@ -8,7 +8,7 @@ import { HONEYPOT, isSpam } from '../lib/forms';
  * One form for every page. fields: [{ name, label, type?, required?, options?, rows?, pattern?, title?, autoComplete? }]
  * Posts to FORM_ENDPOINT when set; otherwise opens the visitor's email app addressed to the club.
  */
-export default function Form({ title, intro, subject, fields, submitLabel = 'Send' }) {
+export default function Form({ title, intro, subject, fields, submitLabel = 'Send', saveTo }) {
   const [status, setStatus] = useState('');
 
   async function onSubmit(e) {
@@ -17,6 +17,12 @@ export default function Form({ title, intro, subject, fields, submitLabel = 'Sen
     const data = Object.fromEntries(new FormData(form));
     if (isSpam(data)) { form.reset(); setStatus('Thank you! We will be in touch soon.'); return; } // a bot: look normal, send nothing
     delete data[HONEYPOT];
+    // saveTo: also kept for the Admin Portal (e.g. Join requests). If that works and no form service is set, it counts as sent.
+    let saved = false;
+    if (saveTo) {
+      try { saved = (await fetch(saveTo, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })).ok; } catch { /* sent the usual way below */ }
+    }
+    if (saved && !FORM_ENDPOINT) { form.reset(); setStatus('Thank you! We will be in touch soon.'); return; }
     if (!FORM_ENDPOINT) {
       const body = fields.map((f) => `${f.label}: ${data[f.name] ?? ''}`).join('\n');
       location.href = `mailto:${club.email}?subject=${encodeURIComponent(`${subject}: ${club.name}`)}&body=${encodeURIComponent(body)}`;

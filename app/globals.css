@@ -680,3 +680,27 @@ body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not
   .rv { opacity: 1; transform: none; filter: none; }
   .spotlight, .progress { display: none; }
 }
+
+/* ---------- Right-click menu (components/ui/context-menu.jsx): ink, square, the hovered row in cream ---------- */
+.ctx { position: fixed; z-index: 180; min-width: 220px; max-width: 320px; padding: 8px; background: var(--black); color: rgba(255, 255, 255, .88); font: 400 13px/1.4 var(--font); outline: none; user-select: none; -webkit-user-select: none;
+  border: 1px solid rgba(239, 227, 198, .18); box-shadow: 0 24px 48px -18px rgba(0, 0, 0, .6); animation: ctx-in .2s cubic-bezier(.22, 1, .36, 1); }
+.ctx:focus-visible { outline: none; }
+@keyframes ctx-in { from { opacity: 0; transform: translateX(var(--ctx-dx, 0px)) scale(.97); } }
+.ctx.is-leaving { animation: ctx-out .15s cubic-bezier(.4, 0, 1, 1) forwards; pointer-events: none; }
+@keyframes ctx-out { to { opacity: 0; transform: translateX(var(--ctx-dx, 0px)) scale(.98); } }
+.ctx-hl { position: absolute; inset: 0; padding: inherit; color: var(--text); background: var(--cream); opacity: 0; pointer-events: none; transition: clip-path .28s cubic-bezier(.22, 1, .36, 1), opacity .16s ease; }
+.ctx-hl.is-on { opacity: 1; }
+.ctx-hl .ctx-key, .ctx-hl .ctx-arrow { color: var(--text); }
+.ctx-hl .ctx-sep { background: transparent; }
+.ctx-hl .ctx-item.is-current .ctx-label::after { background: var(--text); }
+.ctx-item { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 28px; padding: 0 10px; white-space: nowrap; cursor: default; }
+.ctx-item.is-current .ctx-label::after { content: ''; display: inline-block; width: 4px; height: 4px; margin-left: 8px; border-radius: 50%; background: var(--cream); vertical-align: 2px; }
+.ctx-item[aria-disabled='true'] { color: rgba(255, 255, 255, .35); }
+.ctx-label { overflow: hidden; text-overflow: ellipsis; padding-block: 2px; }
+.ctx-key { flex: none; color: rgba(255, 255, 255, .45); font-size: 12px; }
+.ctx-arrow { flex: none; display: block; margin-right: -3px; color: rgba(255, 255, 255, .55); }
+.ctx-sep { height: 1px; margin: 7px 0; background: rgba(255, 255, 255, .1); }
+.ctx.is-side { min-width: 0; }
+.ctx.is-side .ctx-item { padding-right: 22px; }
+@media (prefers-reduced-motion: reduce) { .ctx, .ctx.is-leaving { animation: none; } .ctx-hl { transition: none; } }
+@media print { .ctx { display: none !important; } }

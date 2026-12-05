@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test": "node --test data/*.test.mjs lib/*.test.mjs",
+    "test": "node --test data/*.test.mjs lib/*.test.mjs lib/admin/*.test.mjs",
     "check:pages": "node scripts/check-pages.cjs"
   },
   "dependencies": {

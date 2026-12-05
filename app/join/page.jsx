@@ -26,8 +26,8 @@ export default function Join() {
           <h2>Apply, meet us twice, and be welcomed</h2>
           <p>Membership asks four to six hours a month. A modest annual subscription covers district and Rotary International dues.</p>
         </div>
-        <Form title="Request an invitation" subject="Membership application" submitLabel="Send my request" fields={[
-          ...PERSON_FIELDS,
+        <Form title="Request an invitation" subject="Membership application" submitLabel="Send my request" saveTo="/api/join" fields={[
+          ...PERSON_FIELDS.slice(0, 2), { ...PERSON_FIELDS[2], required: true },
           { name: 'occupation', label: 'College or work' },
           { name: 'avenue', label: 'Preferred avenue', required: true, options: avenues.map((a) => a.name) },
           { name: 'why', label: 'What draws you to the club?', rows: 4, required: true, minLength: 20 },

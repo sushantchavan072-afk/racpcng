@@ -26,6 +26,10 @@ npm run build    # production build
    |---|---|
    | `NEXT_PUBLIC_SITE_URL` | The live address, for link previews (e.g. `https://rotaractpunecampnextgen.org`) |
    | `NEXT_PUBLIC_FORM_ENDPOINT` | A Google Apps Script URL (see `GOOGLE-SHEETS-SETUP.md`) or a Formspree/Getform URL. Without it, every form opens the visitor's email app addressed to the club |
+   | `ADMIN_PASSWORD` | The board's password for the Admin Portal at `/admin`. Without it the portal stays locked |
+   | `GITHUB_TOKEN` | A fine-grained GitHub token with **Contents: read and write** on this repository only. The portal saves by committing to the repo, and Vercel then republishes the site |
+   | `GITHUB_REPO`, `GITHUB_BRANCH` | Optional: defaults are `sushantchavan072-afk/racpcng` and `main` |
+   | `FINANCE_KEY` | Optional: a long random secret that encrypts the finance sheet, join requests and reimbursement claims (`data/private/*.enc.json`). Defaults to the admin password; set it so that changing the password never locks the records |
 
 ## Pages
 
@@ -42,10 +46,15 @@ Same page structure as the Khopoli club site, in this site's own dark, warm desi
 | `/join`, `/bod-application`, `/sponsorship`, `/contact` | Forms: membership, board candidature, sponsorship and general enquiries |
 | `/faqs`, `/district-3131`, `/rotary-information` | FAQs, the district and its leaders, Rotary International |
 | `/privacy-policy`, `/terms-and-conditions` | Legal pages |
+| `/reimbursement`, `/admin` | Members' expense claims; the board's Admin Portal |
 
-Not carried over from Khopoli: the admin area, finance and reimbursements, the AI assistant, analytics, a newsletter and blog pagination.
+## Admin Portal (`/admin`)
 
-Also included: a sitemap, robots file, icon, link-preview image and structured data; a hidden spam trap on every form; and a compact header that stays at the top once you scroll.
+Ported from the Khopoli site, in this site's ink-and-cream design. After signing in with `ADMIN_PASSWORD`, the board edits events (with the Instagram link), the team, gallery, reviews and club details (the files in `data/content/`), keeps the finance sheet and budgets, sees membership requests from the Join page and settles reimbursement claims sent from `/reimbursement`. Every save is one commit to this repository. The portal and `/reimbursement` are hidden from search engines.
+
+Not carried over from Khopoli: the AI assistant, analytics, a newsletter and blog pagination.
+
+Also included: a custom right-click menu (`components/ui/context-menu.jsx`; text boxes and Shift + right-click keep the browser's own), a sitemap, robots file, icon, link-preview image and structured data; a hidden spam trap on every form; and a compact header that stays at the top once you scroll.
 
 **Motion:** page transitions; headline, light-ray and spotlight effects on the hero; a scrolling text band; reveal-on-scroll, count-up numbers and cursor-tilted cards (`components/motion.jsx` and the Motion part of `app/globals.css`); and a scroll progress line. All of it switches off when the visitor's device asks for reduced motion.
 
@@ -55,6 +64,6 @@ Screenshots of every page, desktop and phone, are in `docs/screens/` (`node scri
 
 ## Editing common things
 
-- **Add an event:** add `{ date: 'YYYY-MM-DD', title, time, place }` to `events` in `data/club.js`.
-- **Social buttons:** fill `club.social` in `data/club.js`; an empty link hides its button.
+- **Add an event:** use the Admin Portal, or add `{ slug, date: 'YYYY-MM-DD', title, venue, avenue, summary, link }` to `data/content/events.json`.
+- **Social buttons:** Club details in the Admin Portal, or `social` in `data/content/site.json`; an empty link hides its button.
 - **Headline:** `club.headline` — each line is `[plain words, cream-coloured words]`.
