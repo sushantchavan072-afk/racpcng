@@ -38,8 +38,6 @@ const SECTIONS = [
   ['finance', 'Finance', 'Finance', anim('wallet')],
   ['site', 'Club details', 'Details', anim('settings')],
 ];
-// The phone navbar uses the same line icons (in the same order as SECTIONS).
-const DOCK_ICONS = Object.fromEntries(SECTIONS.map(([k, , , I]) => [k, I]));
 // The current section's name and icon take one of the club colours, a different one each time.
 const ACTIVE_HUES = ['#1c1918']; // the current section: ink, like the rest of the site
 const UPLOAD_BUDGET = 3.4 * 1024 * 1024; // base64 photo data per save (Vercel's request limit is 4.5 MB)
@@ -394,6 +392,16 @@ export default function AdminApp() {
   // menu's animation never stutters while a long section like Team or Events is put together.
   const view = useDeferredValue(tab);
   const [collapsed, setCollapsed] = useState(false);
+  // Phones: a menu button in the top bar opens a sheet with every section.
+  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKey = (e) => e.key === 'Escape' && setMenuOpen(false);
+    addEventListener('keydown', onKey);
+    document.documentElement.classList.add('adm-menu-open');
+    return () => { removeEventListener('keydown', onKey); document.documentElement.classList.remove('adm-menu-open'); };
+  }, [menuOpen]);
+  const pick = (run) => () => { setMenuOpen(false); run(); };
   const [hue, setHue] = useState(0);
   // Hovering a menu item colours its words: the next club colour each time the pointer moves to another item.
   const hover = useRef({ item: null, n: 3 });
@@ -483,6 +491,9 @@ export default function AdminApp() {
             <StatusChip state={state} />
             <a className="adm-round" href="/" target="_blank" rel="noreferrer" aria-label="View website" title="View website"><FaArrowUpRightFromSquare size={15} /></a>
             <button type="button" className="adm-round" aria-label="Sign out" title="Sign out" onClick={signOut}><FaRightFromBracket size={15} /></button>
+            <button type="button" className="adm-round adm-menu-btn" aria-expanded={menuOpen} aria-controls="adm-msheet" aria-label={menuOpen ? 'Close the menu' : 'Open the menu'} onClick={() => setMenuOpen((o) => !o)}>
+              <Icon name={menuOpen ? 'x' : 'menu'} size={20} />
+            </button>
           </div>
         </header>
         <div className="adm-main">
@@ -517,20 +528,29 @@ export default function AdminApp() {
         </div>
       </div>
 
-      {/* A floating dark bar along the bottom: the current section is a white pill with its name. Drawn at the
-          page's top level so nothing on the page can cover it. */}
+      {/* Phones: the menu sheet, dropping from the top bar. Drawn at the page's top level so nothing can cover it. */}
       {client && createPortal(
-        <nav className="adm-dock" aria-label="Admin sections">
-          {SECTIONS.map(([k, label, short]) => {
-            const Icon = DOCK_ICONS[k];
-            return (
-            <button key={k} type="button" aria-current={tab === k ? 'page' : undefined} title={label} onClick={() => go(k)}>
-              <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
-              <span className="adm-dock-label"><span>{short}</span></span>
-            </button>
-            );
-          })}
-        </nav>,
+        <div className={`adm-msheet${menuOpen ? ' is-open' : ''}`} id="adm-msheet" inert={!menuOpen} onClick={(e) => { if (e.target === e.currentTarget) setMenuOpen(false); }}>
+          <div className="adm-msheet-panel">
+            <div className="adm-msheet-head">
+              <strong>Admin Portal</strong>
+              <button type="button" className="adm-msheet-close" aria-label="Close the menu" onClick={() => setMenuOpen(false)}><Icon name="x" size={20} /></button>
+            </div>
+            <nav aria-label="Admin sections">
+              {SECTIONS.map(([k, label, , SectionIcon]) => (
+                <button key={k} type="button" aria-current={tab === k ? 'page' : undefined} onClick={pick(() => go(k))}>
+                  <SectionIcon size={18} /><span>{label}</span>{counts[k] !== undefined && <small>{counts[k]}</small>}
+                </button>
+              ))}
+            </nav>
+            <div className="adm-msheet-more">
+              <button type="button" onClick={pick(addEvent)}><Icon name="plus" size={18} /><span>New event</span></button>
+              <button type="button" onClick={pick(() => go('finance'))}><Icon name="credit-card" size={18} /><span>Income or expense</span></button>
+              <a href="/" target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}><Icon name="external-link" size={18} /><span>View website</span></a>
+              <button type="button" onClick={pick(signOut)}><Icon name="log-out" size={18} /><span>Sign out</span></button>
+            </div>
+          </div>
+        </div>,
         document.body,
       )}
 
