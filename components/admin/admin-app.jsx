@@ -4,7 +4,7 @@ import { useCallback, useDeferredValue, useEffect, useRef, useState } from 'reac
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import Image from 'next/image';
-import { FaArrowUpRightFromSquare, FaRightFromBracket, FaRegEye, FaRegEyeSlash, FaArrowRightToBracket, FaArrowRight, FaCircleCheck, FaPenToSquare, FaArrowsRotate, FaTableColumns } from 'react-icons/fa6';
+import { FaArrowUpRightFromSquare, FaRightFromBracket, FaRegEye, FaRegEyeSlash, FaCircleCheck, FaPenToSquare, FaArrowsRotate, FaTableColumns } from 'react-icons/fa6';
 import EventsTab, { blankEvent } from './events';
 import TeamTab, { LISTS } from './team';
 import { GalleryTab, ReviewsTab, DetailsTab } from './more';
@@ -63,7 +63,6 @@ function SignIn({ onDone, notConfigured }) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [show, setShow] = useState(false);
-  const [forgot, setForgot] = useState(false);
   const submit = async (e) => {
     e.preventDefault();
     setBusy(true);
@@ -71,26 +70,34 @@ function SignIn({ onDone, notConfigured }) {
     try { await api('POST', '/api/admin/session', { password }); onDone(); } catch (err) { setError(err.message); setBusy(false); }
   };
   if (notConfigured) {
-    return (
-      <div className="adm-signin">
-        <p className="adm-hint">The admin page isn’t switched on yet. Add <code>ADMIN_PASSWORD</code> (and <code>GITHUB_TOKEN</code> for saving) in Vercel, then redeploy.</p>
-      </div>
-    );
+    return <p className="adm-hint">The admin page isn’t switched on yet. Add <code>ADMIN_PASSWORD</code> (and <code>GITHUB_TOKEN</code> for saving) in Vercel, then redeploy.</p>;
   }
   return (
     <form className="adm-signin" onSubmit={submit}>
-      <div className="adm-pass">
-        <input type={show ? 'text' : 'password'} aria-label="Password" placeholder="Password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
-        <button type="button" className="adm-pass-eye" aria-label={show ? 'Hide the password' : 'Show the password'} onClick={() => setShow((v) => !v)}>{show ? <FaRegEye size={17} /> : <FaRegEyeSlash size={17} />}</button>
-      </div>
-      <button type="button" className="adm-forgot" onClick={() => setForgot((v) => !v)}>Forgot password?</button>
-      {forgot && <p className="adm-forgot-hint">Ask the club President or Secretary. The password is set in Vercel, under ADMIN_PASSWORD.</p>}
+      <label className="adm-field">
+        <span>Password</span>
+        <span className="adm-field-box">
+          <input type={show ? 'text' : 'password'} autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+          <button type="button" className="adm-field-eye" aria-label={show ? 'Hide the password' : 'Show the password'} onClick={() => setShow((v) => !v)}>{show ? <FaRegEye size={16} /> : <FaRegEyeSlash size={16} />}</button>
+        </span>
+      </label>
       {error && <p className="adm-error" role="alert">{error}</p>}
-      <button type="submit" className="adm-login-btn" disabled={busy}>
-        {busy ? <span className="adm-spinner" aria-hidden="true" /> : <FaArrowRightToBracket size={16} aria-hidden="true" />}
+      <button type="submit" className="adm-signin-go" disabled={busy}>
+        {busy && <span className="adm-spinner" aria-hidden="true" />}
         {busy ? 'Signing in…' : 'Sign in'}
       </button>
     </form>
+  );
+}
+
+/** “Trouble signing in?” under the card: who to ask. */
+function Trouble() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="adm-trouble">
+      <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)}>Trouble signing in?</button>
+      {open && <p>Ask the club President or Secretary. The password is set in Vercel, under ADMIN_PASSWORD.</p>}
+    </div>
   );
 }
 
@@ -413,34 +420,20 @@ export default function AdminApp() {
   if (!ready) {
     return (
       <section className="admin adm-gate">
-        <div className="adm-login">
-          <div className="adm-login-art" aria-hidden="true">
-            <div className="adm-login-hero">
-              <Image className="adm-login-crest" src="/images/logos/club-crest.png" alt="" width={566} height={525} priority />
-              <p className="eyebrow">Admin Portal</p>
-              <h2>The board’s<br /><span>private study</span></h2>
-              <p>Events, the team, photos and the club’s accounts, kept in one place.</p>
-            </div>
+        <div className="adm-frame">
+          <div className="adm-gatecard">
+            <Image className="adm-gatecard-mark" src="/images/logos/rotary-wheel.png" alt="" width={253} height={252} aria-hidden="true" />
+            <Link className="adm-gatecard-tile" href="/" aria-label="Back to the website">
+              <Image src="/images/logos/rotary-wheel.png" alt="" width={253} height={252} priority />
+            </Link>
+            <h1>Sign In</h1>
+            <p className="adm-gatecard-sub">Welcome back to the Admin Portal</p>
+            {!status && <Loader text="Opening…" />}
+            {status && !status.signedIn && <SignIn notConfigured={!status.configured} onDone={() => { setMessage(null); load(); }} />}
+            {status?.signedIn && !draft && !message && <Loader text="Loading…" />}
+            {message && <p className="adm-error" role="alert">{message.text}</p>}
           </div>
-          <div className="adm-login-main">
-            <header className="adm-login-top">
-              <span className="adm-login-brand">
-                Pune Camp Next Gen
-              </span>
-              <Link className="adm-login-link" href="/">Visit Website <FaArrowRight size={13} aria-hidden="true" /></Link>
-            </header>
-            <div className="adm-login-body">
-              <h1>Sign in</h1>
-              {!status && <Loader text="Opening…" />}
-              {status && !status.signedIn && <SignIn notConfigured={!status.configured} onDone={() => { setMessage(null); load(); }} />}
-              {status?.signedIn && !draft && !message && <Loader text="Loading…" />}
-              {message && <p className="adm-error" role="alert">{message.text}</p>}
-            </div>
-            <footer className="adm-login-foot">
-              <span>© {new Date().getFullYear()} Rotaract Club of Pune Camp Next Gen</span>
-              <Link href="/contact">Contact us</Link>
-            </footer>
-          </div>
+          <Trouble />
         </div>
       </section>
     );
