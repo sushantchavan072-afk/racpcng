@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { club, quote, upcomingEvents, stats, waysToHelp, avenues } from '../data/club';
-import { Photo, EventList, NextMeetingCard, Section, Cards, Stats, Testimonials, Faq, JoinBand, ButtonLink, Marquee } from '../components/site';
-import { JoinFaces } from '../components/header';
+import { Photo, EventList, NextMeetingCard, Section, Cards, Stats, Testimonials, Faq, JoinBand, ButtonLink, Marquee, JoinFaces } from '../components/site';
 import { ArrowUpRight, Play, QuoteMark } from '../components/icons';
 
 export const metadata = { title: { absolute: `${club.name} | An invitation to serve, beautifully` } };
@@ -11,7 +10,7 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <Photo src="hero.jpg" className="hero__photo photo--hero" label="Club members at a service project" />
+        <Photo src="hero.jpg" className="hero__photo photo--hero" label="Club members at a service project" priority />
         <div className="spotlight" aria-hidden="true" />
         <div className="hero__copy">
           <div className="mobile-only"><JoinFaces /></div>

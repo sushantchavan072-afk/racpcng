@@ -1,15 +1,28 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { club, ALL_PAGES, FAMILY_LOGOS, dateParts, upcomingEvents, reviews, allFaqs } from '../data/club';
-import { Star, ArrowUpRight, QuoteMark } from './icons';
+import { club, ALL_PAGES, FAMILY_LOGOS, dateParts, upcomingEvents, reviews, allFaqs, coreMembers } from '../data/club';
+import { Star, ArrowUpRight, QuoteMark, Plus } from './icons';
 import { Socials } from './header';
 import { Avatar } from './avatar';
+import { imageExists } from '../lib/images';
 
-/** A photo slot: shows public/images/<src> over a warm gradient, so a missing file still looks intended. */
-export function Photo({ src, className = '', children, label }) {
+/** A photo slot: public/images/<src> when the file exists, otherwise a warm gradient with no image request. */
+export function Photo({ src, className = '', children, label, sizes = '100vw', priority = false }) {
+  const has = imageExists(src);
   return (
-    <div className={`photo ${className}`} style={{ '--img': `url(/images/${src})` }} role={label ? 'img' : undefined} aria-label={label}>
+    <div className={`photo ${className}`} role={!has && label ? 'img' : undefined} aria-label={!has ? label : undefined}>
+      {has && <Image src={`/images/${src}`} alt={label ?? ''} fill sizes={sizes} priority={priority} style={{ objectFit: 'cover' }} />}
       {children}
+    </div>
+  );
+}
+
+/** Two member faces and a plus: the "join the family" cluster on the home hero. */
+export function JoinFaces() {
+  return (
+    <div className="faces">
+      {coreMembers.slice(0, 2).map((m) => <Avatar key={m.name} member={m} sizes="52px" />)}
+      <Link href="/join" className="faces__plus" aria-label="Become a member"><Plus /></Link>
     </div>
   );
 }

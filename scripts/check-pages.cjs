@@ -18,6 +18,10 @@ const CHECKS = [
     }
     return null;
   }) },
+  { name: 'no-repeated-requests', run: async (page) => {
+    const many = Object.entries(page.requests).filter(([, n]) => n > 3);
+    return many.length ? many.map(([u, n]) => `${u} x${n}`).join(', ') : null;
+  } },
 ];
 
 (async () => {

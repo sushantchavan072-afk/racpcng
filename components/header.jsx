@@ -2,9 +2,8 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { club, NAV, coreMembers } from '../data/club';
-import { Star, Menu, ArrowUpRight, Plus, XLogo, Facebook, Instagram } from './icons';
-import { Avatar } from './avatar';
+import { club, NAV } from '../data/club';
+import { Star, Menu, ArrowUpRight, XLogo, Facebook, Instagram } from './icons';
 
 const SOCIAL = [
   ['x', 'X', XLogo],
@@ -32,16 +31,6 @@ export function Socials() {
         </li>
       ))}
     </ul>
-  );
-}
-
-/** Two member faces and a plus: the "join the family" cluster from the hero. */
-export function JoinFaces() {
-  return (
-    <div className="faces">
-      {coreMembers.slice(0, 2).map((m) => <Avatar key={m.name} member={m} />)}
-      <Link href="/join" className="faces__plus" aria-label="Become a member"><Plus /></Link>
-    </div>
   );
 }
 
@@ -74,7 +63,6 @@ export default function Header() {
           </ul>
         </nav>
         <Link href="/join" className="header__join">Join us <ArrowUpRight /></Link>
-        <JoinFaces />
       </div>
     </header>
   );

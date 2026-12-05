@@ -40,14 +40,13 @@ em { font-style: normal; color: var(--cream); }
 .link-arrow { display: inline-flex; align-items: center; gap: 6px; font-size: 19px; letter-spacing: -.02em; }
 .link-arrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-/* ---------- Photo slots: the file paints over a warm fallback, so a missing photo still looks intended ---------- */
-.photo { position: relative; background: var(--img) center / cover no-repeat, radial-gradient(120% 90% at 30% 20%, #c08a55, #6b4428 55%, #2b1c14); }
-.photo--hero { background: var(--img) center 30% / cover no-repeat,
-  radial-gradient(60% 75% at 62% 18%, #ffe0a6 0%, #f0ae5c 22%, #a25f27 52%, #3a2416 80%, #1d1410); }
+/* ---------- Photo slots: a warm gradient until the club adds the file ---------- */
+.photo { position: relative; overflow: hidden; background: radial-gradient(120% 90% at 30% 20%, #c08a55, #6b4428 55%, #2b1c14); }
+.photo--hero { background: radial-gradient(60% 75% at 62% 18%, #ffe0a6 0%, #f0ae5c 22%, #a25f27 52%, #3a2416 80%, #1d1410); }
 /* Rays live on their own layer: animating a background that holds url() makes browsers re-request the photo every frame */
 .photo--hero::before { content: ''; position: absolute; inset: 0; pointer-events: none;
   background: repeating-conic-gradient(from var(--ang) at 62% -10%, rgba(255, 226, 170, .07) 0deg 2deg, transparent 2deg 9deg); }
-.photo--table { background: var(--img) center / cover no-repeat, radial-gradient(80% 80% at 50% 45%, #7a4b2c, #3b2418 70%, #1e1410); }
+.photo--table { background: radial-gradient(80% 80% at 50% 45%, #7a4b2c, #3b2418 70%, #1e1410); }
 
 /* ---------- Header ---------- */
 .header { position: absolute; inset: 0 0 auto; z-index: 20; display: flex; justify-content: space-between; align-items: flex-start; padding: 32px var(--pad); pointer-events: none; }
@@ -85,7 +84,6 @@ em { font-style: normal; color: var(--cream); }
 .faces__plus { background: var(--cream); color: var(--text); }
 .faces__plus:hover { background: #fff; }
 .avatar, .team__photo { background: linear-gradient(140deg, #d9c7a2, #9b7b55); color: var(--text); font-size: 15px; font-weight: 500; }
-.avatar > i, .team__photo > i { position: absolute; inset: 0; background: var(--img) center / cover no-repeat; }
 
 @media (max-width: 899px) { .header.is-open .faces { margin-top: 0; } }
 @media (min-width: 900px) { .mobile-only { display: none !important; } }
