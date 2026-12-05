@@ -56,7 +56,7 @@ Not carried over from Khopoli: the AI assistant, analytics, a newsletter and blo
 
 Also included: a custom right-click menu (`components/ui/context-menu.jsx`; text boxes and Shift + right-click keep the browser's own), a sitemap, robots file, icon, link-preview image and structured data; a hidden spam trap on every form; and a compact header that stays at the top once you scroll.
 
-**Motion:** page transitions; headline, light-ray and spotlight effects on the hero; a scrolling text band; reveal-on-scroll, count-up numbers and cursor-tilted cards (`components/motion.jsx` and the Motion part of `app/globals.css`); and a scroll progress line. All of it switches off when the visitor's device asks for reduced motion.
+**Motion:** page transitions; the home hero's Stellar Pursuit sky (`components/stellar-sky.jsx`, one WebGL shader: a hyperspace jump on arrival, a drifting nebula, the pursued star, shooting stars, a gravity lens under the cursor, warp on scroll; a still frame for reduced motion); a scrolling text band; reveal-on-scroll, count-up numbers and cursor-tilted cards (`components/motion.jsx` and the Motion part of `app/globals.css`); and a scroll progress line. All of it switches off when the visitor's device asks for reduced motion.
 
 Screenshots of every page, desktop and phone, are in `docs/screens/` (`node scripts/screens.cjs` retakes them against `npm start -- -p 3100`).
 

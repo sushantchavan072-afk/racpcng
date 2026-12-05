@@ -4,7 +4,7 @@ Everything on the site marked `SAMPLE` in `data/club.js` is hypothetical. Tick e
 
 ## Brand
 
-- [x] **Logo.** The header and footer use the Rotary wheel (drawn in `components/icons.jsx`) with the club name in text. `club-crest.png` is the club crest, shown on the Admin Portal sign-in.
+- [x] **Logo.** The header and footer use the Rotary wheel cropped from the club logo (`logos/rotary-wheel.png`) with the club name in text. `club-crest.png` is the club crest, shown on the Admin Portal sign-in.
 
 ## Photos (`public/images/`, see its README)
 

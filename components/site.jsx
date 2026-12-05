@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { club, ALL_PAGES, FAMILY_LOGOS, dateParts, upcomingEvents, reviews, allFaqs, coreMembers } from '../data/club';
-import { Star, ArrowUpRight, Icon, QuoteMark, Plus, RotaryWheel } from './icons';
+import { Star, ArrowUpRight, Icon, QuoteMark, Plus } from './icons';
 import { Socials } from './header';
 import { Avatar } from './avatar';
 import { imageExists } from '../lib/images';
@@ -233,7 +233,7 @@ export function Footer() {
     <footer className="footer">
       <div className="footer__top">
         <div>
-          <p className="footer__name"><RotaryWheel size={40} /> {club.name}</p>
+          <p className="footer__name"><Image src="/images/logos/rotary-wheel.png" alt="" width={253} height={252} className="logo__wheel" /> {club.name}</p>
           <p className="footer__muted">{club.district} · Sponsored by the {club.sponsor}</p>
         </div>
         <Socials />

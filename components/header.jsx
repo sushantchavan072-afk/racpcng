@@ -1,10 +1,11 @@
 'use client';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { club, NAV } from '../data/club';
 import { FaInstagram, FaFacebookF, FaLinkedinIn, FaYoutube } from 'react-icons/fa6';
-import { RotaryWheel, Menu } from './icons';
+import { Menu } from './icons';
 
 const SOCIAL = [
   ['instagram', 'Instagram', FaInstagram],
@@ -17,7 +18,7 @@ const SOCIAL = [
 export function Logo() {
   return (
     <Link href="/" className="logo" aria-label={`${club.name}, home`}>
-      <RotaryWheel /><span>{club.logoLines[0]}<br />{club.logoLines[1]}</span>
+      <Image src="/images/logos/rotary-wheel.png" alt="" width={253} height={252} className="logo__wheel" priority /><span>{club.logoLines[0]}<br />{club.logoLines[1]}</span>
     </Link>
   );
 }

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { club, quote, upcomingEvents, stats, waysToHelp, avenues, reviews } from '../data/club';
 import { Photo, EventList, Section, Cards, Stats, Testimonials, Faq, JoinBand, ButtonLink, Marquee, JoinFaces } from '../components/site';
 import { imageExists } from '../lib/images';
+import StellarSky from '../components/stellar-sky';
 import { ArrowUpRight, Play, QuoteMark, Star } from '../components/icons';
 
 export const metadata = {
@@ -14,9 +15,9 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <Photo src="hero.jpg" className="hero__photo photo--hero" label="Club members at a service project" priority />
-        <div className="spotlight" aria-hidden="true" />
+        <StellarSky />
         <div className="hero__copy">
+          <p className="eyebrow hero__theme">{club.theme.name} · Rotaract year {club.rotaractYear}</p>
           <h1 className="display">
             {club.headline.map(([plain, accent]) => <span key={plain}>{plain}<em>{accent}</em></span>)}
           </h1>
