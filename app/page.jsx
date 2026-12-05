@@ -3,6 +3,7 @@ import { club, quote, upcomingEvents, stats, waysToHelp, avenues, reviews, allFa
 import { Photo, EventList, Section, Cards, Stats, Testimonials, Faq, JoinBand, ButtonLink, JoinFaces } from '../components/site';
 import { imageExists } from '../lib/images';
 import { ArrowUpRight, Play, QuoteMark, Star } from '../components/icons';
+import ShootingStars from '../components/shooting-stars';
 
 export const metadata = {
   title: { absolute: `${club.name} | An invitation to serve, beautifully` },
@@ -16,6 +17,7 @@ export default function Home() {
       <section className="hero">
         <div className="hero__sky" aria-hidden="true" />
         <span className="hero__star" aria-hidden="true" />
+        <ShootingStars />
         <div className="hero__copy">
           <h1 className="display">
             {club.headline.map(([plain, accent]) => <span key={plain}>{plain}<em>{accent}</em></span>)}

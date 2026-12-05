@@ -3,9 +3,9 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { club, NAV, ALL_PAGES } from '../data/club';
+import { club, ALL_PAGES } from '../data/club';
 import { FaInstagram, FaFacebookF, FaLinkedinIn, FaYoutube } from 'react-icons/fa6';
-import { Menu, Plus } from './icons';
+import { Icon, Plus } from './icons';
 
 const SOCIAL = [
   ['instagram', 'Instagram', FaInstagram],
@@ -37,13 +37,17 @@ export function Socials() {
   );
 }
 
-/** Phones: a dark sheet with every page, in three groups that open one at a time. */
+// Phones: a bar along the bottom with the main pages, and "Menu" for the rest.
+const TABS = [['/', 'Home', 'house'], ['/about', 'About', 'info'], ['/events', 'Events', 'calendar-days'], ['/contact', 'Contact', 'mail']];
+
+/** Phones: a dark sheet rising from the bottom bar with every page, in three groups that open one at a time. */
 function MobileMenu({ open, pathname, close }) {
   const here = ALL_PAGES.findIndex(([, links]) => links.some(([, href]) => pathname.startsWith(href)));
   const [picked, setPicked] = useState(null); // [pathname, group] the visitor opened by hand
   const group = picked?.[0] === pathname ? picked[1] : here;
   return (
-    <div className={`mnav${open ? ' is-open' : ''}`} id="site-nav" inert={!open} data-lenis-prevent>
+    <div className={`mnav${open ? ' is-open' : ''}`} id="site-nav" inert={!open} data-lenis-prevent onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
+      <div className="mnav__sheet">
       <nav aria-label="All pages">
         <Link className="mnav__home" href="/" onClick={close} aria-current={pathname === '/' ? 'page' : undefined}>Home</Link>
         {ALL_PAGES.map(([title, links], i) => (
@@ -61,8 +65,21 @@ function MobileMenu({ open, pathname, close }) {
           </div>
         ))}
       </nav>
-      <Socials />
+      <div className="mnav__foot"><Socials /><Link href="/admin" className="mnav__sign" onClick={close}>Sign in</Link></div>
+      </div>
     </div>
+  );
+}
+
+function TabBar({ open, pathname, toggle, close }) {
+  const at = (href) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
+  return (
+    <nav className="tabbar" aria-label="Main">
+      {TABS.map(([href, label, icon]) => (
+        <Link key={href} href={href} onClick={close} aria-current={!open && at(href) ? 'page' : undefined}><Icon name={icon} size={22} /><span>{label}</span></Link>
+      ))}
+      <button type="button" aria-expanded={open} aria-controls="site-nav" onClick={toggle}><Icon name={open ? 'x' : 'layout-grid'} size={22} /><span>{open ? 'Close' : 'Menu'}</span></button>
+    </nav>
   );
 }
 
@@ -91,18 +108,27 @@ export default function Header() {
   return (
     <>
       <MobileMenu open={open} pathname={pathname} close={() => setOpenOn(null)} />
-      <header className={`header${compact ? ' header--compact' : ''}${open ? ' is-open' : ''}`}>
+      <TabBar open={open} pathname={pathname} toggle={() => setOpen(!open)} close={() => setOpenOn(null)} />
+      <header className={`header${compact ? ' header--compact' : ''}`}>
         <Logo />
-        <button className="header__toggle" aria-expanded={open} aria-controls="site-nav" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
-          <Menu />
-        </button>
         <div className="header__side">
           <Socials />
           <nav aria-label="Main">
             <ul>
-              {NAV.map((n) => (
-                <li key={n.href}><Link href={n.href} aria-current={pathname.startsWith(n.href) ? 'page' : undefined}>{n.label}</Link></li>
+              {/* Computers: every page in three groups, each opening while the mouse rests on it (or keyboard focus is inside). */}
+              {ALL_PAGES.map(([title, links]) => (
+                <li key={title} className={`navdrop${links.some(([, href]) => pathname.startsWith(href)) ? ' is-here' : ''}`}>
+                  <button type="button" className="navdrop__label" aria-haspopup="true">{title}<Plus size={13} /></button>
+                  <div className="navdrop__panel">
+                    <ul>
+                      {links.map(([label, href]) => (
+                        <li key={href}><Link href={href} aria-current={pathname.startsWith(href) ? 'page' : undefined}>{label}</Link></li>
+                      ))}
+                    </ul>
+                  </div>
+                </li>
               ))}
+              <li><Link href="/admin" className="navsign">Sign in</Link></li>
             </ul>
           </nav>
         </div>

@@ -29,7 +29,7 @@ npm run build    # production build
    | `ADMIN_PASSWORD` | The board's password for the Admin Portal at `/admin`. Without it the portal stays locked |
    | `GITHUB_TOKEN` | A fine-grained GitHub token with **Contents: read and write** on this repository only. The portal saves by committing to the repo, and Vercel then republishes the site |
    | `GITHUB_REPO`, `GITHUB_BRANCH` | Optional: by default the portal saves to the repository and branch Vercel built from (`sushantchavan072-afk/racpcng`, `main` when run elsewhere) |
-   | `FINANCE_KEY` | Optional: a long random secret that encrypts the finance sheet, join requests and reimbursement claims (`data/private/*.enc.json`). Defaults to the admin password; set it so that changing the password never locks the records |
+   | `FINANCE_KEY` | Optional: a long random secret that encrypts the finance sheet, join requests, the Inbox and reimbursement claims (`data/private/*.enc.json`). Defaults to the admin password; set it so that changing the password never locks the records |
 
 ## Pages
 
@@ -50,17 +50,17 @@ Same page structure as the Khopoli club site, in this site's own dark, warm desi
 
 ## Admin Portal (`/admin`)
 
-Ported from the Khopoli site, in this site's ink-and-cream design. After signing in with `ADMIN_PASSWORD`, the board edits events (with the Instagram link), the team, gallery, reviews and club details (the files in `data/content/`), keeps the finance sheet and budgets, sees membership requests from the Join page and settles reimbursement claims sent from `/reimbursement`. Every save is one commit to this repository. The portal and `/reimbursement` are hidden from search engines.
+Ported from the Khopoli site, in this site's ink-and-cream design. After signing in with `ADMIN_PASSWORD`, the board edits events (with the Instagram link), the team, gallery, reviews and club details (the files in `data/content/`), keeps the finance sheet and budgets, sees membership requests from the Join page, reads everything sent from the site's other forms in the **Inbox** (contact, patronage, reviews, board applications, avenue sign-ups; encrypted in `data/private/messages.enc.json`), downloads either as CSV, and settles reimbursement claims sent from `/reimbursement`. Every save is one commit to this repository. The portal and `/reimbursement` are hidden from search engines.
 
 Not carried over from Khopoli: the AI assistant, analytics, a newsletter and blog pagination.
 
-Also included: a custom right-click menu (`components/ui/context-menu.jsx`; text boxes and Shift + right-click keep the browser's own), a sitemap, robots file, icon, link-preview image and structured data; a hidden spam trap on every form; and a compact header that stays at the top once you scroll.
+Also included: a custom right-click menu (`components/ui/context-menu.jsx`; text boxes and Shift + right-click keep the browser's own), a sitemap, robots file, icon, link-preview image and structured data; a hidden spam trap on every form; the site's own dropdowns in forms (no browser select menus); on computers, a header whose three page groups open as dropdowns while the mouse rests on them, plus a "Sign in" link to the Admin Portal, shrinking into a bar that stays at the top once you scroll; on phones, a bar along the bottom (Home, About, Events, Contact, Menu) whose Menu raises a sheet with every page.
 
-**Motion:** smooth, weighted scrolling (Lenis; mouse and trackpad only, off for touch, reduced motion and the Admin Portal); page transitions; a quiet night sky behind the home headline for the Stellar Pursuit theme (CSS only: slowly drifting stars and one softly glowing star); shooting stars on every click or tap and now and then on their own (`components/shooting-stars.jsx`); reveal-on-scroll, count-up numbers and cursor-tilted cards (`components/motion.jsx` and the Motion part of `app/globals.css`); and a scroll progress line. All of it switches off when the visitor's device asks for reduced motion, and every animation moves only position and opacity (no blur or size changes), so it runs on the graphics chip; `npm run check:pages` fails if one doesn't.
+**Motion:** smooth, weighted scrolling (Lenis; mouse and trackpad only, off for touch, reduced motion and the Admin Portal); page transitions; a quiet night sky behind the home headline for the Stellar Pursuit theme (CSS only: slowly drifting stars and one softly glowing star); shooting stars in the home hero's sky only, one on every click or tap there and now and then on their own (`components/shooting-stars.jsx`); reveal-on-scroll, count-up numbers and cursor-tilted cards (`components/motion.jsx` and the Motion part of `app/globals.css`); and a scroll progress line. All of it switches off when the visitor's device asks for reduced motion, and every animation moves only position and opacity (no blur or size changes), so it runs on the graphics chip; `npm run check:pages` fails if one doesn't.
 
 Screenshots of every page, desktop and phone, are in `docs/screens/` (`node scripts/screens.cjs` retakes them against `npm start -- -p 3100`).
 
-**Checks:** `npm test` (data, guards against glass and italics, sitemap, spam trap) and `npm run check:pages` against a running build (no errors, even home tiles, join on home only, full avenue pages, contrast, sticky header, page descriptions, no sideways scroll at 320px).
+**Checks:** `npm test` (data, guards against glass and italics, sitemap, spam trap) and `npm run check:pages` against a running build (no errors, even home tiles, join on home only, full avenue pages, contrast, sticky header on computers and bottom bar on phones, page descriptions, no sideways scroll at 320px).
 
 ## Editing common things
 

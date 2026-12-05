@@ -11,6 +11,7 @@ import { GalleryTab, ReviewsTab, DetailsTab } from './more';
 import OverviewTab from './overview';
 import FinanceTab, { rotaractYearOf, rupees } from './finance';
 import MembersTab from './members';
+import InboxTab from './inbox';
 import { Field, api, whenSaved } from './shared';
 import { tidyDraft } from './tidy';
 import { Icon } from '../icons';
@@ -31,6 +32,7 @@ const SECTIONS = [
   ['events', 'Events', 'Events', anim('calendar-days')],
   ['team', 'Team', 'Team', anim('users')],
   ['members', 'Members', 'Members', anim('user')],
+  ['inbox', 'Inbox', 'Inbox', anim('inbox')],
   ['gallery', 'Gallery', 'Gallery', anim('image')],
   ['reviews', 'Reviews', 'Reviews', anim('message-square')],
   ['finance', 'Finance', 'Finance', anim('wallet')],
@@ -502,6 +504,7 @@ export default function AdminApp() {
           {view === 'gallery' && <GalleryTab gallery={draft.gallery} photoUrl={photoUrl} update={update('gallery')} addUpload={addUpload} notify={notify} />}
           {view === 'reviews' && <ReviewsTab reviews={draft.reviews} update={update('reviews')} />}
           {view === 'site' && <DetailsTab site={draft.site} update={update('site')} />}
+          {view === 'inbox' && <InboxTab notify={notify} />}
           {view === 'members' && (draft.finance
             ? <MembersTab finance={draft.finance} update={update('finance')} team={draft.team} joins={joins} setJoins={setJoins} joinsReady={joinsReady} joinsError={joinsError} notify={notify} rupees={rupees} rotaractYearOf={rotaractYearOf} page={membersPage} setPage={setMembersPage} ready={financeReady && status.canSave} />
             : <p className="adm-notice">The member list couldn’t be opened. {financeError}</p>)}

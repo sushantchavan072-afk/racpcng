@@ -5,7 +5,6 @@ import { Footer } from '../components/site';
 import { club, SITE_URL } from '../data/club';
 import Motion from '../components/motion';
 import ContextMenu from '../components/ui/context-menu';
-import ShootingStars from '../components/shooting-stars';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -37,7 +36,6 @@ export default function RootLayout({ children }) {
         <Footer />
         <Motion />
         <ContextMenu />
-        <ShootingStars />
         <div className="progress" aria-hidden="true" />
       </body>
     </html>

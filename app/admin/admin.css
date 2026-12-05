@@ -1088,7 +1088,7 @@ body:has(.admin):not(:has(.adm-gate)) {
   --adm-active: #efe3c6; --adm-hover: #efe3c6; --focus: 0 0 0 2px #efe3c6;
 }
 body:has(.admin) { background: #1c1918 !important; background-image: none !important; color: #fff; }
-body:has(.admin) .header, body:has(.admin) .footer, body:has(.admin) .progress { display: none; }
+body:has(.admin) .header, body:has(.admin) .footer, body:has(.admin) .progress, body:has(.admin) .tabbar, body:has(.admin) .mnav { display: none; }
 .admin, .admin * { font-family: var(--font); }
 .admin { color: #fff; font-weight: 300; background: radial-gradient(50% 60% at 85% 10%, rgba(240, 174, 92, .12), transparent 70%), #1c1918 !important; }
 .admin h1, .admin h2, .admin h3, .admin strong { color: #fff; }
@@ -1281,3 +1281,9 @@ body:has(.adm-gate) { background: #0b0a0d !important; }
 /* A field beside a taller one (with a hint) keeps its label and control together at the top */
 .admin .adm-field { align-content: start; }
 .admin .pill-select:not(.is-compact) .pill-select-chev { width: 22px !important; height: 22px !important; }
+
+/* ---------- Inbox: a message's fields, label above value ---------- */
+.adm-message { display: grid; gap: 10px; margin: 0; }
+.adm-message > div { display: grid; gap: 2px; }
+.adm-message dt { color: var(--muted); font-size: 12.5px; letter-spacing: .02em; }
+.adm-message dd { margin: 0; color: var(--text-2); font-size: 14.5px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }

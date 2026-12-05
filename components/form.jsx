@@ -2,11 +2,14 @@
 import { useState } from 'react';
 import { club, FORM_ENDPOINT } from '../data/club';
 import { ArrowUpRight } from './icons';
+import { PillSelect } from './ui';
 import { HONEYPOT, isSpam } from '../lib/forms';
 
 /**
  * One form for every page. fields: [{ name, label, type?, required?, options?, rows?, pattern?, title?, autoComplete? }]
- * Posts to FORM_ENDPOINT when set; otherwise opens the visitor's email app addressed to the club.
+ * Every entry is kept for the Admin Portal: the Join page's in Join requests (saveTo="/api/join"), every other
+ * form's in the Inbox (/api/messages). It is also posted to FORM_ENDPOINT when that is set; if nothing could
+ * be saved, the visitor's email app opens addressed to the club instead, so no message is ever lost.
  */
 export default function Form({ title, intro, subject, fields, submitLabel = 'Send', saveTo }) {
   const [status, setStatus] = useState('');
@@ -17,18 +20,17 @@ export default function Form({ title, intro, subject, fields, submitLabel = 'Sen
     const data = Object.fromEntries(new FormData(form));
     if (isSpam(data)) { form.reset(); setStatus('Thank you! We will be in touch soon.'); return; } // a bot: look normal, send nothing
     delete data[HONEYPOT];
-    // saveTo: also kept for the Admin Portal (e.g. Join requests). If that works and no form service is set, it counts as sent.
+    // Kept for the Admin Portal. If that works and no form service is set, it counts as sent.
+    setStatus('Sending…');
+    const body = saveTo ? data : { form: subject, fields: fields.map((f) => [f.label, data[f.name] ?? '']) };
     let saved = false;
-    if (saveTo) {
-      try { saved = (await fetch(saveTo, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })).ok; } catch { /* sent the usual way below */ }
-    }
+    try { saved = (await fetch(saveTo || '/api/messages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })).ok; } catch { /* sent the usual way below */ }
     if (saved && !FORM_ENDPOINT) { form.reset(); setStatus('Thank you! We will be in touch soon.'); return; }
     if (!FORM_ENDPOINT) {
-      const body = fields.map((f) => `${f.label}: ${data[f.name] ?? ''}`).join('\n');
-      location.href = `mailto:${club.email}?subject=${encodeURIComponent(`${subject}: ${club.name}`)}&body=${encodeURIComponent(body)}`;
+      const text = fields.map((f) => `${f.label}: ${data[f.name] ?? ''}`).join('\n');
+      location.href = `mailto:${club.email}?subject=${encodeURIComponent(`${subject}: ${club.name}`)}&body=${encodeURIComponent(text)}`;
       return;
     }
-    setStatus('Sending…');
     try {
       // Google Apps Script only accepts "simple" requests from a browser, so for it the JSON goes as plain text.
       const toSheets = /script\.google(usercontent)?\.com/.test(FORM_ENDPOINT);
@@ -55,12 +57,9 @@ export default function Form({ title, intro, subject, fields, submitLabel = 'Sen
       </div>
       {fields.map(({ name, label, options, rows, ...rest }) => (
         <label key={name}>
-          {label}{rest.required && <span aria-hidden="true"> *</span>}
+          <span>{label}{rest.required && <span aria-hidden="true"> *</span>}</span>
           {options ? (
-            <select name={name} required={rest.required} defaultValue="">
-              <option value="" disabled>Choose one</option>
-              {options.map((o) => <option key={o}>{o}</option>)}
-            </select>
+            <PillSelect name={name} options={options} defaultValue="" placeholder="Choose one" required={rest.required} ariaLabel={label} />
           ) : rows ? (
             <textarea name={name} rows={rows} {...rest} />
           ) : (

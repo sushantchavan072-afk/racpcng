@@ -60,14 +60,6 @@ export const SITE_URL = (
 /** Optional form backend (Formspree, Getform, Google Apps Script). When set, forms POST here instead of opening email. */
 export const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT || '';
 
-export const NAV = [
-  { href: '/about', label: 'About' },
-  { href: '/avenues', label: 'Avenues' },
-  { href: '/events', label: 'Events' },
-  { href: '/blog', label: 'Journal' },
-  { href: '/contact', label: 'Contact' },
-];
-
 /** Every page, listed in the footer. */
 export const ALL_PAGES = [
   ['The Club', [['Our story', '/about'], ['The members', '/teams'], ['Avenues of service', '/avenues'], ['Events', '/events'], ['Journal', '/blog'], ['Gallery', '/gallery']]],

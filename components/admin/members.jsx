@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { FaCakeCandles, FaChevronLeft, FaEnvelope, FaPhone, FaPlus, FaTrashCan, FaUsers, FaWhatsapp } from 'react-icons/fa6';
+import { FaCakeCandles, FaChevronLeft, FaDownload, FaEnvelope, FaPhone, FaPlus, FaTrashCan, FaUsers, FaWhatsapp } from 'react-icons/fa6';
 import { DatePicker, PillSelect, Segmented } from '../ui';
-import { Badge, Empty, Field, SectionHead, niceDate, plural, tag, todayIso } from './shared';
+import { Badge, Empty, Field, SectionHead, niceDate, plural, saveCsv, tag, todayIso } from './shared';
 import { LISTS } from './team';
 
 /**
@@ -269,6 +269,10 @@ function Requests({ tabs, joins, setJoins, members, onJoined, notify, ready, err
         <PillSelect className="is-compact" options={FILTERS.map(([k, l]) => (k === 'open' ? `${l} (${joins.filter(isOpen).length})` : l))} ariaLabel="Show"
           value={show === 'open' ? `Open (${joins.filter(isOpen).length})` : FILTERS.find(([k]) => k === show)[1]}
           onChange={(v) => setShow(FILTERS.find(([, l]) => v.startsWith(l))[0])} />
+        <button type="button" className="adm-btn is-ghost is-small" disabled={!shown.length} onClick={() => saveCsv(`join-requests-${show}-${today}`, [
+          ['Received', 'Status', 'Name', 'Phone', 'Email', 'College or work', 'Avenue', 'Why they want to join', 'Note'],
+          ...shown.map((r) => [new Date(r.at).toLocaleString('en-IN'), STATUS[r.status][0], r.name, r.phone, r.email, r.occupation, r.avenue, r.why, r.note]),
+        ])}><FaDownload size={12} aria-hidden="true" /> CSV</button>
       </div>
       {!shown.length && <Empty title={show === 'open' ? 'No open requests.' : 'Nothing here yet.'}>Applications from the website’s Join page appear here. Changes to them are saved straight away.</Empty>}
       <ul className="adm-requests">

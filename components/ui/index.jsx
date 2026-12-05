@@ -44,13 +44,14 @@ export function Segmented({ options, value, onChange, label }) {
  * layer on top of the page (so cards and sections below can never cover it) and follows its button
  * when the page scrolls or resizes.
  */
-export function PillSelect({ id, name, options, value: controlled, defaultValue, onChange, ariaLabel, className = '', multiple = false, placeholder = 'None' }) {
+export function PillSelect({ id, name, options, value: controlled, defaultValue, onChange, ariaLabel, className = '', multiple = false, placeholder = 'None', required = false }) {
   const initial = defaultValue ?? options[0];
   const [inner, setInner] = useState(initial);
   const value = controlled ?? inner;
   // multiple: `value` is an array; picking an option ticks or unticks it and the list stays open.
   const picked = (o) => (multiple ? (value ?? []).includes(o) : o === value);
-  const shown = multiple ? ((value ?? []).length ? value.join(', ') : placeholder) : value;
+  const empty = multiple ? !(value ?? []).length : !value;
+  const shown = empty ? placeholder : multiple ? value.join(', ') : value;
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const [pos, setPos] = useState(null); // where the open list sits on screen
@@ -131,10 +132,13 @@ export function PillSelect({ id, name, options, value: controlled, defaultValue,
         onClick={() => (open ? close(false) : show())}
         onKeyDown={(e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); show(); } }}
       >
-        <span className={`pill-select-value${multiple && !(value ?? []).length ? ' is-placeholder' : ''}`}>{shown}</span>
+        <span className={`pill-select-value${empty ? ' is-placeholder' : ''}`}>{shown}</span>
         <span className="pill-select-chev" aria-hidden="true"><ChevronDown size={12} /></span>
       </button>
-      {name && <input type="hidden" name={name} value={multiple ? (value ?? []).join(', ') : value} />}
+      {name && (required
+        // A real (invisible) input under the button, so the browser's "please choose" check works and points here.
+        ? <input className="pill-select-req" tabIndex={-1} aria-hidden="true" name={name} required value={multiple ? (value ?? []).join(', ') : value} onChange={() => {}} />
+        : <input type="hidden" name={name} value={multiple ? (value ?? []).join(', ') : value} />)}
       {open && pos && createPortal(
         <ul
           ref={list} id={listId} className={`pill-select-list ${pos.up ? 'is-up' : ''}${multiple ? ' is-multi' : ''}`} role="listbox" tabIndex={-1} aria-multiselectable={multiple || undefined}
