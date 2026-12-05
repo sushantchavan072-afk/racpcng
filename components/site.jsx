@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { club, ALL_PAGES, FAMILY_LOGOS, dateParts, upcomingEvents, reviews, allFaqs, coreMembers } from '../data/club';
-import { Star, ArrowUpRight, Icon, QuoteMark, Plus } from './icons';
+import { ArrowUpRight, Icon, QuoteMark, Plus } from './icons';
 import { Socials } from './header';
 import { Avatar } from './avatar';
 import { FaqItem } from './ui/faq-item';
@@ -195,16 +195,6 @@ function EventRow({ event }) {
       <h3 className="event__title"><Link href={`/events/${event.slug}`}>{main}{sub && <span className="event__sub">{sub}</span>}</Link></h3>
       <p className="event__time">{[event.place, event.time].filter(Boolean).join(' · ')}</p>
     </article>
-  );
-}
-
-/** A giant line of text that slides across forever. */
-export function Marquee({ words = [club.theme.name, 'Chase the stars', club.shortName, 'Create the legacy', 'Service above self'] }) {
-  const line = words.map((w) => <span key={w}>{w}<Star size={40} width={1.6} /></span>);
-  return (
-    <div className="marquee" aria-hidden="true">
-      <div className="marquee__track">{line}{line}</div>
-    </div>
   );
 }
 

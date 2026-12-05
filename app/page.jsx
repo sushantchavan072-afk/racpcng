@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { club, quote, upcomingEvents, stats, waysToHelp, avenues, reviews, allFaqs } from '../data/club';
-import { Photo, EventList, Section, Cards, Stats, Testimonials, Faq, JoinBand, ButtonLink, Marquee, JoinFaces } from '../components/site';
+import { Photo, EventList, Section, Cards, Stats, Testimonials, Faq, JoinBand, ButtonLink, JoinFaces } from '../components/site';
 import { imageExists } from '../lib/images';
 import { ArrowUpRight, Play, QuoteMark, Star } from '../components/icons';
 
@@ -60,8 +60,6 @@ export default function Home() {
       </section>
 
       <EventList events={upcomingEvents()} empty="The next gathering is being planned. Follow us on Instagram to hear first." />
-
-      <Marquee />
 
       <Section tone="light" eyebrow="Seven avenues" title={<>The many forms <em>of giving</em></>} lead={club.intro}>
         <Cards items={avenues.slice(0, 3).map((a) => ({ title: a.name, body: a.text, href: `/avenues/${a.slug}`, icon: a.icon }))} />
