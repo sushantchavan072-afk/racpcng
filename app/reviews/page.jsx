@@ -9,18 +9,30 @@ export default function Reviews() {
   return (
     <>
       <PageHero tone="cream" eyebrow="Testimonials" title={<>Kind <em>words</em></>} lead="Reflections from our members, volunteers and the partners we are honoured to serve beside." />
-      <figure className="pull-quote">
-        <QuoteMark />
-        <blockquote>{reviews[0].quote}</blockquote>
-        <figcaption>{reviews[0].name}<span>{reviews[0].role}</span></figcaption>
-      </figure>
-      <Section tone="light">
-        <ul className="masonry">
-          {reviews.slice(1).map((r) => (
-            <li key={r.quote}><figure><blockquote>{r.quote}</blockquote><figcaption>{r.name}<span>{r.role}</span></figcaption></figure></li>
-          ))}
-        </ul>
-      </Section>
+      {reviews.length > 0 ? (
+        <>
+          <figure className="pull-quote">
+            <QuoteMark />
+            <blockquote>{reviews[0].quote}</blockquote>
+            <figcaption>{reviews[0].name}<span>{reviews[0].role}</span></figcaption>
+          </figure>
+          {reviews.length > 1 && (
+            <Section tone="light">
+              <ul className="masonry">
+                {reviews.slice(1).map((r) => (
+                  <li key={r.quote}><figure><blockquote>{r.quote}</blockquote><figcaption>{r.name}<span>{r.role}</span></figcaption></figure></li>
+                ))}
+              </ul>
+            </Section>
+          )}
+        </>
+      ) : (
+        <figure className="pull-quote">
+          <QuoteMark />
+          <blockquote>The first words on this page could be yours.</blockquote>
+          <figcaption>Write to us below; we publish only what you permit.</figcaption>
+        </figure>
+      )}
       <section className="split split--top">
         <div className="prose">
           <p className="eyebrow">Your reflection</p>

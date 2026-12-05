@@ -203,7 +203,7 @@ function EventRow({ event }) {
 }
 
 /** A giant line of text that slides across forever. */
-export function Marquee({ words = ['Service above self', club.shortName, 'An invitation to serve, beautifully', club.district] }) {
+export function Marquee({ words = [club.theme.name, 'Chase the stars', club.shortName, 'Create the legacy', 'Service above self'] }) {
   const line = words.map((w) => <span key={w}>{w}<Star size={40} width={1.6} /></span>);
   return (
     <div className="marquee" aria-hidden="true">
@@ -233,7 +233,7 @@ export function Footer({ hasClubLogo = false }) {
       <div className="footer__top">
         <div>
           {hasClubLogo
-            ? <img src="/images/logos/club-logo.svg" alt={club.name} className="footer__lockup" /> // eslint-disable-line @next/next/no-img-element
+            ? <Image src="/images/logos/club-logo.png" alt={club.name} width={1404} height={297} className="footer__lockup" />
             : <p className="footer__name"><Star size={36} /> {club.name}</p>}
           <p className="footer__muted">{club.district} · Sponsored by the {club.sponsor}</p>
         </div>

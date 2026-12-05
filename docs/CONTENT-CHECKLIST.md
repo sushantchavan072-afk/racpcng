@@ -4,7 +4,7 @@ Everything on the site marked `SAMPLE` in `data/club.js` is hypothetical. Tick e
 
 ## Brand
 
-- [ ] **Official club logo.** Download the Rotaract Masterbrand Signature with "Pune Camp Next Gen" from Rotary's Brand Center (brandcenter.rotary.org) and save it as `public/images/logos/club-logo.svg`. It replaces the star in the header and footer automatically.
+- [x] **Official club logo.** `public/images/logos/club-logo.png` (the Rotaract lockup, recoloured white; the site turns it black on light pages). `club-crest.png` is the club crest.
 
 ## Photos (`public/images/`, see its README)
 

@@ -24,7 +24,7 @@ export default function Contact() {
         <div className="prose">
           <p className="eyebrow">Correspondence</p>
           <h2>However we may be of service</h2>
-          <p>You are welcome to call or message the secretary on <a href={`tel:+91${club.phone}`}>+91 {club.phone}</a>, or follow each project as it unfolds.</p>
+          <p>{club.phone ? <>You are welcome to call or message the president on <a href={`tel:+91${club.phone}`}>+91 {club.phone}</a>, or follow each project as it unfolds.</> : 'Write to us here, or follow each project as it unfolds on Instagram.'}</p>
           <Socials />
         </div>
         <Form title="Write to us" subject="Website enquiry" fields={[

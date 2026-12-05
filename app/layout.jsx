@@ -26,7 +26,7 @@ const orgJsonLd = {
 };
 
 export default function RootLayout({ children }) {
-  const hasClubLogo = imageExists('logos/club-logo.svg');
+  const hasClubLogo = imageExists('logos/club-logo.png');
   return (
     <html lang="en-IN">
       <body>

@@ -4,9 +4,17 @@
  *
  * Voice: refined and warm, never exclusive. Membership is open to anyone 18+, so the copy invites rather than gatekeeps.
  *
- * SAMPLE: the team, events, posts, reviews, gallery captions, email and links below are hypothetical
- * placeholders written to show the site's structure. Replace them with the club's real details before going live.
+ * Events, the team, the gallery, reviews and the club's contact details live in data/content/*.json, so the
+ * Admin Portal (/admin) can edit them; this file shapes them for the pages. Anything still marked SAMPLE
+ * (posts, avenue aims, some contact details) is a placeholder to replace before going live.
  */
+import site from './content/site.json' with { type: 'json' };
+import team from './content/team.json' with { type: 'json' };
+import eventList from './content/events.json' with { type: 'json' };
+import galleryList from './content/gallery.json' with { type: 'json' };
+import reviewList from './content/reviews.json' with { type: 'json' };
+
+const president = team.officers.find((o) => o.role === 'President') ?? {};
 
 export const club = {
   name: 'Rotaract Club of Pune Camp Next Gen',
@@ -22,21 +30,26 @@ export const club = {
   subline: ['A distinguished circle of young leaders,', 'devoted to Pune and to one another'],
   intro:
     'We are a circle of students and young professionals who believe service deserves the same care as any fine craft: considered, generous and beautifully kept. Our city is our cause; each other, our company.',
-  email: 'rotaract.punecampnextgen@gmail.com', // SAMPLE
-  phone: '9800000000', // SAMPLE
-  meetingPlace: 'Rotary Hall, Camp, Pune', // SAMPLE
-  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Camp+Pune',
-  // Leave a link empty ('') to hide its button.
-  social: {
-    x: 'https://x.com/', // SAMPLE
-    facebook: 'https://www.facebook.com/', // SAMPLE
-    instagram: 'https://www.instagram.com/', // SAMPLE
+  email: site.email,
+  phone: site.showPresidentPhone ? president.phone : '',
+  meetingPlace: site.meetingPlace,
+  mapUrl: site.mapUrl,
+  // Empty links are hidden (edited on the admin page).
+  social: site.social,
+  videoUrl: site.social.instagram, // the home video tile opens the club's Instagram
+  rotaractYear: team.rotaractYear,
+  theme: {
+    name: 'Stellar Pursuit',
+    tagline: 'Chase the stars. Create the legacy.',
+    lines: [
+      ['Stellar', 'means stars: the highest standard of excellence, brilliance and aspiration.'],
+      ['Pursuit', 'means the journey: the relentless effort to grow, to lead.'],
+      ['Stellar Pursuit', 'is our promise to chase excellence with purpose, guided by our values and driven by the courage to make a difference.'],
+    ],
+    close: ['With each step, we move forward.', 'With each star, we rise higher.', 'Together, we pursue a legacy that shines.'],
   },
-  videoUrl: 'https://www.instagram.com/', // SAMPLE: the home video tile opens this
-  rotaractYear: '2026–27',
 };
 
-/** Optional form backend (Formspree, Getform, Google Apps Script). When set, forms POST here instead of opening email. */
 /** The public address of the site, for sitemap, share links and structured data. */
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL
@@ -44,6 +57,7 @@ export const SITE_URL = (
   || 'http://localhost:3000'
 ).replace(/\/$/, '');
 
+/** Optional form backend (Formspree, Getform, Google Apps Script). When set, forms POST here instead of opening email. */
 export const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT || '';
 
 export const NAV = [
@@ -85,7 +99,8 @@ export const quote = {
 };
 
 
-/* ---------------- Avenues of service (team names, aims and initiatives: SAMPLE) ---------------- */
+/* ---------------- Avenues of service (aims, focus areas and some initiatives: SAMPLE) ---------------- */
+// lead: the board role that directs the avenue (see data/content/team.json).
 export const avenues = [
   { slug: 'community-service', name: 'Community Service', focus: 'Pune, first and always', lead: 'Community Service Director',
     text: 'Health camps, school partnerships and restorations of shared spaces, conceived alongside the very people they serve.',
@@ -100,11 +115,10 @@ export const avenues = [
       { title: 'Shared spaces', body: 'Hills, lanes and public gardens planted, cleaned and cared for with the people who use them.' },
     ],
     signature: [
-      { name: 'The Gift of Life', body: 'A twice-yearly blood donation drive with a hospital blood bank, open to every donor in Pune Camp.' },
-      { name: 'Warmth for All', body: 'A winter collection of blankets and clothing, sorted by size and handed over in person at the station.' },
-    ],
-    team: [{ name: 'Rtr. Pranav Shinde', role: 'Blood Donation Chair' }, { name: 'Rtr. Aditi Rao', role: 'Environment Chair' }, { name: 'Rtr. Devika Sathe', role: 'Avenue Member' }] },
-  { slug: 'professional-development', name: 'Professional Development', focus: 'Mastery, shared', lead: 'Professional Development Director',
+      { name: 'Urban Roots', body: 'A Miyawaki-method urban forest planted with NIBM Forest Volunteers, dense and native, grown to last.' },
+      { name: 'Independence Day at Access Life', body: 'A day spent with children battling cancer and their parents, marking the nation’s freedom together.' },
+    ] },
+  { slug: 'professional-development', name: 'Professional Development', focus: 'Mastery, shared', lead: 'Professional Assistance Officer',
     text: 'Intimate masterclasses, mentorship and candid conversations with accomplished professionals.',
     intro: [
       'Professional Development brings members face to face with people who are very good at what they do, in rooms small enough for real questions.',
@@ -117,9 +131,8 @@ export const avenues = [
       { title: 'Careers', body: 'Résumé reviews, mock interviews and honest talks about first jobs and second chances.' },
     ],
     signature: [
-      { name: 'Résumé Atelier', body: 'A morning of one-to-one résumé reviews with hiring managers, open to students across Pune.' },
-    ],
-    team: [{ name: 'Rtr. Nikhil Bapat', role: 'Mentorship Chair' }, { name: 'Rtr. Saloni Kapoor', role: 'Avenue Member' }] },
+      { name: 'Rescue Ready', body: 'First aid and CPR training led by Dr. Dipali Mule, co-hosted with three Rotaract clubs of Pune.' },
+    ] },
   { slug: 'club-service', name: 'Club Service', focus: 'The art of belonging', lead: 'Club Service Director',
     text: 'Fellowship evenings, inductions and the quiet stewardship that keeps a close-knit circle thriving.',
     intro: [
@@ -133,11 +146,10 @@ export const avenues = [
       { title: 'Assemblies', body: 'Well-run club meetings that start on time and end with decisions.' },
     ],
     signature: [
-      { name: 'Sunrise at Sinhagad', body: 'Our winter trek to the fort, followed by breakfast together at the top.' },
-      { name: 'Installation Evening', body: 'The night a new board takes office, with families and our sponsoring Rotary club.' },
-    ],
-    team: [{ name: 'Rtr. Siddharth Wagh', role: 'Sports & Fellowship Chair' }, { name: 'Rtr. Ananya Kelkar', role: 'Avenue Member' }] },
-  { slug: 'international-service', name: 'International Service', focus: 'A world of friends', lead: 'International Service Director',
+      { name: 'Club Awards', body: 'A getaway at Sorina Villa, Khadakwasla, with games, Mafia and awards for the members who carried the year.' },
+      { name: 'Sunday Funday', body: 'An afternoon for prospects: twisted movie trailers, board drawing and live bingo.' },
+    ] },
+  { slug: 'international-service', name: 'International Service', focus: 'A world of friends', lead: 'International Service Officer',
     text: 'Twin-club exchanges and global Rotaract initiatives, thoughtfully adapted to what Pune can deliver with excellence.',
     intro: [
       'International Service connects the club with Rotaractors in other countries, through twin clubs, joint projects and letters that turn into friendships.',
@@ -151,9 +163,8 @@ export const avenues = [
     ],
     signature: [
       { name: 'Letters Across Borders', body: 'Pen-pal pairings between our members and a twin club, ending in a joint service day.' },
-    ],
-    team: [{ name: 'Rtr. Farhan Qureshi', role: 'Twin Club Chair' }, { name: 'Rtr. Leah D’Souza', role: 'Avenue Member' }] },
-  { slug: 'public-relations', name: 'Public Relations', focus: 'Stories told with care', lead: 'Public Relations Director',
+    ] },
+  { slug: 'public-relations', name: 'Public Relations', focus: 'Stories told with care', lead: 'Public Relations Officer',
     text: 'Every project chronicled with honesty and elegance, so partners and future members see our work as it truly is.',
     intro: [
       'Public Relations tells the club’s story outside the club: to the press, to partners and to the students who might join us next year.',
@@ -167,8 +178,7 @@ export const avenues = [
     ],
     signature: [
       { name: 'The Journal', body: 'The club’s own stories on this website, written by members after each project.' },
-    ],
-    team: [{ name: 'Rtr. Kavya Menon', role: 'Digital Communications Chair' }, { name: 'Rtr. Ritika Ghosh', role: 'Avenue Member' }] },
+    ] },
   { slug: 'dei', name: 'Diversity, Equity & Inclusion', focus: 'A seat for everyone', lead: 'DEI Director',
     text: 'Ensuring every background in the city finds a warm welcome at our table.',
     intro: [
@@ -183,8 +193,7 @@ export const avenues = [
     ],
     signature: [
       { name: 'Open Table', body: 'A free monthly evening where members bring a friend who has never been to a Rotaract event.' },
-    ],
-    team: [{ name: 'Rtr. Imran Pathan', role: 'Accessibility Chair' }, { name: 'Rtr. Gauri Naik', role: 'Avenue Member' }] },
+    ] },
   { slug: 'public-image', name: 'Public Image', focus: 'The signature', lead: 'Public Image Director',
     text: 'A consistent, considered identity that lets the club’s work be recognised across the district.',
     intro: [
@@ -199,41 +208,19 @@ export const avenues = [
     ],
     signature: [
       { name: 'The Brand Kit', body: 'A single folder with our logo, colours and templates, kept current for every member.' },
-    ],
-    team: [{ name: 'Rtr. Varun Joshi', role: 'Photography Chair' }, { name: 'Rtr. Sana Mirza', role: 'Avenue Member' }] },
+    ] },
 ];
 
-/* ---------------- Team (SAMPLE) ---------------- */
+/* ---------------- Team (data/content/team.json, edited on the admin page) ---------------- */
 // Photos: public/images/team/<slug>.jpg, where <slug> is the name without "Rtr." in lower case with dashes.
 
-export const coreMembers = [
-  { name: 'Rtr. Aarav Kulkarni', role: 'President', bio: 'Sets the tone for the year, presides over the board and holds the club to every promise it makes.' },
-  { name: 'Rtr. Ishita Deshpande', role: 'Secretary', bio: 'Keeper of the record and the first gracious reply to every enquiry.' },
-  { name: 'Rtr. Kabir Shaikh', role: 'Treasurer', bio: 'Stewards every rupee with care and publishes the account of each project in full.' },
-  { name: 'Rtr. Meera Joshi', role: 'President Elect', bio: 'Shadows the presidency this year and composes the calendar for the next.' },
-  { name: 'Rtr. Rohan Patil', role: 'Immediate Past President', bio: 'Brings the wisdom of last year to the table and mentors new directors.' },
-  { name: 'Rtn. Anil Mehta', role: 'Club Mentor', bio: 'A member of our sponsoring Rotary club who guides the board and opens doors to larger ambitions.' },
-];
-
-export const boardOfDirectors = [
-  { name: 'Rtr. Sneha Pawar', role: 'Community Service Director' },
-  { name: 'Rtr. Yash Gokhale', role: 'Professional Development Director' },
-  { name: 'Rtr. Tanvi Bhosale', role: 'Club Service Director' },
-  { name: 'Rtr. Arjun Nair', role: 'International Service Director' },
-  { name: 'Rtr. Riya Fernandes', role: 'Public Relations Director' },
-  { name: 'Rtr. Zoya Khan', role: 'DEI Director' },
-  { name: 'Rtr. Omkar Jadhav', role: 'Public Image Director' },
-  { name: 'Rtr. Neha Iyer', role: 'Sergeant-at-Arms' },
-];
-
-export const chairpersons = [
-  { name: 'Rtr. Pranav Shinde', role: 'Blood Donation Chair' },
-  { name: 'Rtr. Aditi Rao', role: 'Environment Chair' },
-  { name: 'Rtr. Siddharth Wagh', role: 'Sports & Fellowship Chair' },
-  { name: 'Rtr. Kavya Menon', role: 'Digital Communications Chair' },
-];
-
+const person = (m) => ({ ...m, role: m.roles.join(' & ') });
+export const coreMembers = team.coreMembers.map(person);
+export const boardOfDirectors = team.boardOfDirectors.map(person);
+export const chairpersons = team.chairpersons.map(person);
 export const allMembers = [...coreMembers, ...boardOfDirectors, ...chairpersons];
+/** Each person once, even when they hold roles in two lists. */
+export const uniqueMembers = [...new Map(allMembers.map((m) => [m.name, m])).values()];
 
 export function memberSlug(name) {
   return name.replace(/^Rt[rn]\.?\s*/i, '').toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
@@ -243,37 +230,14 @@ export function initials(name) {
   return name.replace(/^Rt[rn]\.?\s*/i, '').split(' ').filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join('');
 }
 
-/* ---------------- Events (SAMPLE) ---------------- */
+/* ---------------- Events (data/content/events.json, edited on the admin page) ---------------- */
 // date: 'YYYY-MM-DD'. Past events drop off Upcoming by themselves. Photo: public/images/events/<slug>.jpg
 
-export const events = [
-  { slug: 'installation-ceremony', date: '2026-07-12', title: 'Installation Evening | A New Board Takes Office', time: '6:00 - 9:00 pm', place: 'Rotary Hall, Camp', avenue: 'Club Service',
-    summary: 'An evening of ceremony as the 2026–27 board took office before members, families and our sponsoring Rotary club.',
-    outcomes: [['120', 'Guests'], ['14', 'Board members installed']],
-    report: 'The evening opened with the outgoing president’s address and closed with the new board’s vision for the year. Two new members were welcomed into the circle that night.' },
-  { slug: 'tree-plantation-drive', date: '2026-08-15', title: 'Roots For Pune | A Morning On The Hills', time: '7:00 - 11:00 am', place: 'Vetal Tekdi', avenue: 'Community Service',
-    summary: 'Members and friends planted native saplings on the hillside and pledged to tend them through the dry season.',
-    outcomes: [['350', 'Saplings planted'], ['60', 'Volunteers']],
-    report: 'Each sapling was selected with the forest department for its resilience on rocky soil. A weekend watering roster continues until the monsoon returns.' },
-  { slug: 'resume-workshop', date: '2026-09-20', title: 'Slide & Story | A Presentation Masterclass', time: '10:30 - 1:00 pm', place: 'Online', avenue: 'Professional Development',
-    summary: 'An intimate masterclass on composing clear slides and telling the story behind the numbers.',
-    outcomes: [['85', 'Participants'], ['4.7/5', 'Average rating']],
-    report: 'Participants refined one of their own decks during the session. A recording was shared privately with members unable to attend.' },
-  { slug: 'diwali-donation-drive', date: '2026-10-25', title: 'The Joy Of Giving | A Diwali Collection', time: '4:00 - 8:00 pm', place: 'Pune Camp', avenue: 'Community Service',
-    summary: 'Garments, sweets and stationery, gathered from members and neighbours and delivered with care to two partner shelters.',
-    outcomes: [['600+', 'Gifts gathered'], ['2', 'Shelters supported']],
-    report: 'Collection boxes rested for a fortnight at three cafés in Camp. Every gift was sorted by size and age before it was delivered.' },
-  { slug: 'club-assembly', date: '2026-12-14', title: 'Club Assembly | Composing The New Year', time: '6:30 - 8:00 pm', place: 'Rotary Hall, Camp', avenue: 'Club Service',
-    summary: 'Each avenue director unveils the plan for January to June, and members choose the projects they wish to lead.' },
-  { slug: 'blood-donation-drive', date: '2026-12-21', title: 'The Gift Of Life | Blood Donation', time: '8:30 - 1:00 pm', place: 'Pune Camp', avenue: 'Community Service',
-    summary: 'A blood donation camp hosted with a city blood bank. Walk-ins warmly welcome; kindly bring a photo ID.' },
-  { slug: 'winter-clothes-drive', date: '2026-12-28', title: 'Warmth For All | A Winter Offering', time: '5:30 - 7:00 pm', place: 'Pune Station', avenue: 'Community Service',
-    summary: 'Blankets and winter garments presented to families near the station, in partnership with a local NGO.' },
-  { slug: 'career-talk', date: '2027-01-11', title: 'The First Impression | Résumé Atelier', time: '10:30 - 12:00 pm', place: 'Online', avenue: 'Professional Development',
-    summary: 'Recruiters from three distinguished Pune firms review résumés live and answer your questions.' },
-  { slug: 'sinhagad-trek', date: '2027-01-25', title: 'Fellowship | Sunrise At Sinhagad', time: '5:00 - 11:00 am', place: 'Sinhagad Fort', avenue: 'Club Service',
-    summary: 'A dawn ascent of Sinhagad with three partner clubs, followed by breakfast above the clouds.' },
-];
+export const events = eventList.map((e) => ({
+  ...e,
+  place: e.venue,
+  outcomes: e.outcomes?.map((o) => [o.value, o.label]),
+}));
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -301,9 +265,9 @@ export function pastEvents(now = Date.now()) {
   return events.filter((e) => isPast(e, now)).sort((a, b) => b.date.localeCompare(a.date));
 }
 
-/** The avenue's director (from the board) and the rest of its team. */
+/** The avenue's director, from the board (undefined until one is appointed). */
 export function avenueTeam(avenue) {
-  return { director: allMembers.find((m) => m.role === avenue.lead), members: avenue.team };
+  return { director: allMembers.find((m) => m.roles.includes(avenue.lead)) };
 }
 
 /** An avenue's events: upcoming soonest first, past newest first. */
@@ -348,22 +312,13 @@ export const sponsorTiers = [
   { name: 'Founding Patron', scope: 'The full Rotaract year', perks: ['A presence across the club’s entire calendar', 'Your mark on this website and club stationery', 'A bespoke year-end impact portfolio'] },
 ];
 
-/* ---------------- Reviews and gallery (SAMPLE) ---------------- */
+/* ---------------- Reviews and gallery ---------------- */
 
-export const reviews = [
-  { quote: 'I came for a single blood donation camp and stayed for the people. A year later, I had the privilege of leading the next one.', name: 'Rtr. Pranav Shinde', role: 'Member since 2025' },
-  { quote: 'The team arrived on time, knew precisely what to do, and sent us a beautifully kept report within the week.', name: 'Shelter coordinator', role: 'Joy of Giving partner' },
-  { quote: 'The masterclass was the most valuable two hours of my semester.', name: 'Masterclass participant', role: 'Slide & Story, 2026' },
-];
+/** Real, consented quotes only (data/content/reviews.json, edited on the admin page). */
+export const reviews = reviewList;
 
-export const gallery = [
-  { src: 'events/installation-ceremony.jpg', caption: 'Installation Evening, July 2026' },
-  { src: 'events/tree-plantation-drive.jpg', caption: 'Roots For Pune, Vetal Tekdi' },
-  { src: 'events/resume-workshop.jpg', caption: 'Slide & Story masterclass' },
-  { src: 'events/diwali-donation-drive.jpg', caption: 'The Joy of Giving, Diwali' },
-  { src: 'together.jpg', caption: 'An evening of planning' },
-  { src: 'member.jpg', caption: 'A quiet moment with a member' },
-];
+/** Gallery photos: [{ src, caption }] (data/content/gallery.json, edited on the admin page). */
+export const gallery = galleryList.map((g) => ({ ...g, src: g.src.replace(/^\/images\//, '') }));
 
 /* ---------------- FAQs ---------------- */
 

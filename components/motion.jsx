@@ -8,7 +8,7 @@ const REVEAL = [
   '.gallery li', '.tiers > li', '.contact-cards li', '.leader', '.timeline li', '.fourway li', '.split > *',
   '.facts > div', '.logos li', '.outcomes > div', '.pane', '.join-band__inner', '.section > .btn',
   '.manifesto li', '.index-list a', '.roster li', '.post-feature', '.post-list li', '.bento li', '.masonry li', '.steps li',
-  '.contact-row li', '.signature li', '.avenue-facts > div', '.strip__tile', '.next-event > *', '.pull-quote',
+  '.contact-row li', '.signature li', '.avenue-facts > div', '.strip__tile', '.next-event > *', '.pull-quote', '.theme__lines > div', '.theme__close',
 ].join(',');
 
 /** "2,700+" counts up from 0 to 2,700 and keeps its prefix and suffix. Years like 2008-09 count too. */

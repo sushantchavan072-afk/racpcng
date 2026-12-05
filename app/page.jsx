@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import { club, quote, upcomingEvents, stats, waysToHelp, avenues } from '../data/club';
+import { club, quote, upcomingEvents, stats, waysToHelp, avenues, reviews } from '../data/club';
 import { Photo, EventList, Section, Cards, Stats, Testimonials, Faq, JoinBand, ButtonLink, Marquee, JoinFaces } from '../components/site';
 import { imageExists } from '../lib/images';
-import { ArrowUpRight, Play, QuoteMark } from '../components/icons';
+import { ArrowUpRight, Play, QuoteMark, Star } from '../components/icons';
 
 export const metadata = {
   title: { absolute: `${club.name} | An invitation to serve, beautifully` },
@@ -49,7 +49,17 @@ export default function Home() {
         </div>
       </section>
 
-      <EventList events={upcomingEvents()} />
+      <section className="theme" aria-labelledby="theme-title">
+        <p className="eyebrow">Our theme for {club.rotaractYear}</p>
+        <h2 id="theme-title" className="theme__name">{club.theme.name}</h2>
+        <dl className="theme__lines">
+          {club.theme.lines.map(([word, meaning]) => <div key={word}><dt>{word}</dt><dd>{meaning}</dd></div>)}
+        </dl>
+        <p className="theme__close">{club.theme.close.map((l) => <span key={l}>{l}</span>)}</p>
+        <p className="theme__tagline"><Star size={18} width={1.6} /> {club.theme.tagline} <Star size={18} width={1.6} /></p>
+      </section>
+
+      <EventList events={upcomingEvents()} empty="The next gathering is being planned. Follow us on Instagram to hear first." />
 
       <Marquee />
 
@@ -64,9 +74,11 @@ export default function Home() {
         <Cards items={waysToHelp} />
       </Section>
 
-      <Section tone="light" eyebrow="Testimonials" title="Kind words">
-        <Testimonials />
-      </Section>
+      {reviews.length > 0 && (
+        <Section tone="light" eyebrow="Testimonials" title="Kind words">
+          <Testimonials />
+        </Section>
+      )}
 
       <Section eyebrow="FAQs" title="At your service">
         <Faq />

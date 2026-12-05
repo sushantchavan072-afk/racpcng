@@ -21,6 +21,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* Accent words: same face, upright, set in cream */
 em { font-style: normal; color: var(--cream); }
 :focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+/* No blue boxes: no tap flash on phones, no focus ring after a mouse click (keyboard users keep theirs),
+   no text selection on controls when double-clicked, and the site's own selection colour elsewhere */
+html { -webkit-tap-highlight-color: transparent; }
+:focus:not(:focus-visible) { outline: none; }
+summary, button, .btn, .link-arrow, .header__side a, .faces, .socials a { -webkit-user-select: none; user-select: none; }
+::selection { background: var(--cream); color: var(--text); }
 .skip { position: absolute; left: -9999px; z-index: 100; }
 .skip:focus { left: 12px; top: 12px; background: var(--cream); color: var(--text); padding: 8px 12px; }
 
@@ -62,9 +68,10 @@ em { font-style: normal; color: var(--cream); }
   .header__side nav a { font-size: 18px; letter-spacing: -.01em; transition: color .2s; }
 .header__side nav a:hover, .header__side nav a[aria-current] { color: var(--cream); }
 
-.logo__lockup { height: 56px; width: auto; }
-.header--compact .logo__lockup { height: 40px; }
-.footer__lockup { height: 64px; width: auto; margin-bottom: 10px; }
+.logo__lockup { height: 46px; width: auto; }
+.header--compact .logo__lockup { height: 32px; }
+.footer__lockup { height: 54px; width: auto; margin-bottom: 14px; }
+@media (max-width: 899px) { .logo__lockup { height: 36px; } }
 
 /* Phone menu: a dark sheet under the header bar */
 .header.is-open { position: fixed; inset: 0; background: var(--ink); flex-wrap: wrap; align-content: flex-start; }
@@ -185,6 +192,7 @@ em { font-style: normal; color: var(--cream); }
 .page-hero--ink { background: var(--black); }
 body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not(.is-open) { color: var(--text); }
 body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not(.is-open) .logo { color: var(--text); }
+body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not(.is-open) .logo__lockup { filter: invert(1); }
 body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not(.is-open) .socials a { background: var(--ink); color: var(--cream); }
 body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not(.is-open) nav a:hover,
 body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not(.is-open) nav a[aria-current] { color: #9a6a32; }
@@ -387,6 +395,24 @@ body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not
 .avenue-nav small { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .24em; color: #6f6861; }
 
 /* ================= Page-specific layouts ================= */
+
+/* Home: the year's theme, Stellar Pursuit, under a night sky */
+.theme { position: relative; overflow: hidden; padding: 96px var(--pad); text-align: center; background:
+  radial-gradient(1px 1px at 12% 22%, rgba(255, 240, 200, .9), transparent 60%), radial-gradient(1px 1px at 78% 14%, rgba(255, 240, 200, .8), transparent 60%),
+  radial-gradient(1.5px 1.5px at 64% 70%, rgba(255, 240, 200, .9), transparent 60%), radial-gradient(1px 1px at 30% 82%, rgba(255, 240, 200, .7), transparent 60%),
+  radial-gradient(1px 1px at 90% 58%, rgba(255, 240, 200, .8), transparent 60%), radial-gradient(1.5px 1.5px at 44% 36%, rgba(255, 240, 200, .6), transparent 60%),
+  radial-gradient(60% 50% at 50% 110%, rgba(214, 160, 70, .22), transparent 70%), var(--black); }
+.theme .eyebrow { margin-bottom: 26px; }
+.theme__name { font-weight: 200; font-size: clamp(56px, 11vw, 168px); line-height: .92; letter-spacing: -.06em;
+  background: linear-gradient(180deg, #f7e7bd 20%, #c99a4b 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.theme__lines { display: grid; gap: 28px; max-width: 1080px; margin: 64px auto 0; text-align: left; border-top: 1px solid rgba(239, 227, 198, .18); }
+.theme__lines div { display: grid; gap: 8px; padding-top: 24px; }
+.theme__lines dt { color: var(--cream); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .28em; }
+.theme__lines dd { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.45; color: rgba(255, 255, 255, .8); }
+@media (min-width: 900px) { .theme__lines { grid-template-columns: repeat(3, 1fr); gap: 48px; } }
+.theme__close { display: grid; gap: 4px; margin-top: 56px; font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -.03em; }
+.theme__tagline { display: inline-flex; align-items: center; gap: 14px; margin-top: 40px; color: #d9b36c; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .32em; }
+
 
 /* About: a manifesto in large type */
 .manifesto { display: grid; border-top: 1px solid #e4ddd2; }

@@ -1,22 +1,25 @@
 'use client';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { club, NAV } from '../data/club';
-import { Star, Menu, XLogo, Facebook, Instagram } from './icons';
+import { FaInstagram, FaFacebookF, FaLinkedinIn, FaYoutube } from 'react-icons/fa6';
+import { Star, Menu } from './icons';
 
 const SOCIAL = [
-  ['x', 'X', XLogo],
-  ['facebook', 'Facebook', Facebook],
-  ['instagram', 'Instagram', Instagram],
+  ['instagram', 'Instagram', FaInstagram],
+  ['facebook', 'Facebook', FaFacebookF],
+  ['linkedin', 'LinkedIn', FaLinkedinIn],
+  ['youtube', 'YouTube', FaYoutube],
 ];
 
-/** The official club lockup from Rotary's Brand Center when the club has added it, otherwise the star. */
+/** The official club lockup (Rotaract Masterbrand Signature, in white) when the file exists, otherwise the star. */
 export function Logo({ hasClubLogo }) {
   return (
     <Link href="/" className="logo" aria-label={`${club.name}, home`}>
       {hasClubLogo
-        ? <img src="/images/logos/club-logo.svg" alt={club.name} className="logo__lockup" /> // eslint-disable-line @next/next/no-img-element
+        ? <Image src="/images/logos/club-logo.png" alt={club.name} width={1404} height={297} className="logo__lockup" priority />
         : <><Star /><span>{club.logoLines[0]}<br />{club.logoLines[1]}</span></>}
     </Link>
   );

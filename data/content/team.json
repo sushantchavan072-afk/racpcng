@@ -1,0 +1,102 @@
+{
+  "rotaractYear": "2026–27",
+  "officers": [
+    {
+      "role": "President",
+      "name": "Rtr. Prajwal Lamkhade",
+      "email": "",
+      "phone": ""
+    },
+    {
+      "role": "Secretary",
+      "name": "Rtr. Janhavi Khopade",
+      "email": "",
+      "phone": ""
+    }
+  ],
+  "coreMembers": [
+    {
+      "name": "Rtr. Prajwal Lamkhade",
+      "roles": [
+        "Club President"
+      ]
+    },
+    {
+      "name": "Rtr. Jainam Jain",
+      "roles": [
+        "Vice President"
+      ]
+    },
+    {
+      "name": "Rtr. Janhavi Khopade",
+      "roles": [
+        "Club Secretary",
+        "Public Relations Officer"
+      ]
+    },
+    {
+      "name": "Rtr. Romit Jain",
+      "roles": [
+        "Club Treasurer"
+      ]
+    },
+    {
+      "name": "Rtr. Prerna Pawar",
+      "roles": [
+        "Immediate Past President"
+      ]
+    },
+    {
+      "name": "Rtr. Tisha Sancheti",
+      "roles": [
+        "District Zonal Representative"
+      ]
+    }
+  ],
+  "boardOfDirectors": [
+    {
+      "name": "Rtr. Abizer Poonawala",
+      "roles": [
+        "Community Service Director"
+      ]
+    },
+    {
+      "name": "Rtr. Sakina",
+      "roles": [
+        "Club Service Director"
+      ]
+    },
+    {
+      "name": "Rtr. Tisha Sancheti",
+      "roles": [
+        "Professional Assistance Officer"
+      ]
+    },
+    {
+      "name": "Rtr. Amey Gojamgunde",
+      "roles": [
+        "International Service Officer"
+      ]
+    },
+    {
+      "name": "Rtr. Kedar Vinchurkar",
+      "roles": [
+        "Rotary Rotaract Relations Officer"
+      ]
+    },
+    {
+      "name": "Rtr. Mohammed Choonawala",
+      "roles": [
+        "Membership Development Officer"
+      ]
+    }
+  ],
+  "chairpersons": [
+    {
+      "name": "Rtr. Sanyukta Waghmare",
+      "roles": [
+        "World Rotaract Week Chairperson"
+      ]
+    }
+  ]
+}

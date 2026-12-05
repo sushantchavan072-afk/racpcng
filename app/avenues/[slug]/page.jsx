@@ -20,7 +20,7 @@ export default async function Avenue({ params }) {
   const i = avenues.findIndex((x) => x.slug === slug);
   if (i < 0) notFound();
   const a = avenues[i];
-  const { director, members } = avenueTeam(a);
+  const { director } = avenueTeam(a);
   const { upcoming, past } = avenueEvents(a);
   const next = upcoming[0];
   const prev = avenues[(i - 1 + avenues.length) % avenues.length];
@@ -36,7 +36,7 @@ export default async function Avenue({ params }) {
           {a.intro.map((p) => <p key={p} className="lead-p">{p}</p>)}
         </div>
         <dl className="avenue-facts">
-          <div><dt>Director</dt><dd>{director.name}</dd></div>
+          <div><dt>Director</dt><dd>{director ? `${director.name}, ${director.role}` : 'Being appointed'}</dd></div>
           <div><dt>The year’s aim</dt><dd>{a.aim}</dd></div>
           <div><dt>Initiatives this year</dt><dd>{upcoming.length + past.length}</dd></div>
           <div><dt>Next</dt><dd>{next
@@ -55,9 +55,11 @@ export default async function Avenue({ params }) {
         </ul>
       </Section>
 
-      <Section tone="light" eyebrow="The avenue team" title="The people behind it">
-        <MemberGrid members={[director, ...members]} />
-      </Section>
+      {director && (
+        <Section tone="light" eyebrow="Leading the avenue" title="The person behind it">
+          <MemberGrid members={[director]} />
+        </Section>
+      )}
 
       <EventList events={upcoming} title="Upcoming" empty="New initiatives for this avenue are being planned." />
       {past.length > 0 && <EventList events={past} title="Seasons past" />}
@@ -66,7 +68,7 @@ export default async function Avenue({ params }) {
         <div className="prose">
           <p className="eyebrow">Get involved</p>
           <h2>Bring an idea, a venue or a pair of hands</h2>
-          <p>Partners, volunteers and members with a project in mind are welcome. The director replies personally.</p>
+          <p>Partners, volunteers and members with a project in mind are welcome. The board replies personally.</p>
         </div>
         <Form title={`Work with ${a.name}`} subject={`${a.name} avenue`} fields={[
           ...PERSON_FIELDS.slice(0, 2),
