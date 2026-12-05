@@ -1,7 +1,9 @@
 import Link from 'next/link';
-import { club, NAV, dateParts, upcomingEvents } from '../data/club';
-import { Star, ArrowUpRight } from './icons';
+import Image from 'next/image';
+import { club, ALL_PAGES, FAMILY_LOGOS, dateParts, upcomingEvents, reviews, allFaqs } from '../data/club';
+import { Star, ArrowUpRight, QuoteMark } from './icons';
 import { Socials } from './header';
+import { Avatar } from './avatar';
 
 /** A photo slot: shows public/images/<src> over a warm gradient, so a missing file still looks intended. */
 export function Photo({ src, className = '', children, label }) {
@@ -13,29 +15,159 @@ export function Photo({ src, className = '', children, label }) {
 }
 
 /** Dark title band for inner pages (the header sits on top of it). */
-export function PageHero({ eyebrow, title, children }) {
+export function PageHero({ eyebrow, title, lead, children }) {
   return (
     <section className="page-hero">
       <div className="page-hero__inner">
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
         <h1 className="display">{title}</h1>
-        {children && <p className="page-hero__lead">{children}</p>}
+        {lead && <p className="page-hero__lead">{lead}</p>}
+        {children && <div className="page-hero__actions">{children}</div>}
       </div>
     </section>
+  );
+}
+
+/** A full-width band. tone: dark (default), light or cream. */
+export function Section({ tone = 'dark', eyebrow, title, lead, id, children }) {
+  return (
+    <section className={`section section--${tone}`} id={id}>
+      {(eyebrow || title) && (
+        <header className="section__head">
+          {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+          {title && <h2 className="section-title">{title}</h2>}
+          {lead && <p className="section__lead">{lead}</p>}
+        </header>
+      )}
+      {children}
+    </section>
+  );
+}
+
+export function ButtonLink({ href, children, dark }) {
+  return <Link href={href} className={`btn btn--inline${dark ? ' btn--dark' : ''}`}>{children} <ArrowUpRight /></Link>;
+}
+
+/** Numbered cards, the date-tile look reused for any list of { title, body, href?, cta? }. */
+export function Cards({ items, numbered = true }) {
+  return (
+    <ol className="cards">
+      {items.map((c, i) => (
+        <li key={c.title} className="card">
+          {numbered && <span className="tile">{String(i + 1).padStart(2, '0')}</span>}
+          <h3>{c.title}</h3>
+          <p>{c.body}</p>
+          {c.href && <Link href={c.href} className="link-arrow">{c.cta ?? 'Learn more'} <ArrowUpRight /></Link>}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** Numbers in liquid-glass panes over a photo. */
+export function Stats({ stats, photo = 'together.jpg' }) {
+  return (
+    <Photo src={photo} className="stats photo--table">
+      <dl className="stats__grid">
+        {stats.map((s) => <div key={s.label} className="glass stats__item"><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
+      </dl>
+    </Photo>
+  );
+}
+
+export function Faq({ items = allFaqs.slice(0, 5) }) {
+  return (
+    <div className="faq">
+      {items.map((f) => (
+        <details key={f.q}>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  );
+}
+
+export function Testimonials({ items = reviews }) {
+  return (
+    <ul className="quotes">
+      {items.map((r) => (
+        <li key={r.quote}>
+          <figure>
+            <QuoteMark />
+            <blockquote>{r.quote}</blockquote>
+            <figcaption>{r.name}<span>{r.role}</span></figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function MemberGrid({ members, bios = false }) {
+  return (
+    <ul className="team">
+      {members.map((m) => (
+        <li key={m.name}>
+          <Avatar member={m} className="team__photo" />
+          <p className="team__name">{m.name}</p>
+          <p className="team__role">{m.role}</p>
+          {bios && m.bio && <p className="team__bio">{m.bio}</p>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function FamilyLogos() {
+  return (
+    <ul className="logos">
+      {FAMILY_LOGOS.map((l) => {
+        const img = <Image src={l.src} alt={l.alt} width={l.w} height={l.h} sizes="240px" />;
+        return <li key={l.src}>{l.href ? <Link href={l.href}>{img}</Link> : img}</li>;
+      })}
+    </ul>
+  );
+}
+
+/** A Rotary leader's photo, theme and message, the long message folded away. */
+export function LeaderMessage({ leader }) {
+  return (
+    <article className="leader">
+      <div className="leader__side">
+        <Image src={leader.photo} alt={leader.name} width={480} height={600} sizes="(max-width: 900px) 100vw, 30vw" className="leader__photo" />
+        <div className="glass leader__theme">
+          <Image src={leader.themeLogo.src} alt={leader.themeLogo.alt} width={leader.themeLogo.w} height={leader.themeLogo.h} sizes="160px" />
+          <p><small>{leader.themeLabel}</small>{leader.theme}</p>
+        </div>
+      </div>
+      <div className="leader__body prose">
+        <p className="eyebrow">{leader.short} · {leader.year}</p>
+        <h3>{leader.name}</h3>
+        <p className="leader__role">{leader.role}</p>
+        {leader.highlight && <blockquote>{leader.highlight}</blockquote>}
+        <details>
+          <summary>Read the full message</summary>
+          <p>{leader.greeting}</p>
+          {leader.message.map((p) => <p key={p}>{p}</p>)}
+          <p className="leader__signoff">{leader.signoff.map((l) => <span key={l}>{l}</span>)}</p>
+        </details>
+      </div>
+    </article>
   );
 }
 
 export function EventList({ events, title = 'Upcoming', empty = 'New dates are on the way. Follow us to hear first.' }) {
   const [first, ...rest] = events;
   return (
-    <section className="upcoming" aria-labelledby="upcoming-title">
+    <section className="upcoming" aria-label={title}>
       <div className="upcoming__dark">
-        <h2 id="upcoming-title" className="upcoming__title">{title}</h2>
+        <h2 className="upcoming__title">{title}</h2>
         {first ? <EventRow event={first} /> : <p className="upcoming__empty">{empty}</p>}
       </div>
       {rest.length > 0 && (
         <ul className="upcoming__light">
-          {rest.map((e) => <li key={e.date + e.title}><EventRow event={e} /></li>)}
+          {rest.map((e) => <li key={e.slug}><EventRow event={e} /></li>)}
         </ul>
       )}
     </section>
@@ -49,7 +181,7 @@ function EventRow({ event }) {
       <time className="event__date" dateTime={event.date}>
         <b>{day}</b>{month}{year !== new Date().getFullYear() && <small> {year}</small>}
       </time>
-      <h3 className="event__title">{event.title}</h3>
+      <h3 className="event__title"><Link href={`/events/${event.slug}`}>{event.title}</Link></h3>
       <p className="event__time">{[event.place, event.time].filter(Boolean).join(' · ')}</p>
     </article>
   );
@@ -57,15 +189,29 @@ function EventRow({ event }) {
 
 export function NextMeetingCard() {
   const next = upcomingEvents()[0];
+  const when = next && dateParts(next.date);
   return (
     <div className="card-white">
       <h2 className="card-white__title">{next ? next.title.split('|')[0].trim() : 'Weekly Club Meeting'}</h2>
-      <p className="card-white__meta">
-        {next ? `${dateParts(next.date).month} ${dateParts(next.date).day}${next.time ? `, ${next.time}` : ''}` : club.meetingPlace}
-      </p>
-      <Link href="/events" className="link-arrow">Learn more <ArrowUpRight /></Link>
+      <p className="card-white__meta">{next ? `${when.month} ${when.day}${next.time ? `, ${next.time}` : ''}` : club.meetingPlace}</p>
+      <Link href={next ? `/events/${next.slug}` : '/events'} className="link-arrow">Learn more <ArrowUpRight /></Link>
       <span className="card-white__star"><Star size={52} width={1.4} /></span>
     </div>
+  );
+}
+
+/** Closing call to action on most pages. */
+export function JoinBand() {
+  return (
+    <Photo src="hero.jpg" className="join-band photo--hero">
+      <div className="join-band__inner">
+        <h2 className="display">Together, we can <em>make a difference</em></h2>
+        <div className="join-band__actions">
+          <ButtonLink href="/join">Join the club</ButtonLink>
+          <Link href="/sponsorship" className="glass btn btn--inline btn--glass">Sponsor a project <ArrowUpRight /></Link>
+        </div>
+      </div>
+    </Photo>
   );
 }
 
@@ -75,17 +221,27 @@ export function Footer() {
       <div className="footer__top">
         <div>
           <p className="footer__name"><Star size={36} /> {club.name}</p>
-          <p className="footer__muted">{club.district} · Sponsored by {club.sponsor}</p>
+          <p className="footer__muted">{club.district} · Sponsored by the {club.sponsor}</p>
         </div>
         <Socials />
       </div>
-      <div className="footer__bottom">
-        <ul>
-          {[...NAV, { href: '/join', label: 'Join us' }].map((n) => <li key={n.href}><Link href={n.href}>{n.label}</Link></li>)}
-        </ul>
-        <a href={`mailto:${club.email}`}>{club.email}</a>
-        <p className="footer__muted">© {new Date().getFullYear()} {club.name}</p>
-      </div>
+      <nav className="footer__cols" aria-label="All pages">
+        {ALL_PAGES.map(([group, links]) => (
+          <div key={group}>
+            <p className="footer__muted">{group}</p>
+            <ul>{links.map(([label, href]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
+          </div>
+        ))}
+        <div>
+          <p className="footer__muted">Write to us</p>
+          <ul>
+            <li><a href={`mailto:${club.email}`}>{club.email}</a></li>
+            <li><a href={club.mapUrl} target="_blank" rel="noopener noreferrer">{club.meetingPlace}</a></li>
+          </ul>
+        </div>
+      </nav>
+      <p className="footer__muted">© {new Date().getFullYear()} {club.name}</p>
     </footer>
   );
 }
+

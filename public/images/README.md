@@ -7,6 +7,9 @@ Drop the club's own photos here with these exact names. Until a file exists, a w
 | `hero.jpg` | Home page hero, link previews | Wide, at least 2400 × 1600. Keep the left third darker: the headline sits there |
 | `member.jpg` | Home quote tile, Join page | Portrait of a member, about 4 × 5 |
 | `together.jpg` | Home video tile, About page | Members working together, landscape |
-| `team/<photo>.jpg` | Team cards and the round faces in the header | Square or 4 × 5 portraits. `<photo>` is the `photo` value in `data/club.js` |
+| `team/<name>.jpg` | Team cards and the round faces in the header | Square or 4 × 5 portraits. `<name>` is the member's name without "Rtr.", lower case with dashes, e.g. `aarav-kulkarni.jpg` |
+| `events/<slug>.jpg` | Event pages, gallery, stories | Landscape. `<slug>` is the event's `slug` in `data/club.js` |
+
+`leaders/`, `themes/` and `logos/` hold Rotary International and District 3131 images. Update the leader photos each July.
 
 Use JPGs under about 400 KB each (squoosh.app shrinks them well).

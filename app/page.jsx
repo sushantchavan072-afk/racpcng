@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import { club, quote, upcomingEvents } from '../data/club';
-import { Photo, EventList, NextMeetingCard } from '../components/site';
+import { club, quote, upcomingEvents, stats, waysToHelp, avenues } from '../data/club';
+import { Photo, EventList, NextMeetingCard, Section, Cards, Stats, Testimonials, Faq, JoinBand, ButtonLink } from '../components/site';
 import { JoinFaces } from '../components/header';
 import { ArrowUpRight, Play, QuoteMark } from '../components/icons';
 
@@ -37,6 +37,27 @@ export default function Home() {
       </section>
 
       <EventList events={upcomingEvents()} />
+
+      <Section tone="light" eyebrow="Seven avenues" title={<>Find your way <em>to serve</em></>} lead={club.intro}>
+        <Cards items={avenues.slice(0, 3).map((a) => ({ title: a.name, body: a.text, href: `/avenues/${a.slug}` }))} />
+        <ButtonLink href="/avenues" dark>See all avenues</ButtonLink>
+      </Section>
+
+      <Stats stats={stats} />
+
+      <Section eyebrow="Get involved" title="Six ways to help">
+        <Cards items={waysToHelp} />
+      </Section>
+
+      <Section tone="light" eyebrow="Reviews" title="In their words">
+        <Testimonials />
+      </Section>
+
+      <Section eyebrow="FAQs" title="Questions, answered">
+        <Faq />
+      </Section>
+
+      <JoinBand />
     </>
   );
 }

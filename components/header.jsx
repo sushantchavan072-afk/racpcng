@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { club, NAV, team } from '../data/club';
+import { club, NAV, coreMembers } from '../data/club';
 import { Star, Menu, ArrowUpRight, Plus, XLogo, Facebook, Instagram } from './icons';
 import { Avatar } from './avatar';
 
@@ -39,7 +39,7 @@ export function Socials() {
 export function JoinFaces() {
   return (
     <div className="faces">
-      {team.slice(0, 2).map((m) => <Avatar key={m.photo} member={m} />)}
+      {coreMembers.slice(0, 2).map((m) => <Avatar key={m.name} member={m} />)}
       <Link href="/join" className="faces__plus" aria-label="Join the club"><Plus /></Link>
     </div>
   );

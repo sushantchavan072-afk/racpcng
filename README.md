@@ -3,9 +3,8 @@
 Built with Next.js, the same stack as the Khopoli club site.
 
 - **Design:** dark, warm, editorial: a full-bleed photo hero with a light headline, a four-tile highlights strip (photo, quote, video, next meeting) and an "Upcoming" event list with date tiles. Font: Manrope.
-- **Content:** everything lives in **`data/club.js`**. Items marked `SAMPLE` are placeholders: replace them before going live.
+- **Content:** club content lives in **`data/club.js`**; district and Rotary facts in **`data/rotary.js`**. Everything marked `SAMPLE` (team, events, stories, reviews, contact details) is hypothetical: replace it before going live.
 - **Photos:** see `public/images/README.md`.
-- **Previews:** `docs/preview-desktop.png`, `docs/preview-mobile.png` (before real photos are added).
 
 ## Run it
 
@@ -29,13 +28,23 @@ npm run build    # production build
 
 ## Pages
 
+Same page structure as the Khopoli club site, in this site's own dark, warm design with liquid-glass panes (`.glass` in `app/globals.css`).
+
 | URL | Page |
 |---|---|
-| `/` | Home: hero, highlights strip, upcoming events |
-| `/about` | Club facts and team |
-| `/projects` | Serve: the seven avenues |
-| `/events` | Upcoming and past events. Past events move down by themselves (pages refresh hourly) |
-| `/join` | Membership form |
+| `/` | Home: hero, highlights strip, upcoming events, avenues, numbers, ways to help, reviews, FAQs, call to action |
+| `/about`, `/teams` | About the club (values, story, charter facts, core team, Rotary family) and the full team |
+| `/avenues`, `/avenues/<slug>` | The seven avenues, each with its director and projects |
+| `/events`, `/events/<slug>` | Upcoming and past events (past ones move down by themselves; pages refresh hourly), and a page per event with its report |
+| `/blog`, `/blog/<slug>` | Stories |
+| `/gallery`, `/reviews` | Photos and testimonials (with a form to send one) |
+| `/join`, `/bod-application`, `/sponsorship`, `/contact` | Forms: membership, board candidature, sponsorship and general enquiries |
+| `/faqs`, `/district-3131`, `/rotary-information` | FAQs, the district and its leaders, Rotary International |
+| `/privacy-policy`, `/terms-and-conditions` | Legal pages |
+
+Not carried over from Khopoli: the admin area, finance and reimbursements, the AI assistant and blog pagination.
+
+Screenshots of every page, desktop and phone, are in `docs/screens/`.
 
 ## Editing common things
 
