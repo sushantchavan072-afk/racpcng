@@ -1245,3 +1245,12 @@ body:has(.adm-gate) { background: #0b0a0d !important; }
   .adm-gatecard-tile { margin-bottom: 36px; }
 }
 @media (prefers-reduced-motion: reduce) { .adm-frame, .adm-trouble p { animation: none; } }
+
+/* ---------- Computers: the side menu is a full-height rail on the window's edge, not a floating box ---------- */
+@media (min-width: 961px) {
+  .admin:not(.adm-gate) { padding: 0 !important; }
+  .admin .adm-wrap { width: 100%; max-width: none; margin: 0; padding: 0; }
+  .admin .adm-app { gap: 0; }
+  .admin .adm-side { top: 0; height: 100vh; height: 100dvh; border: 0 !important; border-right: 1px solid rgba(255, 255, 255, .08) !important; }
+  .admin .adm-panel { min-height: 100vh; min-height: 100dvh; padding: 32px clamp(28px, 3vw, 48px) 56px; border: 0 !important; }
+}
