@@ -105,23 +105,94 @@ summary, button, .btn, .link-arrow, .header__side a, .faces, .socials a { -webki
 .avatar, .team__photo { background: linear-gradient(140deg, #d9c7a2, #9b7b55); color: var(--text); font-size: 15px; font-weight: 500; }
 
 
-/* ---------- Home hero: the Stellar Pursuit sky (components/stellar-sky.jsx) behind the headline ---------- */
+/* ---------- Home hero: a quiet night sky for Stellar Pursuit, headline at the bottom left ---------- */
 .hero { position: relative; isolation: isolate; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden;
-  background: radial-gradient(45% 40% at 72% 30%, rgba(240, 174, 92, .28), transparent 70%), radial-gradient(60% 60% at 30% 70%, rgba(80, 30, 70, .35), transparent 70%), #07060a; }
-.hero__sky { position: absolute; inset: 0; z-index: -2; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s ease; }
-.hero__sky[data-ready] { opacity: 1; }
+  background: radial-gradient(55% 50% at 78% 18%, rgba(240, 174, 92, .16), transparent 70%), radial-gradient(60% 55% at 15% 85%, rgba(90, 40, 80, .22), transparent 70%), #0b0a0d; }
+/* Two star layers, tiled, drifting very slowly; the brighter one also breathes. */
+.hero__sky { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
+.hero__sky::before, .hero__sky::after { content: ''; position: absolute; inset: -20% -20% 0 0; background-repeat: repeat; }
+.hero__sky::before { background-size: 560px 560px; background-image:
+    radial-gradient(1.0px 1.0px at 475px 232px, rgba(255, 255, 255, 0.68), transparent),
+    radial-gradient(0.9px 0.9px at 89px 345px, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(0.9px 0.9px at 31px 261px, rgba(255, 255, 255, 0.46), transparent),
+    radial-gradient(1.7px 1.7px at 260px 212px, rgba(255, 236, 205, 0.37), transparent),
+    radial-gradient(1.4px 1.4px at 336px 277px, rgba(255, 255, 255, 0.61), transparent),
+    radial-gradient(1.0px 1.0px at 415px 62px, rgba(255, 236, 205, 0.6), transparent),
+    radial-gradient(1.7px 1.7px at 122px 532px, rgba(255, 236, 205, 0.57), transparent),
+    radial-gradient(1.0px 1.0px at 102px 72px, rgba(255, 236, 205, 0.49), transparent),
+    radial-gradient(1.2px 1.2px at 484px 55px, rgba(255, 255, 255, 0.69), transparent),
+    radial-gradient(1.0px 1.0px at 542px 467px, rgba(255, 255, 255, 0.57), transparent),
+    radial-gradient(1.7px 1.7px at 358px 195px, rgba(255, 236, 205, 0.41), transparent),
+    radial-gradient(1.2px 1.2px at 469px 302px, rgba(255, 236, 205, 0.47), transparent),
+    radial-gradient(1.2px 1.2px at 145px 476px, rgba(255, 255, 255, 0.53), transparent),
+    radial-gradient(1.4px 1.4px at 269px 505px, rgba(255, 255, 255, 0.67), transparent),
+    radial-gradient(1.2px 1.2px at 384px 183px, rgba(255, 255, 255, 0.68), transparent),
+    radial-gradient(1.7px 1.7px at 137px 394px, rgba(255, 255, 255, 0.59), transparent),
+    radial-gradient(0.9px 0.9px at 496px 98px, rgba(255, 255, 255, 0.42), transparent),
+    radial-gradient(1.4px 1.4px at 349px 491px, rgba(255, 255, 255, 0.68), transparent),
+    radial-gradient(1.7px 1.7px at 310px 133px, rgba(255, 255, 255, 0.69), transparent),
+    radial-gradient(0.9px 0.9px at 539px 155px, rgba(255, 255, 255, 0.54), transparent),
+    radial-gradient(1.5px 1.5px at 161px 390px, rgba(255, 255, 255, 0.66), transparent),
+    radial-gradient(1.5px 1.5px at 351px 228px, rgba(255, 236, 205, 0.61), transparent),
+    radial-gradient(1.2px 1.2px at 141px 415px, rgba(255, 255, 255, 0.54), transparent),
+    radial-gradient(1.4px 1.4px at 60px 90px, rgba(255, 255, 255, 0.56), transparent),
+    radial-gradient(0.9px 0.9px at 493px 343px, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(0.9px 0.9px at 220px 115px, rgba(255, 255, 255, 0.46), transparent),
+    radial-gradient(1.0px 1.0px at 349px 182px, rgba(255, 236, 205, 0.59), transparent),
+    radial-gradient(1.4px 1.4px at 168px 555px, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(1.5px 1.5px at 260px 214px, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1.5px 1.5px at 293px 239px, rgba(255, 236, 205, 0.69), transparent),
+    radial-gradient(1.2px 1.2px at 229px 153px, rgba(255, 236, 205, 0.45), transparent),
+    radial-gradient(1.5px 1.5px at 192px 61px, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1.5px 1.5px at 416px 527px, rgba(255, 236, 205, 0.37), transparent),
+    radial-gradient(1.2px 1.2px at 91px 110px, rgba(255, 236, 205, 0.46), transparent),
+    radial-gradient(1.5px 1.5px at 211px 86px, rgba(255, 236, 205, 0.37), transparent),
+    radial-gradient(1.0px 1.0px at 452px 459px, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1.4px 1.4px at 117px 488px, rgba(255, 255, 255, 0.42), transparent),
+    radial-gradient(0.9px 0.9px at 13px 419px, rgba(255, 236, 205, 0.37), transparent),
+    radial-gradient(1.4px 1.4px at 493px 176px, rgba(255, 255, 255, 0.64), transparent),
+    radial-gradient(1.5px 1.5px at 122px 375px, rgba(255, 255, 255, 0.67), transparent),
+    radial-gradient(1.2px 1.2px at 367px 375px, rgba(255, 255, 255, 0.53), transparent),
+    radial-gradient(1.5px 1.5px at 451px 85px, rgba(255, 255, 255, 0.69), transparent),
+    radial-gradient(1.2px 1.2px at 558px 425px, rgba(255, 255, 255, 0.59), transparent),
+    radial-gradient(1.5px 1.5px at 280px 230px, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(1.2px 1.2px at 224px 426px, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1.2px 1.2px at 496px 107px, rgba(255, 255, 255, 0.63), transparent); }
+.hero__sky::after { background-size: 900px 900px; background-image:
+    radial-gradient(2.2px 2.2px at 676px 479px, rgba(255, 255, 255, 0.76), transparent),
+    radial-gradient(2.4px 2.4px at 352px 777px, rgba(255, 255, 255, 0.92), transparent),
+    radial-gradient(2.4px 2.4px at 215px 326px, rgba(255, 255, 255, 0.72), transparent),
+    radial-gradient(2.1px 2.1px at 764px 891px, rgba(255, 255, 255, 0.74), transparent),
+    radial-gradient(2.1px 2.1px at 48px 299px, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(2.4px 2.4px at 341px 12px, rgba(255, 236, 205, 0.87), transparent),
+    radial-gradient(2.0px 2.0px at 530px 786px, rgba(255, 255, 255, 0.72), transparent),
+    radial-gradient(2.4px 2.4px at 109px 840px, rgba(255, 255, 255, 0.72), transparent),
+    radial-gradient(2.4px 2.4px at 187px 874px, rgba(255, 236, 205, 0.92), transparent); }
+/* The star being pursued: a soft warm point with a faint halo */
+.hero__star { position: absolute; z-index: -1; top: 22%; right: 22%; width: 6px; height: 6px; border-radius: 50%; background: #fff6e4; pointer-events: none;
+  box-shadow: 0 0 12px 3px rgba(255, 228, 180, .9), 0 0 60px 18px rgba(240, 174, 92, .28), 0 0 180px 70px rgba(240, 174, 92, .1); }
 .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(0deg, rgba(7, 6, 10, .85), rgba(7, 6, 10, .2) 45%, transparent 70%), linear-gradient(90deg, rgba(7, 6, 10, .55), transparent 55%); }
+  background: linear-gradient(0deg, rgba(11, 10, 13, .9), transparent 50%), linear-gradient(90deg, rgba(11, 10, 13, .5), transparent 60%); }
 .hero__copy { position: relative; padding: 140px var(--pad) 22px; }
 .hero__theme { margin-bottom: 22px; }
+.hero .display { font-size: clamp(46px, min(7.4vw, 12.5svh), 104px); }
 .hero__join { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 var(--pad) 40px; }
 .hero__join-link { display: inline-flex; align-items: center; gap: 6px; font-size: 21px; letter-spacing: -.02em; color: var(--cream); }
 .hero__join .faces { margin: 0; }
-.hero__sub { margin: 26px 0 38px; color: rgba(239, 227, 198, .78); font-size: 21px; line-height: 1.35; letter-spacing: -.03em; }
+.hero__sub { margin: 24px 0 0; color: rgba(239, 227, 198, .78); font-size: clamp(18px, 1.5vw, 21px); line-height: 1.35; letter-spacing: -.03em; }
+.hero__copy { padding-bottom: 34px; }
 @media (min-width: 900px) {
-  .hero__copy { padding: 0 var(--pad) 64px; max-width: 1100px; }
-  .hero__join { position: absolute; right: var(--pad); bottom: 64px; z-index: 2; gap: 28px; padding: 0; }
+  .hero__copy { padding: 0 var(--pad) 56px; max-width: 1000px; }
+  .hero__join { position: absolute; right: var(--pad); bottom: 56px; z-index: 2; gap: 28px; padding: 0; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .hero__sky::before { animation: sky-drift 240s linear infinite; }
+  .hero__sky::after { animation: sky-drift 360s linear infinite, sky-breathe 7s ease-in-out infinite alternate; }
+  .hero__star { animation: star-glow 6s ease-in-out infinite alternate; }
+}
+@keyframes sky-drift { to { transform: translate(-560px, 140px); } }
+@keyframes sky-breathe { from { opacity: .55; } }
+@keyframes star-glow { from { opacity: .7; transform: scale(.85); } }
 
 /* ---------- Highlights strip: equal tiles ---------- */
 .strip { display: grid; }
@@ -572,15 +643,15 @@ body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not
 .header.is-open nav li:nth-child(4) { animation-delay: .18s; } .header.is-open nav li:nth-child(5) { animation-delay: .24s; }
 @keyframes menu-in { from { opacity: 0; transform: translateX(-40px) skewX(8deg); filter: blur(6px); } }
 
-/* Hero: the sky jumps out of hyperspace first, then the headline rises out of blur */
+/* Hero: the headline rises out of blur */
 .hero { overflow: hidden; }
-.hero__theme { animation: rise 1.4s var(--ease) 1.5s both; }
-.hero .display span { animation: rise 1.4s var(--ease) both; animation-delay: 1.75s; }
-.hero .display span + span { animation-delay: 1.95s; }
+.hero__theme { animation: rise 1.4s var(--ease) .1s both; }
+.hero .display span { animation: rise 1.4s var(--ease) both; animation-delay: .25s; }
+.hero .display span + span { animation-delay: .42s; }
 .hero .display em { display: inline-block; background: linear-gradient(100deg, var(--cream) 30%, #fff8e6 50%, var(--cream) 70%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 5s linear 1.6s infinite; }
 @keyframes rise { from { opacity: 0; transform: translateY(80%) rotate(3deg); filter: blur(14px); letter-spacing: .02em; } }
 @keyframes shimmer { to { background-position: -250% 0; } }
-.hero__sub, .hero__join { animation: rise 1.4s var(--ease) 2.25s both; }
+.hero__sub, .hero__join { animation: rise 1.4s var(--ease) .6s both; }
 @supports (animation-timeline: scroll()) {
   .hero__copy { animation: drift linear both; animation-timeline: scroll(); animation-range: 0 90vh; }
   @keyframes drift { to { transform: translateY(160px); opacity: .1; filter: blur(6px); } }
