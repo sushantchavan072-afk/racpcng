@@ -422,10 +422,9 @@ export default function AdminApp() {
       <section className="admin adm-gate">
         <div className="hero__sky" aria-hidden="true" />
         <span className="hero__star" aria-hidden="true" />
-        <Image className="adm-gate-wheel" src="/images/logos/rotaract-wheel.png" alt="" width={253} height={252} aria-hidden="true" />
+        <span className="adm-shoot" aria-hidden="true"><i /><i /><i /></span>
         <div className="adm-frame">
           <div className="adm-gatecard">
-            <Image className="adm-gatecard-mark" src="/images/logos/rotaract-wheel.png" alt="" width={253} height={252} aria-hidden="true" />
             <Link className="adm-gatecard-tile" href="/" aria-label="Back to the website">
               <Image src="/images/logos/rotary-wheel.png" alt="" width={253} height={252} priority />
             </Link>

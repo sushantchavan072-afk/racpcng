@@ -1180,14 +1180,32 @@ body:has(.adm-gate) { background: #0b0a0d !important; }
   position: relative; isolation: isolate; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; overflow: hidden;
   background: radial-gradient(55% 50% at 78% 18%, rgba(240, 174, 92, .16), transparent 70%), radial-gradient(60% 55% at 15% 85%, rgba(90, 40, 80, .22), transparent 70%), #0b0a0d !important;
 }
-.adm-gate-wheel { position: absolute; z-index: -1; right: -12vmin; bottom: -16vmin; width: min(78vmin, 760px); height: auto; opacity: .16; pointer-events: none; }
+/* Livelier than the home hero: the stars drift where you can see it, and now and then one falls */
+@media (prefers-reduced-motion: no-preference) {
+  .adm-gate .hero__sky::before { animation: sky-drift 70s linear infinite; }
+  .adm-gate .hero__sky::after { animation: sky-drift 110s linear infinite, sky-breathe 2.6s ease-in-out infinite alternate; }
+  .adm-gate .hero__star { animation-duration: 3s; }
+  .adm-shoot i { animation: adm-shoot 11s cubic-bezier(.3, 0, .7, 1) infinite; }
+  .adm-shoot i:nth-child(2) { animation-delay: 4.2s; animation-duration: 13s; }
+  .adm-shoot i:nth-child(3) { animation-delay: 8.5s; animation-duration: 15s; }
+}
+.adm-shoot { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.adm-shoot i { position: absolute; top: 8%; right: -10%; width: 160px; height: 1.5px; border-radius: 2px; opacity: 0;
+  background: linear-gradient(90deg, #fff6e4, rgba(255, 246, 228, .5) 20%, transparent); transform-origin: left center; }
+.adm-shoot i:nth-child(2) { top: 30%; right: -20%; }
+.adm-shoot i:nth-child(3) { top: -4%; right: 25%; }
+@keyframes adm-shoot {
+  0% { opacity: 0; transform: rotate(-28deg) translateX(0); }
+  1% { opacity: 1; }
+  8% { opacity: 0; transform: rotate(-28deg) translateX(-55vw); }
+  100% { opacity: 0; transform: rotate(-28deg) translateX(-55vw); }
+}
 .adm-frame {
   width: min(452px, 100%); display: grid; gap: 4px; padding: 10px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 40px;
   background: rgba(255, 255, 255, .1); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .7); animation: adm-card-in .7s cubic-bezier(.2, .8, .2, 1) both;
 }
 @keyframes adm-card-in { from { opacity: 0; transform: translateY(18px) scale(.98); } }
 .adm-gatecard { position: relative; overflow: hidden; display: grid; gap: 0; padding: 30px 28px 32px; border-radius: 31px; background: #141112; color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06); }
-.adm-gatecard-mark { position: absolute; top: -34px; right: -40px; width: 210px; height: auto; opacity: .1; pointer-events: none; }
 .adm-gatecard-tile { position: relative; display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 44px; border: 1px solid rgba(255, 255, 255, .08); border-radius: 16px; background: #221e1f; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
 .adm-gatecard-tile:hover { transform: translateY(-2px); }
 .adm-gatecard-tile img { width: 32px; height: 32px; }
