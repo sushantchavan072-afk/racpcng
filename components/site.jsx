@@ -4,6 +4,7 @@ import { club, ALL_PAGES, FAMILY_LOGOS, dateParts, upcomingEvents, reviews, allF
 import { Star, ArrowUpRight, Icon, QuoteMark, Plus } from './icons';
 import { Socials } from './header';
 import { Avatar } from './avatar';
+import { FaqItem } from './ui/faq-item';
 import { imageExists } from '../lib/images';
 
 /** A photo slot: public/images/<src> when the file exists, otherwise a warm gradient with no image request. */
@@ -90,17 +91,11 @@ export function Stats({ stats }) {
   );
 }
 
-export function Faq({ items = allFaqs.slice(0, 5) }) {
-  return (
-    <div className="faq">
-      {items.map((f) => (
-        <details key={f.q}>
-          <summary>{f.q}</summary>
-          <p>{f.a}</p>
-        </details>
-      ))}
-    </div>
-  );
+export function Faq({ items = allFaqs.slice(0, 5), columns = 1 }) {
+  const list = (part) => <div className="faq">{part.map((f) => <FaqItem key={f.q} q={f.q} a={f.a} />)}</div>;
+  if (columns === 1) return list(items);
+  const half = Math.ceil(items.length / 2);
+  return <div className="faq-cols">{list(items.slice(0, half))}{list(items.slice(half))}</div>;
 }
 
 export function Testimonials({ items = reviews }) {

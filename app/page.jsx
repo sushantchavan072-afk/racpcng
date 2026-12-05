@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { club, quote, upcomingEvents, stats, waysToHelp, avenues, reviews } from '../data/club';
+import { club, quote, upcomingEvents, stats, waysToHelp, avenues, reviews, allFaqs } from '../data/club';
 import { Photo, EventList, Section, Cards, Stats, Testimonials, Faq, JoinBand, ButtonLink, Marquee, JoinFaces } from '../components/site';
 import { imageExists } from '../lib/images';
 import { ArrowUpRight, Play, QuoteMark, Star } from '../components/icons';
@@ -17,7 +17,6 @@ export default function Home() {
         <div className="hero__sky" aria-hidden="true" />
         <span className="hero__star" aria-hidden="true" />
         <div className="hero__copy">
-          <p className="eyebrow hero__theme">{club.theme.name} · Rotaract year {club.rotaractYear}</p>
           <h1 className="display">
             {club.headline.map(([plain, accent]) => <span key={plain}>{plain}<em>{accent}</em></span>)}
           </h1>
@@ -82,7 +81,7 @@ export default function Home() {
       )}
 
       <Section eyebrow="FAQs" title="At your service">
-        <Faq />
+        <Faq items={allFaqs.slice(0, 10)} columns={2} />
       </Section>
 
       <JoinBand />

@@ -176,7 +176,6 @@ summary, button, .btn, .link-arrow, .header__side a, .faces, .socials a { -webki
 .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(0deg, rgba(11, 10, 13, .9), transparent 50%), linear-gradient(90deg, rgba(11, 10, 13, .5), transparent 60%); }
 .hero__copy { position: relative; padding: 140px var(--pad) 22px; }
-.hero__theme { margin-bottom: 22px; }
 .hero .display { font-size: clamp(46px, min(7.4vw, 12.5svh), 104px); }
 .hero__join { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 var(--pad) 40px; }
 .hero__join-link { display: inline-flex; align-items: center; gap: 6px; font-size: 21px; letter-spacing: -.02em; color: var(--cream); }
@@ -646,7 +645,6 @@ body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not
 
 /* Hero: the headline rises into place (transform and opacity only, so it stays on the GPU) */
 .hero { overflow: hidden; }
-.hero__theme { animation: rise 1.4s var(--ease) .1s both; }
 .hero .display span { animation: rise 1.4s var(--ease) both; animation-delay: .25s; }
 .hero .display span + span { animation-delay: .42s; }
 @keyframes rise { from { opacity: 0; transform: translateY(60%) rotate(2deg); } }
@@ -730,6 +728,21 @@ body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not
 .faq summary { transition: color .3s, padding-left .4s var(--ease); }
 .faq summary:hover { padding-left: 10px; color: var(--cream); }
 .section--light .faq summary:hover { color: #9a6a32; }
+/* Home: two columns of questions, each its own stack so one opening never moves the other side */
+.faq-cols { display: grid; }
+.faq-cols .faq { max-width: none; }
+.faq-cols .faq + .faq { border-top: 0; }
+@media (min-width: 900px) {
+  .faq-cols { grid-template-columns: 1fr 1fr; gap: 0 64px; align-items: start; }
+  .faq-cols .faq + .faq { border-top: 1px solid rgba(127, 127, 127, .3); }
+}
+/* The answer slides open and shut where the browser can size to auto */
+@supports selector(::details-content) {
+  .faq details { interpolate-size: allow-keywords; }
+  .faq details::details-content { block-size: 0; overflow: hidden; transition: block-size .45s var(--ease), content-visibility .45s allow-discrete; }
+  .faq details[open]::details-content { block-size: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .faq details::details-content { transition: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
