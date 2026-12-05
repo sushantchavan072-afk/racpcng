@@ -75,6 +75,19 @@ em { font-style: normal; color: var(--cream); }
   .header__side nav ul { display: grid; gap: 22px; margin-top: 72px; }
 }
 
+/* Compact bar once the visitor scrolls past the first screen */
+.header--compact { position: fixed; inset: 0 0 auto; height: 68px; padding: 0 var(--pad); align-items: center; background: var(--ink); border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.header--compact .logo { gap: 14px; font-size: 15px; }
+.header--compact .logo svg { width: 32px; height: 32px; }
+.header--compact .header__toggle { margin: 0 -8px 0 0; }
+.header--compact.is-open { height: auto; inset: 0; padding: 12px var(--pad); align-items: flex-start; }
+@media (min-width: 900px) {
+  .header--compact .header__side { flex-direction: row; align-items: center; }
+  .header--compact .socials { display: none; }
+  .header--compact .header__side nav ul { display: flex; gap: 28px; margin: 0; }
+  .header--compact .header__side nav a { font-size: 16px; }
+}
+
 /* Two faces and a plus */
 .faces { display: flex; margin-top: 14px; }
 .faces > * + * { margin-left: -10px; }
@@ -361,6 +374,11 @@ em { font-style: normal; color: var(--cream); }
    ===================================================================== */
 @property --ang { syntax: '<angle>'; inherits: false; initial-value: 168deg; }
 :root { --ease: cubic-bezier(.16, 1, .3, 1); }
+
+/* The compact bar slides down into place */
+.header--compact { animation: bar-in .25s ease-out both; }
+.header--compact .logo, .header--compact nav li, .header--compact .socials li { animation: none; }
+@keyframes bar-in { from { transform: translateY(-100%); } }
 
 /* Page entrance on every navigation */
 .page-enter { animation: page-in .9s var(--ease) both; }

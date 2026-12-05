@@ -46,9 +46,17 @@ export default function Header() {
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
   }, [open]);
+  // After the first screen, the header shrinks into a bar that stays at the top.
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setCompact(scrollY > 160);
+    onScroll();
+    addEventListener('scroll', onScroll, { passive: true });
+    return () => removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
-    <header className={`header${open ? ' is-open' : ''}`}>
+    <header className={`header${compact ? ' header--compact' : ''}${open ? ' is-open' : ''}`}>
       <Logo />
       <button className="header__toggle" aria-expanded={open} aria-controls="site-nav" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
         <Menu open={open} />

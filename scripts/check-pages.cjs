@@ -55,6 +55,19 @@ const CHECKS = [
     const [a, b] = document.querySelectorAll('.team li');
     return a.offsetTop === b.offsetTop ? null : 'team is one per row';
   }) },
+  { name: 'sticky-header', widths: [1440, 390], routes: ['/teams'], motion: 'both', run: async (page) => {
+    await page.evaluate(() => scrollTo(0, 2000));
+    await page.waitForTimeout(300);
+    return page.evaluate(async () => {
+      const h = document.querySelector('.header');
+      await Promise.all(h.getAnimations().map((a) => a.finished));
+      const bad = [];
+      if (!h.classList.contains('header--compact')) bad.push('no header--compact');
+      if (getComputedStyle(h).position !== 'fixed') bad.push('not fixed');
+      if (h.getBoundingClientRect().top !== 0) bad.push(`top ${h.getBoundingClientRect().top}`);
+      return bad.length ? bad.join(', ') : null;
+    });
+  } },
 ];
 
 (async () => {
@@ -62,9 +75,12 @@ const CHECKS = [
   let failed = 0;
   const only = process.env.ONLY;
   for (const width of WIDTHS) {
-    for (const reducedMotion of ['no-preference']) {
+    for (const reducedMotion of ['no-preference', 'reduce']) {
       const ctx = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion });
       for (const route of ROUTES) {
+        const todo = CHECKS.filter((c) => (!only || c.name === only) && (!c.widths || c.widths.includes(width)) && (!c.routes || c.routes.includes(route))
+          && (reducedMotion === 'no-preference' || c.motion === 'both'));
+        if (!todo.length) continue;
         const page = await ctx.newPage();
         page.errors = []; page.requests = {};
         page.on('pageerror', (e) => page.errors.push(e.message));
@@ -72,12 +88,9 @@ const CHECKS = [
         await page.goto(BASE + route, { waitUntil: 'networkidle' });
         await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); } scrollTo(0, 0); });
         await page.waitForTimeout(300);
-        for (const c of CHECKS) {
-          if (only && c.name !== only) continue;
-          if (c.widths && !c.widths.includes(width)) continue;
-          if (c.routes && !c.routes.includes(route)) continue;
+        for (const c of todo) {
           const detail = await c.run(page, route, width);
-          if (detail) { failed++; console.log(`FAIL ${c.name} ${route} @${width}: ${detail}`); }
+          if (detail) { failed++; console.log(`FAIL ${c.name} ${route} @${width}${reducedMotion === 'reduce' ? ' reduced-motion' : ''}: ${detail}`); }
         }
         await page.close();
       }
