@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { club, ALL_PAGES, FAMILY_LOGOS, dateParts, upcomingEvents, reviews, allFaqs, coreMembers } from '../data/club';
-import { Star, ArrowUpRight, Icon, QuoteMark, Plus } from './icons';
+import { Star, ArrowUpRight, Icon, QuoteMark, Plus, RotaryWheel } from './icons';
 import { Socials } from './header';
 import { Avatar } from './avatar';
 import { imageExists } from '../lib/images';
@@ -228,14 +228,12 @@ export function JoinBand() {
   );
 }
 
-export function Footer({ hasClubLogo = false }) {
+export function Footer() {
   return (
     <footer className="footer">
       <div className="footer__top">
         <div>
-          {hasClubLogo
-            ? <Image src="/images/logos/club-logo.png" alt={club.name} width={1404} height={297} className="footer__lockup" />
-            : <p className="footer__name"><Star size={36} /> {club.name}</p>}
+          <p className="footer__name"><RotaryWheel size={40} /> {club.name}</p>
           <p className="footer__muted">{club.district} · Sponsored by the {club.sponsor}</p>
         </div>
         <Socials />

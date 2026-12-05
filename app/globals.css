@@ -68,10 +68,6 @@ summary, button, .btn, .link-arrow, .header__side a, .faces, .socials a { -webki
   .header__side nav a { font-size: 18px; letter-spacing: -.01em; transition: color .2s; }
 .header__side nav a:hover, .header__side nav a[aria-current] { color: var(--cream); }
 
-.logo__lockup { height: 46px; width: auto; }
-.header--compact .logo__lockup { height: 32px; }
-.footer__lockup { height: 54px; width: auto; margin-bottom: 14px; }
-@media (max-width: 899px) { .logo__lockup { height: 36px; } }
 
 /* Phone menu: a dark sheet under the header bar */
 .header.is-open { position: fixed; inset: 0; background: var(--ink); flex-wrap: wrap; align-content: flex-start; }
@@ -192,7 +188,6 @@ summary, button, .btn, .link-arrow, .header__side a, .faces, .socials a { -webki
 .page-hero--ink { background: var(--black); }
 body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not(.is-open) { color: var(--text); }
 body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not(.is-open) .logo { color: var(--text); }
-body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not(.is-open) .logo__lockup { filter: invert(1); }
 body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not(.is-open) .socials a { background: var(--ink); color: var(--cream); }
 body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not(.is-open) nav a:hover,
 body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not(.is-open) nav a[aria-current] { color: #9a6a32; }

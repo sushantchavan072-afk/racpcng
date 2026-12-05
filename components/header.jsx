@@ -1,11 +1,10 @@
 'use client';
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { club, NAV } from '../data/club';
 import { FaInstagram, FaFacebookF, FaLinkedinIn, FaYoutube } from 'react-icons/fa6';
-import { Star, Menu } from './icons';
+import { RotaryWheel, Menu } from './icons';
 
 const SOCIAL = [
   ['instagram', 'Instagram', FaInstagram],
@@ -15,12 +14,10 @@ const SOCIAL = [
 ];
 
 /** The official club lockup (Rotaract Masterbrand Signature, in white) when the file exists, otherwise the star. */
-export function Logo({ hasClubLogo }) {
+export function Logo() {
   return (
     <Link href="/" className="logo" aria-label={`${club.name}, home`}>
-      {hasClubLogo
-        ? <Image src="/images/logos/club-logo.png" alt={club.name} width={1404} height={297} className="logo__lockup" priority />
-        : <><Star /><span>{club.logoLines[0]}<br />{club.logoLines[1]}</span></>}
+      <RotaryWheel /><span>{club.logoLines[0]}<br />{club.logoLines[1]}</span>
     </Link>
   );
 }
@@ -39,7 +36,7 @@ export function Socials() {
   );
 }
 
-export default function Header({ hasClubLogo = false }) {
+export default function Header() {
   const pathname = usePathname();
   // The menu remembers the page it was opened on, so moving to another page closes it.
   const [openOn, setOpenOn] = useState(null);
@@ -62,7 +59,7 @@ export default function Header({ hasClubLogo = false }) {
 
   return (
     <header className={`header${compact ? ' header--compact' : ''}${open ? ' is-open' : ''}`}>
-      <Logo hasClubLogo={hasClubLogo} />
+      <Logo />
       <button className="header__toggle" aria-expanded={open} aria-controls="site-nav" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
         <Menu open={open} />
       </button>

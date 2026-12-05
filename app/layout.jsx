@@ -3,7 +3,6 @@ import './globals.css';
 import Header from '../components/header';
 import { Footer } from '../components/site';
 import { club, SITE_URL } from '../data/club';
-import { imageExists } from '../lib/images';
 import Motion from '../components/motion';
 import ContextMenu from '../components/ui/context-menu';
 
@@ -27,15 +26,14 @@ const orgJsonLd = {
 };
 
 export default function RootLayout({ children }) {
-  const hasClubLogo = imageExists('logos/club-logo.png');
   return (
     <html lang="en-IN">
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd).replace(/</g, '\\u003c') }} />
-        <Header hasClubLogo={hasClubLogo} />
+        <Header />
         <main id="main">{children}</main>
-        <Footer hasClubLogo={hasClubLogo} />
+        <Footer />
         <Motion />
         <ContextMenu />
         <div className="progress" aria-hidden="true" />
