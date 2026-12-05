@@ -28,7 +28,7 @@ npm run build    # production build
    | `NEXT_PUBLIC_FORM_ENDPOINT` | A Google Apps Script URL (see `GOOGLE-SHEETS-SETUP.md`) or a Formspree/Getform URL. Without it, every form opens the visitor's email app addressed to the club |
    | `ADMIN_PASSWORD` | The board's password for the Admin Portal at `/admin`. Without it the portal stays locked |
    | `GITHUB_TOKEN` | A fine-grained GitHub token with **Contents: read and write** on this repository only. The portal saves by committing to the repo, and Vercel then republishes the site |
-   | `GITHUB_REPO`, `GITHUB_BRANCH` | Optional: defaults are `sushantchavan072-afk/racpcng` and `main` |
+   | `GITHUB_REPO`, `GITHUB_BRANCH` | Optional: by default the portal saves to the repository and branch Vercel built from (`sushantchavan072-afk/racpcng`, `main` when run elsewhere) |
    | `FINANCE_KEY` | Optional: a long random secret that encrypts the finance sheet, join requests and reimbursement claims (`data/private/*.enc.json`). Defaults to the admin password; set it so that changing the password never locks the records |
 
 ## Pages
@@ -56,7 +56,7 @@ Not carried over from Khopoli: the AI assistant, analytics, a newsletter and blo
 
 Also included: a custom right-click menu (`components/ui/context-menu.jsx`; text boxes and Shift + right-click keep the browser's own), a sitemap, robots file, icon, link-preview image and structured data; a hidden spam trap on every form; and a compact header that stays at the top once you scroll.
 
-**Motion:** smooth, weighted scrolling (Lenis; mouse and trackpad only, off for touch, reduced motion and the Admin Portal); page transitions; a quiet night sky behind the home headline for the Stellar Pursuit theme (CSS only: slowly drifting stars and one softly glowing star); a scrolling text band; reveal-on-scroll, count-up numbers and cursor-tilted cards (`components/motion.jsx` and the Motion part of `app/globals.css`); and a scroll progress line. All of it switches off when the visitor's device asks for reduced motion, and every animation moves only position and opacity (no blur or size changes), so it runs on the graphics chip; `npm run check:pages` fails if one doesn't.
+**Motion:** smooth, weighted scrolling (Lenis; mouse and trackpad only, off for touch, reduced motion and the Admin Portal); page transitions; a quiet night sky behind the home headline for the Stellar Pursuit theme (CSS only: slowly drifting stars and one softly glowing star); reveal-on-scroll, count-up numbers and cursor-tilted cards (`components/motion.jsx` and the Motion part of `app/globals.css`); and a scroll progress line. All of it switches off when the visitor's device asks for reduced motion, and every animation moves only position and opacity (no blur or size changes), so it runs on the graphics chip; `npm run check:pages` fails if one doesn't.
 
 Screenshots of every page, desktop and phone, are in `docs/screens/` (`node scripts/screens.cjs` retakes them against `npm start -- -p 3100`).
 

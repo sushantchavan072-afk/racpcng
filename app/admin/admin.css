@@ -1173,30 +1173,21 @@ body:has(.admin) .header, body:has(.admin) .footer, body:has(.admin) .progress {
 .admin .adm-phototap-cam { background: #efe3c6 !important; color: #1a1716 !important; border-color: #24201e !important; }
 .admin .adm-role-suggest { background: #0d0b0a !important; border: 1px solid rgba(239, 227, 198, .2) !important; color: #fff; }
 
-/* ---------- Sign-in: a dark card in a soft frame, on a warm colour bloom ---------- */
-body:has(.adm-gate) { background: #12090c !important; }
+/* ---------- Sign-in: a dark card in a soft frame, under the night sky ---------- */
+body:has(.adm-gate) { background: #0b0a0d !important; }
+/* The website's night sky (the home hero's stars), with the Rotaract wheel set low in it */
 .admin.adm-gate {
   position: relative; isolation: isolate; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; overflow: hidden;
-  background:
-    radial-gradient(42% 52% at 18% 22%, #ff4d2e 0%, transparent 70%),
-    radial-gradient(38% 48% at 82% 18%, #ff2f78 0%, transparent 70%),
-    radial-gradient(46% 56% at 74% 84%, #7a2cff 0%, transparent 72%),
-    radial-gradient(44% 50% at 22% 86%, #ff8a1f 0%, transparent 70%),
-    radial-gradient(60% 60% at 50% 50%, #d41a3c 0%, transparent 80%),
-    #12090c !important;
+  background: radial-gradient(55% 50% at 78% 18%, rgba(240, 174, 92, .16), transparent 70%), radial-gradient(60% 55% at 15% 85%, rgba(90, 40, 80, .22), transparent 70%), #0b0a0d !important;
 }
-/* Grain: a tiled noise picture laid over the bloom */
-.adm-gate::after {
-  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .32; mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
+.adm-gate-wheel { position: absolute; z-index: -1; right: -12vmin; bottom: -16vmin; width: min(78vmin, 760px); height: auto; opacity: .16; pointer-events: none; }
 .adm-frame {
   width: min(452px, 100%); display: grid; gap: 4px; padding: 10px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 40px;
-  background: rgba(255, 255, 255, .1); box-shadow: 0 40px 90px -30px rgba(40, 0, 20, .6); animation: adm-card-in .7s cubic-bezier(.2, .8, .2, 1) both;
+  background: rgba(255, 255, 255, .1); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .7); animation: adm-card-in .7s cubic-bezier(.2, .8, .2, 1) both;
 }
 @keyframes adm-card-in { from { opacity: 0; transform: translateY(18px) scale(.98); } }
 .adm-gatecard { position: relative; overflow: hidden; display: grid; gap: 0; padding: 30px 28px 32px; border-radius: 31px; background: #141112; color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06); }
-.adm-gatecard-mark { position: absolute; top: -34px; right: -40px; width: 210px; height: auto; opacity: .07; pointer-events: none; }
+.adm-gatecard-mark { position: absolute; top: -34px; right: -40px; width: 210px; height: auto; opacity: .1; pointer-events: none; }
 .adm-gatecard-tile { position: relative; display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 44px; border: 1px solid rgba(255, 255, 255, .08); border-radius: 16px; background: #221e1f; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
 .adm-gatecard-tile:hover { transform: translateY(-2px); }
 .adm-gatecard-tile img { width: 32px; height: 32px; }
