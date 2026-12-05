@@ -327,6 +327,23 @@ em { font-style: normal; color: var(--cream); }
 .fourway li { counter-increment: q; display: flex; gap: 24px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid rgba(255, 255, 255, .14); font-weight: 300; font-size: clamp(26px, 3.4vw, 44px); letter-spacing: -.045em; }
 .fourway li::before { content: counter(q, decimal-leading-zero); font-size: 18px; color: var(--cream); }
 
+/* Avenue pages */
+.lead-p { font-size: clamp(19px, 1.7vw, 23px); line-height: 1.5; letter-spacing: -.02em; }
+.avenue-facts { display: grid; align-content: start; border-top: 1px solid rgba(255, 255, 255, .14); }
+.avenue-facts div { display: grid; gap: 6px; padding: 20px 0; border-bottom: 1px solid rgba(255, 255, 255, .14); }
+.avenue-facts dt { color: var(--muted); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .24em; }
+.avenue-facts dd { font-size: 21px; letter-spacing: -.03em; }
+.signature { display: grid; border-top: 1px solid rgba(255, 255, 255, .14); }
+.signature li { display: grid; gap: 10px; padding: 32px 0; border-bottom: 1px solid rgba(255, 255, 255, .14); }
+.signature h3 { font-weight: 300; font-size: clamp(30px, 3.6vw, 48px); letter-spacing: -.045em; color: var(--cream); }
+.signature p { color: rgba(255, 255, 255, .72); font-size: 18px; max-width: 640px; }
+@media (min-width: 900px) { .signature li { grid-template-columns: 1fr 1fr; align-items: baseline; gap: 48px; } }
+.avenue-nav { display: grid; grid-template-columns: 1fr 1fr; background: var(--cream); color: var(--text); }
+.avenue-nav a { display: grid; gap: 8px; padding: 40px var(--pad); font-weight: 300; font-size: clamp(22px, 3vw, 40px); letter-spacing: -.04em; transition: background .3s; }
+.avenue-nav a + a { text-align: right; border-left: 1px solid rgba(0, 0, 0, .12); }
+.avenue-nav a:hover { background: var(--tile); }
+.avenue-nav small { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .24em; color: #6f6861; }
+
 /* Closing call to action */
 .join-band { padding: 110px var(--pad); }
 .join-band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(22, 16, 12, .8), rgba(22, 16, 12, .3)); }

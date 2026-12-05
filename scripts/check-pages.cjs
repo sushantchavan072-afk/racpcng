@@ -34,6 +34,15 @@ const CHECKS = [
     const any = !!document.querySelector('.join-band, .faces');
     return home ? (has ? null : 'join band or faces missing on home') : (any ? 'join band or faces on an inner page' : null);
   }, route === '/') },
+  { name: 'avenue-complete', routes: ['/avenues/community-service', '/avenues/public-image'], run: (page) => page.evaluate(() => {
+    const miss = [];
+    if (!document.querySelector('.avenue-facts')) miss.push('facts');
+    if (!document.querySelector('.signature li')) miss.push('signature');
+    if (document.querySelectorAll('.team li').length < 3) miss.push('team');
+    if (!document.querySelector('form')) miss.push('form');
+    if (document.querySelectorAll('.avenue-nav a').length !== 2) miss.push('nav');
+    return miss.length ? `missing ${miss.join(', ')}` : null;
+  }) },
 ];
 
 (async () => {

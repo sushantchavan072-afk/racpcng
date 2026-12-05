@@ -77,23 +77,123 @@ export const quote = {
   role: 'Rotary motto',
 };
 
-/* ---------------- Avenues ---------------- */
 
+/* ---------------- Avenues of service (team names, aims and initiatives: SAMPLE) ---------------- */
 export const avenues = [
   { slug: 'community-service', name: 'Community Service', focus: 'Pune, first and always', lead: 'Community Service Director',
-    text: 'Health camps, school partnerships and restorations of shared spaces, conceived alongside the very people they serve.' },
+    text: 'Health camps, school partnerships and restorations of shared spaces, conceived alongside the very people they serve.',
+    intro: [
+      'Community Service is the heart of the club. We begin every project by listening: to residents, teachers, doctors and the volunteers already at work in the neighbourhood.',
+      'Only then do we commit. Fewer projects, done properly and returned to year after year, mean more to Pune than a crowded calendar of one-day events.',
+    ],
+    aim: 'Four recurring projects, each with a partner who stays with us beyond this year.',
+    focusAreas: [
+      { title: 'Health', body: 'Blood donation, eye and dental camps run with licensed partners and published outcomes.' },
+      { title: 'Education', body: 'Reading corners and mentoring in municipal schools, visited every month rather than once.' },
+      { title: 'Shared spaces', body: 'Hills, lanes and public gardens planted, cleaned and cared for with the people who use them.' },
+    ],
+    signature: [
+      { name: 'The Gift of Life', body: 'A twice-yearly blood donation drive with a hospital blood bank, open to every donor in Pune Camp.' },
+      { name: 'Warmth for All', body: 'A winter collection of blankets and clothing, sorted by size and handed over in person at the station.' },
+    ],
+    team: [{ name: 'Rtr. Pranav Shinde', role: 'Blood Donation Chair' }, { name: 'Rtr. Aditi Rao', role: 'Environment Chair' }, { name: 'Rtr. Devika Sathe', role: 'Avenue Member' }] },
   { slug: 'professional-development', name: 'Professional Development', focus: 'Mastery, shared', lead: 'Professional Development Director',
-    text: 'Intimate masterclasses, mentorship and candid conversations with accomplished professionals.' },
+    text: 'Intimate masterclasses, mentorship and candid conversations with accomplished professionals.',
+    intro: [
+      'Professional Development brings members face to face with people who are very good at what they do, in rooms small enough for real questions.',
+      'Sessions are practical by design. Every member should leave with a sharper résumé, a clearer pitch or a new mentor, not just a certificate.',
+    ],
+    aim: 'Six masterclasses and a mentor for every member who asks for one.',
+    focusAreas: [
+      { title: 'Craft', body: 'Writing, presenting and negotiating, taught by people who do it for a living.' },
+      { title: 'Mentorship', body: 'One-to-one pairings with Rotarians and alumni across law, medicine, design and finance.' },
+      { title: 'Careers', body: 'Résumé reviews, mock interviews and honest talks about first jobs and second chances.' },
+    ],
+    signature: [
+      { name: 'Résumé Atelier', body: 'A morning of one-to-one résumé reviews with hiring managers, open to students across Pune.' },
+    ],
+    team: [{ name: 'Rtr. Nikhil Bapat', role: 'Mentorship Chair' }, { name: 'Rtr. Saloni Kapoor', role: 'Avenue Member' }] },
   { slug: 'club-service', name: 'Club Service', focus: 'The art of belonging', lead: 'Club Service Director',
-    text: 'Fellowship evenings, inductions and the quiet stewardship that keeps a close-knit circle thriving.' },
+    text: 'Fellowship evenings, inductions and the quiet stewardship that keeps a close-knit circle thriving.',
+    intro: [
+      'Club Service looks after the people who do the work. A member who feels at home stays, and a member who stays brings a friend.',
+      'We plan the assemblies, the inductions and the evenings that have nothing to do with business, from sunrise treks to quiet dinners.',
+    ],
+    aim: 'Every member at two fellowship events a quarter, and every new member welcomed in person.',
+    focusAreas: [
+      { title: 'Fellowship', body: 'Treks, dinners and game nights that turn a membership list into friends.' },
+      { title: 'Induction', body: 'A guided first month for every new member, with a buddy from the board.' },
+      { title: 'Assemblies', body: 'Well-run club meetings that start on time and end with decisions.' },
+    ],
+    signature: [
+      { name: 'Sunrise at Sinhagad', body: 'Our winter trek to the fort, followed by breakfast together at the top.' },
+      { name: 'Installation Evening', body: 'The night a new board takes office, with families and our sponsoring Rotary club.' },
+    ],
+    team: [{ name: 'Rtr. Siddharth Wagh', role: 'Sports & Fellowship Chair' }, { name: 'Rtr. Ananya Kelkar', role: 'Avenue Member' }] },
   { slug: 'international-service', name: 'International Service', focus: 'A world of friends', lead: 'International Service Director',
-    text: 'Twin-club exchanges and global Rotaract initiatives, thoughtfully adapted to what Pune can deliver with excellence.' },
+    text: 'Twin-club exchanges and global Rotaract initiatives, thoughtfully adapted to what Pune can deliver with excellence.',
+    intro: [
+      'International Service connects the club with Rotaractors in other countries, through twin clubs, joint projects and letters that turn into friendships.',
+      'We choose partners carefully and keep our promises small enough to keep. One project done together beats ten announced.',
+    ],
+    aim: 'One twin club abroad and one joint project delivered before June.',
+    focusAreas: [
+      { title: 'Twin clubs', body: 'A formal partnership with a club abroad, with meetings online every quarter.' },
+      { title: 'Global causes', body: 'Rotary International campaigns adapted to what Pune needs and can deliver.' },
+      { title: 'Exchange', body: 'Hosting visiting Rotaractors and helping members attend district and international events.' },
+    ],
+    signature: [
+      { name: 'Letters Across Borders', body: 'Pen-pal pairings between our members and a twin club, ending in a joint service day.' },
+    ],
+    team: [{ name: 'Rtr. Farhan Qureshi', role: 'Twin Club Chair' }, { name: 'Rtr. Leah D’Souza', role: 'Avenue Member' }] },
   { slug: 'public-relations', name: 'Public Relations', focus: 'Stories told with care', lead: 'Public Relations Director',
-    text: 'Every project chronicled with honesty and elegance, so partners and future members see our work as it truly is.' },
+    text: 'Every project chronicled with honesty and elegance, so partners and future members see our work as it truly is.',
+    intro: [
+      'Public Relations tells the club’s story outside the club: to the press, to partners and to the students who might join us next year.',
+      'We report what happened, with numbers and names, and we never overstate it. Good work told plainly is the best invitation we have.',
+    ],
+    aim: 'A published report for every project within a week of it ending.',
+    focusAreas: [
+      { title: 'Press', body: 'Clear releases to Pune newspapers and district bulletins.' },
+      { title: 'Partners', body: 'Thank-you reports for every sponsor and host, with photos and outcomes.' },
+      { title: 'Campus', body: 'Talks at colleges across Pune for students curious about Rotaract.' },
+    ],
+    signature: [
+      { name: 'The Journal', body: 'The club’s own stories on this website, written by members after each project.' },
+    ],
+    team: [{ name: 'Rtr. Kavya Menon', role: 'Digital Communications Chair' }, { name: 'Rtr. Ritika Ghosh', role: 'Avenue Member' }] },
   { slug: 'dei', name: 'Diversity, Equity & Inclusion', focus: 'A seat for everyone', lead: 'DEI Director',
-    text: 'Ensuring every background in the city finds a warm welcome at our table.' },
+    text: 'Ensuring every background in the city finds a warm welcome at our table.',
+    intro: [
+      'Diversity, Equity and Inclusion makes sure the club looks like Pune: every language, faith, ability and income at the same table.',
+      'That means practical things. Venues with ramps, events that cost nothing to attend, and meetings that switch languages when someone needs it.',
+    ],
+    aim: 'Every event accessible, and fee waivers for any member who asks.',
+    focusAreas: [
+      { title: 'Access', body: 'Step-free venues, captioned videos and clear directions for every event.' },
+      { title: 'Affordability', body: 'Quiet fee waivers so cost never decides who belongs.' },
+      { title: 'Voices', body: 'Members from every background on the board and on stage.' },
+    ],
+    signature: [
+      { name: 'Open Table', body: 'A free monthly evening where members bring a friend who has never been to a Rotaract event.' },
+    ],
+    team: [{ name: 'Rtr. Imran Pathan', role: 'Accessibility Chair' }, { name: 'Rtr. Gauri Naik', role: 'Avenue Member' }] },
   { slug: 'public-image', name: 'Public Image', focus: 'The signature', lead: 'Public Image Director',
-    text: 'A consistent, considered identity that lets the club’s work be recognised across the district.' },
+    text: 'A consistent, considered identity that lets the club’s work be recognised across the district.',
+    intro: [
+      'Public Image keeps the club looking like itself, in every poster, post, banner and badge.',
+      'We follow Rotary’s brand guidelines to the letter and look after the photographs, so the club’s work is recognised at a glance.',
+    ],
+    aim: 'Every club material on brand, and a photo library the whole club can use.',
+    focusAreas: [
+      { title: 'Brand', body: 'The official Rotaract logo and colours used correctly, everywhere.' },
+      { title: 'Photography', body: 'A shared library of event photos, captioned and credited.' },
+      { title: 'Templates', body: 'Ready-made posters and social posts any member can use.' },
+    ],
+    signature: [
+      { name: 'The Brand Kit', body: 'A single folder with our logo, colours and templates, kept current for every member.' },
+    ],
+    team: [{ name: 'Rtr. Varun Joshi', role: 'Photography Chair' }, { name: 'Rtr. Sana Mirza', role: 'Avenue Member' }] },
 ];
 
 /* ---------------- Team (SAMPLE) ---------------- */
@@ -192,6 +292,17 @@ export function upcomingEvents(now = Date.now()) {
 
 export function pastEvents(now = Date.now()) {
   return events.filter((e) => isPast(e, now)).sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/** The avenue's director (from the board) and the rest of its team. */
+export function avenueTeam(avenue) {
+  return { director: allMembers.find((m) => m.role === avenue.lead), members: avenue.team };
+}
+
+/** An avenue's events: upcoming soonest first, past newest first. */
+export function avenueEvents(avenue, now = Date.now()) {
+  const own = (e) => e.avenue === avenue.name;
+  return { upcoming: upcomingEvents(now).filter(own), past: pastEvents(now).filter(own) };
 }
 
 /* ---------------- Home and About sections ---------------- */
