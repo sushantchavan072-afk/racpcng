@@ -1,6 +1,6 @@
 {
   "email": "rotaract.punecampnextgen@gmail.com",
-  "showPresidentPhone": false,
+  "showPresidentPhone": true,
   "meetingPlace": "Rotary Hall, Camp, Pune",
   "mapUrl": "https://www.google.com/maps/search/?api=1&query=Camp+Pune",
   "social": {
