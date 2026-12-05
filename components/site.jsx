@@ -61,8 +61,8 @@ export function ButtonLink({ href, children, dark }) {
   return <Link href={href} className={`btn btn--inline${dark ? ' btn--dark' : ''}`}>{children} <ArrowUpRight /></Link>;
 }
 
-/** Numbered cards, the date-tile look reused for any list of { title, body, href?, cta? }. */
-export function Cards({ items, numbered = true }) {
+/** Cards for any list of { title, body, href?, cta? }; numbered only for ordered lists. */
+export function Cards({ items, numbered = false }) {
   return (
     <ol className="cards">
       {items.map((c, i) => (

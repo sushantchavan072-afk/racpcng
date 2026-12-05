@@ -43,6 +43,18 @@ const CHECKS = [
     if (document.querySelectorAll('.avenue-nav a').length !== 2) miss.push('nav');
     return miss.length ? `missing ${miss.join(', ')}` : null;
   }) },
+  { name: 'contrast-light-muted', widths: [1440], routes: ['/'], run: (page) => page.evaluate(() => {
+    const c = getComputedStyle(document.querySelector('.upcoming__light .event__time')).color;
+    return c === 'rgb(111, 104, 97)' ? null : c;
+  }) },
+  { name: 'cards-unnumbered', widths: [1440], routes: ['/', '/avenues', '/join'], run: (page, route) => page.evaluate((want) => {
+    const n = document.querySelectorAll('.card .tile').length;
+    return n === want ? null : `${n} numbered cards, want ${want}`;
+  }, route === '/join' ? 3 : 0) },
+  { name: 'team-two-up', widths: [390], routes: ['/teams'], run: (page) => page.evaluate(() => {
+    const [a, b] = document.querySelectorAll('.team li');
+    return a.offsetTop === b.offsetTop ? null : 'team is one per row';
+  }) },
 ];
 
 (async () => {

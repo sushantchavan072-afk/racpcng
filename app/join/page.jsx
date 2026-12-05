@@ -8,7 +8,7 @@ export default function Join() {
   return (
     <>
       <PageHero eyebrow="Membership" title={<>Your <em>invitation</em></>} lead="Membership is open to anyone 18 and over who lives, studies or works in Pune. No campus, no prerequisites; only a generous spirit." />
-      <Section tone="light" eyebrow="What we ask" title="Three commitments, gracefully kept"><Cards items={joinCommitments} /></Section>
+      <Section tone="light" eyebrow="What we ask" title="Three commitments, gracefully kept"><Cards items={joinCommitments} numbered /></Section>
       <section className="split" id="apply">
         <div className="prose">
           <p className="eyebrow">How it works</p>

@@ -40,17 +40,17 @@ export const club = {
 export const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT || '';
 
 export const NAV = [
-  { href: '/about', label: 'The Club' },
-  { href: '/avenues', label: 'Service' },
-  { href: '/events', label: 'Calendar' },
+  { href: '/about', label: 'About' },
+  { href: '/avenues', label: 'Avenues' },
+  { href: '/events', label: 'Events' },
   { href: '/blog', label: 'Journal' },
-  { href: '/contact', label: 'Concierge' },
+  { href: '/contact', label: 'Contact' },
 ];
 
 /** Every page, listed in the footer. */
 export const ALL_PAGES = [
-  ['The Club', [['Our story', '/about'], ['The members', '/teams'], ['Avenues of service', '/avenues'], ['Calendar', '/events'], ['Journal', '/blog'], ['Gallery', '/gallery']]],
-  ['Take part', [['Become a member', '/join'], ['Board candidature', '/bod-application'], ['Patronage', '/sponsorship'], ['Testimonials', '/reviews'], ['Concierge', '/contact'], ['Questions', '/faqs']]],
+  ['The Club', [['Our story', '/about'], ['The members', '/teams'], ['Avenues of service', '/avenues'], ['Events', '/events'], ['Journal', '/blog'], ['Gallery', '/gallery']]],
+  ['Take part', [['Become a member', '/join'], ['Board candidature', '/bod-application'], ['Patronage', '/sponsorship'], ['Testimonials', '/reviews'], ['Contact', '/contact'], ['Questions', '/faqs']]],
   ['The Rotary family', [['District 3131', '/district-3131'], ['Rotary International', '/rotary-information'], ['Privacy policy', '/privacy-policy'], ['Terms & conditions', '/terms-and-conditions']]],
 ];
 
