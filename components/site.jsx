@@ -200,19 +200,6 @@ function EventRow({ event }) {
   );
 }
 
-export function NextMeetingCard() {
-  const next = upcomingEvents()[0];
-  const when = next && dateParts(next.date);
-  return (
-    <div className="card-white">
-      <h2 className="card-white__title">{next ? next.title.split('|')[0].trim() : 'An evening with the club'}</h2>
-      <p className="card-white__meta">{next ? `${when.month} ${when.day}${next.time ? `, ${next.time}` : ''}` : club.meetingPlace}</p>
-      <Link href={next ? `/events/${next.slug}` : '/events'} className="link-arrow">Discover <ArrowUpRight /></Link>
-      <span className="card-white__star"><Star size={52} width={1.4} /></span>
-    </div>
-  );
-}
-
 /** A giant line of text that slides across forever. */
 export function Marquee({ words = ['Service above self', club.shortName, 'An invitation to serve, beautifully', club.district] }) {
   const line = words.map((w) => <span key={w}>{w}<Star size={40} width={1.6} /></span>);

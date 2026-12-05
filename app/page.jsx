@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { club, quote, upcomingEvents, stats, waysToHelp, avenues } from '../data/club';
-import { Photo, EventList, NextMeetingCard, Section, Cards, Stats, Testimonials, Faq, JoinBand, ButtonLink, Marquee, JoinFaces } from '../components/site';
+import { Photo, EventList, Section, Cards, Stats, Testimonials, Faq, JoinBand, ButtonLink, Marquee, JoinFaces } from '../components/site';
+import { imageExists } from '../lib/images';
 import { ArrowUpRight, Play, QuoteMark } from '../components/icons';
 
 export const metadata = { title: { absolute: `${club.name} | An invitation to serve, beautifully` } };
@@ -22,23 +23,30 @@ export default function Home() {
         </div>
       </section>
 
-      <Marquee />
-
       <section className="strip" aria-label="Highlights">
-        <figure className="testimonial">
-          <figcaption className="testimonial__name">{quote.name}<span>{quote.role}</span></figcaption>
-          <Photo src="member.jpg" className="testimonial__photo" label="A club member" />
-          <blockquote className="testimonial__quote"><QuoteMark /><p>{quote.text}</p></blockquote>
+        <figure className="strip__tile strip__quote">
+          <QuoteMark />
+          <blockquote><p>{quote.text}</p></blockquote>
+          <footer>Service Above Self · Rotary motto</footer>
         </figure>
-        <Photo src="together.jpg" className="strip__video photo--table" label="Members planning a project together">
-          {club.videoUrl && (
-            <a className="play" href={club.videoUrl} target="_blank" rel="noopener noreferrer" aria-label="Watch the club video"><Play /></a>
-          )}
-        </Photo>
-        <NextMeetingCard />
+        {imageExists('together.jpg') && (
+          <Photo src="together.jpg" className="strip__tile strip__media" label="Members planning a project together" sizes="(min-width: 900px) 33vw, 100vw">
+            {club.videoUrl && (
+              <a className="play" href={club.videoUrl} target="_blank" rel="noopener noreferrer" aria-label="Watch the club video"><Play /></a>
+            )}
+          </Photo>
+        )}
+        <div className="strip__tile strip__intro">
+          <p className="eyebrow">Who we are</p>
+          <h2>A circle of young leaders in Pune</h2>
+          <p>{club.intro.split(/(?<=\.)\s/)[0]}</p>
+          <Link href="/about" className="link-arrow">Our story <ArrowUpRight /></Link>
+        </div>
       </section>
 
       <EventList events={upcomingEvents()} />
+
+      <Marquee />
 
       <Section tone="light" eyebrow="Seven avenues" title={<>The many forms <em>of giving</em></>} lead={club.intro}>
         <Cards items={avenues.slice(0, 3).map((a) => ({ title: a.name, body: a.text, href: `/avenues/${a.slug}` }))} />

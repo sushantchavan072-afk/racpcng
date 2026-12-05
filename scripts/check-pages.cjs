@@ -22,6 +22,13 @@ const CHECKS = [
     const many = Object.entries(page.requests).filter(([, n]) => n > 3);
     return many.length ? many.map(([u, n]) => `${u} x${n}`).join(', ') : null;
   } },
+  { name: 'home-strip-even', widths: [1440], routes: ['/'], run: (page) => page.evaluate(() => {
+    if (document.querySelector('.card-white, .testimonial')) return 'old .card-white/.testimonial still present';
+    const kids = [...(document.querySelector('.strip')?.children ?? [])].map((k) => k.getBoundingClientRect());
+    if (kids.length < 2 || kids.length > 3) return `${kids.length} tiles`;
+    const off = kids.some((r) => Math.abs(r.width - kids[0].width) > 2 || Math.abs(r.height - kids[0].height) > 2);
+    return off ? kids.map((r) => `${Math.round(r.width)}x${Math.round(r.height)}`).join(' ') : null;
+  }) },
 ];
 
 (async () => {
