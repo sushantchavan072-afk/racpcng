@@ -57,9 +57,11 @@ summary, button, .btn, .link-arrow, .header__side a, .faces, .socials a { -webki
 /* ---------- Header ---------- */
 .header { position: absolute; inset: 0 0 auto; z-index: 20; display: flex; justify-content: space-between; align-items: flex-start; padding: 32px var(--pad); pointer-events: none; }
 .header > * { pointer-events: auto; }
-.logo { display: flex; align-items: center; gap: 22px; font-size: 18px; line-height: 1.25; letter-spacing: -.02em; color: #fff; }
-.logo__wheel { flex: none; width: 52px; height: 52px; }
-.footer__name .logo__wheel { width: 40px; height: 40px; }
+.logo { display: flex; align-items: center; gap: 12px; font-size: 15px; line-height: 1.25; letter-spacing: -.01em; color: #fff; }
+@media (min-width: 900px) { .logo { gap: 14px; font-size: 16px; } }
+.logo__wheel { flex: none; width: 34px; height: 34px; }
+@media (min-width: 900px) { .logo__wheel { width: 40px; height: 40px; } }
+.footer__name .logo__wheel { width: 34px; height: 34px; }
 .header__toggle { width: 44px; height: 44px; display: grid; place-items: center; margin: -4px -8px 0 0; }
 .header__side { display: none; }
 .socials { display: flex; }
@@ -85,8 +87,8 @@ summary, button, .btn, .link-arrow, .header__side a, .faces, .socials a { -webki
 
 /* Compact bar once the visitor scrolls past the first screen */
 .header--compact { position: fixed; inset: 0 0 auto; height: 68px; padding: 0 var(--pad); align-items: center; background: var(--ink); border-bottom: 1px solid rgba(255, 255, 255, .08); }
-.header--compact .logo { gap: 14px; font-size: 15px; }
-.header--compact .logo__wheel { width: 32px; height: 32px; }
+.header--compact .logo { gap: 10px; font-size: 14px; }
+.header--compact .logo__wheel { width: 28px; height: 28px; }
 .header--compact .header__toggle { margin: 0 -8px 0 0; }
 .header--compact.is-open { height: auto; inset: 0; padding: 12px var(--pad); align-items: flex-start; }
 @media (min-width: 900px) {
@@ -632,8 +634,7 @@ body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not
 .header__side nav li:nth-child(3) { animation-delay: .34s; } .header__side nav li:nth-child(4) { animation-delay: .41s; }
 .header__side nav li:nth-child(5) { animation-delay: .48s; }
 @keyframes drop-in { from { opacity: 0; transform: translateY(-18px); } }
-.logo__wheel, .marquee svg { animation: spin 24s linear infinite; }
-.logo:hover .logo__wheel { animation-duration: 2.4s; }
+.marquee svg { animation: spin 24s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .header__side nav a { position: relative; }
 .header__side nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease); }
