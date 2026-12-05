@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { club, NAV } from '../data/club';
-import { Star, Menu, ArrowUpRight, XLogo, Facebook, Instagram } from './icons';
+import { Star, Menu, XLogo, Facebook, Instagram } from './icons';
 
 const SOCIAL = [
   ['x', 'X', XLogo],
@@ -62,7 +62,6 @@ export default function Header() {
             ))}
           </ul>
         </nav>
-        <Link href="/join" className="header__join">Join us <ArrowUpRight /></Link>
       </div>
     </header>
   );

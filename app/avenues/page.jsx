@@ -1,5 +1,5 @@
 import { avenues } from '../../data/club';
-import { PageHero, Section, Cards, JoinBand } from '../../components/site';
+import { PageHero, Section, Cards } from '../../components/site';
 
 export const metadata = { title: 'Avenues of service' };
 
@@ -10,7 +10,6 @@ export default function Avenues() {
       <Section tone="light">
         <Cards items={avenues.map((a) => ({ title: a.name, body: a.text, href: `/avenues/${a.slug}`, cta: a.focus }))} />
       </Section>
-      <JoinBand />
     </>
   );
 }

@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { posts, formatDate } from '../../../data/club';
-import { PageHero, Photo, Section, JoinBand, ButtonLink } from '../../../components/site';
+import { PageHero, Photo, Section, ButtonLink } from '../../../components/site';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => posts.map((p) => ({ slug: p.slug }));
@@ -29,7 +29,6 @@ export default async function Post({ params }) {
           <ButtonLink href="/blog" dark>Continue reading</ButtonLink>
         </article>
       </Section>
-      <JoinBand />
     </>
   );
 }

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { avenues, events, formatDate, isPast } from '../../../data/club';
-import { PageHero, Photo, Section, JoinBand, ButtonLink } from '../../../components/site';
+import { PageHero, Photo, Section, ButtonLink } from '../../../components/site';
 
 export const dynamicParams = false;
 export const revalidate = 3600;
@@ -34,7 +34,6 @@ export default async function Event({ params }) {
           {e.report && <div className="prose"><p>{e.report}</p></div>}
         </Section>
       )}
-      <JoinBand />
     </>
   );
 }

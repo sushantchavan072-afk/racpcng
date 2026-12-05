@@ -1,5 +1,5 @@
 import { rotary, riPresident } from '../../data/rotary';
-import { PageHero, Section, Cards, Stats, LeaderMessage, JoinBand } from '../../components/site';
+import { PageHero, Section, Cards, Stats, LeaderMessage } from '../../components/site';
 
 export const metadata = { title: 'Rotary International' };
 
@@ -27,7 +27,6 @@ export default function RotaryInfo() {
       </Section>
       <Section tone="light" eyebrow="Areas of focus" title="Seven causes"><Cards items={rotary.areasOfFocus.map((a) => ({ title: a.name, body: a.body }))} /></Section>
       <Section eyebrow="RI President’s message" title={riPresident.theme}><LeaderMessage leader={riPresident} /></Section>
-      <JoinBand />
     </>
   );
 }

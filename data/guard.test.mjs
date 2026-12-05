@@ -23,3 +23,9 @@ test('no italic type', () => {
   assert.equal(pkg.dependencies['@fontsource/cormorant-garamond'], undefined);
   assert.doesNotMatch(read('app/layout.jsx'), /cormorant/i);
 });
+
+test('join only on home', () => {
+  for (const f of sources('app')) if (f !== path.join('app', 'page.jsx')) assert.doesNotMatch(read(f), /<JoinBand/, f);
+  assert.match(read('app/page.jsx'), /<JoinBand/);
+  assert.doesNotMatch(read('components/header.jsx'), /header__join|JoinFaces/);
+});

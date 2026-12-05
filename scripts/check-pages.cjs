@@ -29,6 +29,11 @@ const CHECKS = [
     const off = kids.some((r) => Math.abs(r.width - kids[0].width) > 2 || Math.abs(r.height - kids[0].height) > 2);
     return off ? kids.map((r) => `${Math.round(r.width)}x${Math.round(r.height)}`).join(' ') : null;
   }) },
+  { name: 'join-only-home', run: (page, route) => page.evaluate((home) => {
+    const has = !!document.querySelector('.join-band') && !!document.querySelector('.faces');
+    const any = !!document.querySelector('.join-band, .faces');
+    return home ? (has ? null : 'join band or faces missing on home') : (any ? 'join band or faces on an inner page' : null);
+  }, route === '/') },
 ];
 
 (async () => {

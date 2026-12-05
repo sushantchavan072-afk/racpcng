@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { avenues, allMembers, events } from '../../../data/club';
-import { PageHero, Section, MemberGrid, EventList, JoinBand, ButtonLink } from '../../../components/site';
+import { PageHero, Section, MemberGrid, EventList, ButtonLink } from '../../../components/site';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => avenues.map((a) => ({ slug: a.slug }));
@@ -22,7 +22,6 @@ export default async function Avenue({ params }) {
       <PageHero eyebrow={a.focus} title={a.name} lead={a.text}><ButtonLink href="/avenues">Every avenue</ButtonLink></PageHero>
       {leads.length > 0 && <Section tone="light" eyebrow="Led by" title="Avenue director"><MemberGrid members={leads} /></Section>}
       <EventList events={own} title="Initiatives" empty="Projects for this avenue are being planned." />
-      <JoinBand />
     </>
   );
 }

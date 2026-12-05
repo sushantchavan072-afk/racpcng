@@ -1,5 +1,5 @@
 import { club, clubFacts, coreMembers, stats, values } from '../../data/club';
-import { PageHero, Photo, Section, Cards, Stats, MemberGrid, FamilyLogos, JoinBand, ButtonLink } from '../../components/site';
+import { PageHero, Photo, Section, Cards, Stats, MemberGrid, FamilyLogos, ButtonLink } from '../../components/site';
 
 export const metadata = { title: 'About' };
 
@@ -40,7 +40,6 @@ export default function About() {
         <FamilyLogos />
       </Section>
 
-      <JoinBand />
     </>
   );
 }

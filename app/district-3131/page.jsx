@@ -1,5 +1,5 @@
 import { district, districtGovernor, drr } from '../../data/rotary';
-import { PageHero, Section, Cards, Stats, LeaderMessage, JoinBand } from '../../components/site';
+import { PageHero, Section, Cards, Stats, LeaderMessage } from '../../components/site';
 
 export const metadata = { title: 'District 3131' };
 
@@ -19,7 +19,6 @@ export default function District() {
         <LeaderMessage leader={districtGovernor} />
         <LeaderMessage leader={drr} />
       </Section>
-      <JoinBand />
     </>
   );
 }

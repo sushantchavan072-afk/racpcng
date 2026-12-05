@@ -1,5 +1,5 @@
 import { gallery } from '../../data/club';
-import { PageHero, Photo, Section, JoinBand } from '../../components/site';
+import { PageHero, Photo, Section } from '../../components/site';
 
 export const metadata = { title: 'Gallery' };
 
@@ -14,7 +14,6 @@ export default function Gallery() {
           ))}
         </ul>
       </Section>
-      <JoinBand />
     </>
   );
 }

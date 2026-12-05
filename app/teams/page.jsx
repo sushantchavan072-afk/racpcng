@@ -1,5 +1,5 @@
 import { club, coreMembers, boardOfDirectors, chairpersons } from '../../data/club';
-import { PageHero, Section, MemberGrid, JoinBand } from '../../components/site';
+import { PageHero, Section, MemberGrid } from '../../components/site';
 
 export const metadata = { title: 'Our team' };
 
@@ -10,7 +10,6 @@ export default function Teams() {
       <Section tone="light" eyebrow="The core team" title="Presiding over the year"><MemberGrid members={coreMembers} bios /></Section>
       <Section eyebrow="Board of directors" title="A director for every avenue"><MemberGrid members={boardOfDirectors} /></Section>
       <Section tone="light" eyebrow="Chairpersons" title="Stewards of our signature initiatives"><MemberGrid members={chairpersons} /></Section>
-      <JoinBand />
     </>
   );
 }

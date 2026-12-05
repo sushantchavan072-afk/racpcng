@@ -14,12 +14,14 @@ export default function Home() {
         <Photo src="hero.jpg" className="hero__photo photo--hero" label="Club members at a service project" priority />
         <div className="spotlight" aria-hidden="true" />
         <div className="hero__copy">
-          <div className="mobile-only"><JoinFaces /></div>
           <h1 className="display">
             {club.headline.map(([plain, accent]) => <span key={plain}>{plain}<em>{accent}</em></span>)}
           </h1>
           <p className="hero__sub">{club.subline[0]}<br />{club.subline[1]}</p>
-          <Link href="/join" className="btn mobile-only">Join us <ArrowUpRight /></Link>
+        </div>
+        <div className="hero__join">
+          <Link href="/join" className="hero__join-link">Join us <ArrowUpRight /></Link>
+          <JoinFaces />
         </div>
       </section>
 
