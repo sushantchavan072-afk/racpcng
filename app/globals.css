@@ -192,10 +192,10 @@ body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not
 .hero-stat b { font-weight: 200; font-size: clamp(72px, 9vw, 140px); line-height: .9; letter-spacing: -.06em; }
 .hero-stat span { font-size: 17px; letter-spacing: -.01em; opacity: .75; }
 
-.split { display: grid; gap: 32px; padding: 64px var(--pad); background: radial-gradient(50% 60% at 85% 30%, rgba(240, 174, 92, .2), transparent 70%), radial-gradient(40% 50% at 10% 90%, rgba(160, 95, 40, .18), transparent 70%), var(--ink); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 64px var(--pad); background: radial-gradient(50% 60% at 85% 30%, rgba(240, 174, 92, .2), transparent 70%), radial-gradient(40% 50% at 10% 90%, rgba(160, 95, 40, .18), transparent 70%), var(--ink); }
 .split--top { align-items: start; }
 .split__photo { aspect-ratio: 4 / 3; }
-@media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; gap: 64px; padding-bottom: 96px; align-items: start; } }
+@media (min-width: 900px) { .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; padding-bottom: 96px; align-items: start; } }
 
 .facts { display: grid; align-content: start; }
 .facts div { display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; border-bottom: 1px solid rgba(255, 255, 255, .14); font-size: 18px; letter-spacing: -.02em; }
@@ -214,13 +214,13 @@ body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not
 .avenues p { color: #5c5651; font-size: 17px; max-width: 640px; }
 @media (min-width: 900px) { .avenues li { grid-template-columns: 70px 380px 1fr; align-items: center; } .avenues__num { grid-row: auto; height: 70px; font-size: 22px; } }
 
-.form { display: grid; gap: 18px; padding: 32px; background: #24201e; border: 1px solid rgba(255, 255, 255, .12); }
+.form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 32px; background: #24201e; border: 1px solid rgba(255, 255, 255, .12); }
 .form__title { font-weight: 400; font-size: 32px; letter-spacing: -.04em; }
 .form__intro { color: rgba(255, 255, 255, .7); margin-top: -8px; }
-.form select { font: inherit; font-size: 18px; color: #fff; background: transparent; border: 0; border-bottom: 1px solid rgba(255, 255, 255, .3); padding: 8px 0; }
+.form select { width: 100%; min-width: 0; font: inherit; font-size: 18px; color: #fff; background: transparent; border: 0; border-bottom: 1px solid rgba(255, 255, 255, .3); padding: 8px 0; }
 .form option { color: var(--text); }
 .form label { display: grid; gap: 8px; font-size: 16px; color: rgba(255, 255, 255, .75); }
-.form input, .form textarea { font: inherit; font-size: 18px; color: #fff; background: transparent; border: 0; border-bottom: 1px solid rgba(255, 255, 255, .3); padding: 8px 0; border-radius: 0; resize: vertical; }
+.form input, .form textarea { width: 100%; min-width: 0; font: inherit; font-size: 18px; color: #fff; background: transparent; border: 0; border-bottom: 1px solid rgba(255, 255, 255, .3); padding: 8px 0; border-radius: 0; resize: vertical; }
 .form input:focus, .form textarea:focus { outline: none; border-color: var(--cream); }
 .form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form [role='status'] { color: var(--cream); min-height: 1.4em; }
@@ -305,7 +305,7 @@ body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not
 .outcomes dd { font-size: 44px; font-weight: 300; letter-spacing: -.04em; line-height: 1; }
 
 /* Prose (stories, legal, split copy) */
-.prose { display: grid; gap: 18px; font-size: 18px; line-height: 1.6; align-content: start; }
+.prose { display: grid; grid-template-columns: minmax(0, 1fr); overflow-wrap: break-word; gap: 18px; font-size: 18px; line-height: 1.6; align-content: start; }
 .prose h2 { font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -.045em; margin-top: 12px; }
 .prose h3 { font-weight: 400; font-size: 32px; letter-spacing: -.04em; }
 .prose ol, .prose ul { padding-left: 22px; display: grid; gap: 10px; }

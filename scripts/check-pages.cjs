@@ -69,6 +69,11 @@ const CHECKS = [
     });
   } },
   { name: 'meta-description', widths: [1440], run: (page) => page.evaluate(() => (document.querySelector('meta[name=description]')?.content.trim() ? null : 'no description')) },
+  { name: 'no-sideways-scroll', widths: [320], run: (page) => page.evaluate(() => {
+    if (document.documentElement.scrollWidth <= innerWidth) return null;
+    const wide = [...document.querySelectorAll('body *')].find((el) => el.getBoundingClientRect().right > innerWidth + 1);
+    return `scrollWidth ${document.documentElement.scrollWidth}${wide ? ` (first wide: <${wide.tagName.toLowerCase()} class="${wide.className}">)` : ''}`;
+  }) },
 ];
 
 (async () => {
