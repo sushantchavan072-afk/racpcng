@@ -1254,3 +1254,30 @@ body:has(.adm-gate) { background: #0b0a0d !important; }
   .admin .adm-side { top: 0; height: 100vh; height: 100dvh; border: 0 !important; border-right: 1px solid rgba(255, 255, 255, .08) !important; }
   .admin .adm-panel { min-height: 100vh; min-height: 100dvh; padding: 32px clamp(28px, 3vw, 48px) 56px; border: 0 !important; }
 }
+
+/* ---------- UI/UX review fixes (docs/superpowers/specs/2026-12-05-admin-ux-review-design.md) ---------- */
+/* 1. Phones: a side margin so nothing touches the screen edge */
+@media (max-width: 960px) { .admin .adm-wrap { width: auto; max-width: none; margin: 0; padding-inline: 16px; } }
+/* 2. Phones: a row of tabs stays on one line and scrolls sideways when it doesn't fit */
+@media (max-width: 960px) {
+  .admin .segmented { display: inline-flex; flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .admin .segmented::-webkit-scrollbar { display: none; }
+  .admin .segmented button { flex: none; white-space: nowrap; }
+}
+/* 3. Money going out: a red that reads on the dark background */
+.admin .adm-money .adm-stat strong.is-out, .admin .adm-entry-amount.is-out, .admin .adm-group-title .is-out, .admin .adm-budget-nums strong.is-out,
+.admin .adm-brow.is-red .adm-brow-status, .admin .adm-chip-text.is-red { color: #f0a58c !important; }
+.admin .adm-entry-icon.is-out, .admin .adm-badge.is-red { background: rgba(240, 165, 140, .14) !important; color: #f0a58c !important; }
+.admin .adm-breakdown-bar i.is-out, .admin .adm-budget.is-red .adm-budget-bar i, .admin .adm-brow.is-red .adm-budget-bar i { background: #f0a58c !important; }
+/* 4 and 5. One field style: underlined, with the text lined up under its label */
+.admin:not(.adm-gate) input:not([type='file']):not([type='checkbox']):not([type='radio']), .admin:not(.adm-gate) textarea { padding-left: 0 !important; padding-right: 0 !important; }
+.admin .pill-select:not(.is-compact) .pill-select-btn { min-height: 0 !important; height: auto !important; padding: 10px 0 !important; background: transparent !important; border: 0 !important; border-bottom: 1px solid rgba(255, 255, 255, .3) !important; box-shadow: none !important; }
+.admin .pill-select:not(.is-compact) .pill-select-btn:hover, .admin .pill-select.is-open:not(.is-compact) .pill-select-btn { border-bottom-color: #efe3c6 !important; }
+/* 6. The switch: outlined with a light knob when off, cream with a dark knob when on */
+.admin .adm-switch-track { background: transparent !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .4); }
+.admin .adm-switch-track::after { background: rgba(255, 255, 255, .75) !important; }
+.admin .adm-switch input:checked + .adm-switch-track { background: #efe3c6 !important; box-shadow: none; }
+.admin .adm-switch input:checked + .adm-switch-track::after { background: #1c1918 !important; }
+/* A field beside a taller one (with a hint) keeps its label and control together at the top */
+.admin .adm-field { align-content: start; }
+.admin .pill-select:not(.is-compact) .pill-select-chev { width: 22px !important; height: 22px !important; }
