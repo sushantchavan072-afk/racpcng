@@ -6,8 +6,17 @@ export const metadata = { title: 'FAQs', description: 'Answers to common questio
 export default function Faqs() {
   return (
     <>
-      <PageHero eyebrow="FAQs" title={<>At your <em>service</em></>} lead="Everything you may wish to know before joining, volunteering or becoming a patron." />
-      {faqGroups.map((g, i) => <Section key={g.title} tone={i % 2 ? 'dark' : 'light'} title={g.title}><Faq items={g.items} /></Section>)}
+      <PageHero tone="paper" eyebrow="FAQs" title={<>At your <em>service</em></>} lead="Everything you may wish to know before joining, volunteering or becoming a patron." />
+      <Section tone="light">
+        <div className="faq-layout">
+          <nav aria-label="Topics"><ul>{faqGroups.map((g, i) => <li key={g.title}><a href={`#topic-${i}`}>{g.title}</a></li>)}</ul></nav>
+          <div>
+            {faqGroups.map((g, i) => (
+              <section key={g.title}><h2 id={`topic-${i}`}>{g.title}</h2><Faq items={g.items} /></section>
+            ))}
+          </div>
+        </div>
+      </Section>
     </>
   );
 }

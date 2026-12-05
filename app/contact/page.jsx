@@ -10,10 +10,12 @@ export const metadata = { title: 'Contact', description: 'Write to Rotaract Club
 export default function Contact() {
   return (
     <>
-      <PageHero eyebrow="Concierge" title={<>The <em>concierge</em></>} lead="No queues and no automated replies. Every message reaches the board, and a member answers you personally." />
+      <PageHero tone="paper" eyebrow="Contact" title={<>The <em>concierge</em></>} lead="No queues and no automated replies. Every message reaches the board, and a member answers you personally.">
+        <a href={`mailto:${club.email}`} className="mega-link"><span>{club.email.split('@')[0]}</span><span>@{club.email.split('@')[1]} <ArrowUpRight /></span></a>
+      </PageHero>
       <Section tone="light">
-        <ul className="contact-cards">
-          <li><h2>General enquiries</h2><p>For questions about the club, membership, our gatherings or volunteering.</p><a href={`mailto:${club.email}`} className="link-arrow">{club.email} <ArrowUpRight /></a></li>
+        <ul className="contact-row">
+          <li><h2>General enquiries</h2><p>For questions about the club, membership, our gatherings or volunteering.</p><a href="#message" className="link-arrow">Write to us <ArrowUpRight /></a></li>
           <li><h2>Patronage</h2><p>For schools, houses and organisations who wish to partner with the club.</p><Link href="/sponsorship" className="link-arrow">Explore patronage <ArrowUpRight /></Link></li>
           <li><h2>Visit us</h2><p>We gather twice a month at {club.meetingPlace}.</p><a href={club.mapUrl} target="_blank" rel="noopener noreferrer" className="link-arrow">Open map <ArrowUpRight /></a></li>
         </ul>

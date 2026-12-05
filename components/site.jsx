@@ -27,16 +27,17 @@ export function JoinFaces() {
   );
 }
 
-/** Dark title band for inner pages (the header sits on top of it). */
-export function PageHero({ eyebrow, title, lead, children }) {
+/** Title band for inner pages (the header sits on top of it). tone: dark, cream or paper; aside: a second column on wide screens. */
+export function PageHero({ eyebrow, title, lead, children, tone = 'dark', aside }) {
   return (
-    <section className="page-hero">
+    <section className={`page-hero page-hero--${tone}${aside ? ' page-hero--aside' : ''}`}>
       <div className="page-hero__inner">
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
         <h1 className="display">{title}</h1>
         {lead && <p className="page-hero__lead">{lead}</p>}
         {children && <div className="page-hero__actions">{children}</div>}
       </div>
+      {aside && <div className="page-hero__aside">{aside}</div>}
     </section>
   );
 }
@@ -117,9 +118,9 @@ export function Testimonials({ items = reviews }) {
   );
 }
 
-export function MemberGrid({ members, bios = false }) {
+export function MemberGrid({ members, bios = false, feature = false }) {
   return (
-    <ul className="team">
+    <ul className={`team${feature ? ' team--feature' : ''}`}>
       {members.map((m) => (
         <li key={m.name}>
           <Avatar member={m} className="team__photo" />
@@ -189,12 +190,13 @@ export function EventList({ events, title = 'Upcoming', empty = 'The next season
 
 function EventRow({ event }) {
   const { day, month, year } = dateParts(event.date);
+  const [main, sub] = event.title.split('|').map((t) => t.trim());
   return (
     <article className="event">
       <time className="event__date" dateTime={event.date}>
         <b>{day}</b>{month}{year !== new Date().getFullYear() && <small> {year}</small>}
       </time>
-      <h3 className="event__title"><Link href={`/events/${event.slug}`}>{event.title}</Link></h3>
+      <h3 className="event__title"><Link href={`/events/${event.slug}`}>{main}{sub && <span className="event__sub">{sub}</span>}</Link></h3>
       <p className="event__time">{[event.place, event.time].filter(Boolean).join(' · ')}</p>
     </article>
   );

@@ -1,4 +1,6 @@
-import { PageHero, Section, Testimonials } from '../../components/site';
+import { reviews } from '../../data/club';
+import { PageHero, Section } from '../../components/site';
+import { QuoteMark } from '../../components/icons';
 import Form from '../../components/form';
 
 export const metadata = { title: 'Reviews', description: 'What members, partners and volunteers say about working with the club.' };
@@ -6,8 +8,19 @@ export const metadata = { title: 'Reviews', description: 'What members, partners
 export default function Reviews() {
   return (
     <>
-      <PageHero eyebrow="Testimonials" title={<>Kind <em>words</em></>} lead="Reflections from our members, volunteers and the partners we are honoured to serve beside." />
-      <Section tone="light"><Testimonials /></Section>
+      <PageHero tone="cream" eyebrow="Testimonials" title={<>Kind <em>words</em></>} lead="Reflections from our members, volunteers and the partners we are honoured to serve beside." />
+      <figure className="pull-quote">
+        <QuoteMark />
+        <blockquote>{reviews[0].quote}</blockquote>
+        <figcaption>{reviews[0].name}<span>{reviews[0].role}</span></figcaption>
+      </figure>
+      <Section tone="light">
+        <ul className="masonry">
+          {reviews.slice(1).map((r) => (
+            <li key={r.quote}><figure><blockquote>{r.quote}</blockquote><figcaption>{r.name}<span>{r.role}</span></figcaption></figure></li>
+          ))}
+        </ul>
+      </Section>
       <section className="split split--top">
         <div className="prose">
           <p className="eyebrow">Your reflection</p>

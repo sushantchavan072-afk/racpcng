@@ -7,7 +7,8 @@ export const metadata = { title: 'Sponsorship', description: 'Partner with the c
 export default function Sponsorship() {
   return (
     <>
-      <PageHero eyebrow="Patronage" title={<>Patronage, <em>with purpose</em></>} lead="Your patronage underwrites materials, venues and passage. Every rupee is recorded in a project report, presented to you personally.">
+      <PageHero eyebrow="Patronage" title={<>Patronage, <em>with purpose</em></>} lead="Your patronage underwrites materials, venues and passage. Every rupee is recorded in a project report, presented to you personally."
+        aside={<p className="hero-stat"><b>{sponsorTiers.length}</b><span>Tiers of patronage, each shaped around the project</span></p>}>
         <ButtonLink href="#enquiry">Become a patron</ButtonLink>
       </PageHero>
       <Section tone="light" eyebrow="Patronage" title="Three tiers of patronage" lead="Each contribution is tailored to the project, for no two initiatives are alike.">

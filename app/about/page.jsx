@@ -1,20 +1,21 @@
 import { club, clubFacts, coreMembers, stats, values } from '../../data/club';
-import { PageHero, Photo, Section, Cards, Stats, MemberGrid, FamilyLogos, ButtonLink } from '../../components/site';
+import { PageHero, Photo, Section, Stats, MemberGrid, FamilyLogos, ButtonLink } from '../../components/site';
 
 export const metadata = { title: 'About', description: 'The story of Rotaract Club of Pune Camp Next Gen: who we are, what we stand for and how the club began.' };
 
 export default function About() {
   return (
     <>
-      <PageHero eyebrow="Our story" title={<>A circle of <em>quiet devotion</em></>} lead={club.intro}>
+      <PageHero tone="cream" eyebrow="Our story" title={<>A circle of <em>quiet devotion</em></>} lead={club.intro}
+        aside={<p className="hero-stat"><b>{club.charteredOn.split(' ').pop()}</b><span>Chartered in {club.charteredOn}, {club.district}</span></p>}>
         <ButtonLink href="/events">Discover our work</ButtonLink>
       </PageHero>
 
       <Section tone="light" eyebrow="Our principles" title="Three principles, held dearly">
-        <Cards items={values} />
+        <ul className="manifesto">{values.map((v) => <li key={v.title}><h3>{v.title}</h3><p>{v.body}</p></li>)}</ul>
       </Section>
 
-      <Stats stats={stats} photo="hero.jpg" />
+      <Stats stats={stats} />
 
       <section className="split">
         <Photo src="together.jpg" className="split__photo photo--table" label="Members together" />
