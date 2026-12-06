@@ -72,7 +72,7 @@ export default function Home() {
         </>
       )} />
 
-      <Section tone="light" eyebrow="Seven avenues" title={<>The many forms <em>of giving</em></>} lead={club.intro}>
+      <Section tone="light" eyebrow="Seven avenues" title={<>The many forms <em>of giving</em></>} lead={club.intro} art={{ src: '/images/illustrations/together.png', width: 1314, height: 514 }}>
         <Cards items={avenues.slice(0, 3).map((a) => ({ title: a.name, body: a.text, href: `/avenues/${a.slug}`, icon: a.icon }))} />
         <ButtonLink href="/avenues" dark>Explore every avenue</ButtonLink>
       </Section>

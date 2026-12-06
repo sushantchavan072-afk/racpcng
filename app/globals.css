@@ -370,6 +370,14 @@ body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not
 .section__head .section-title { margin-bottom: 0; }
 .section__lead { margin-top: 18px; font-size: 19px; color: var(--muted); letter-spacing: -.02em; }
 .section--light .section__lead { color: #6f6861; }
+.section__art { display: none; } /* only where there's empty space beside the heading */
+@media (min-width: 1200px) {
+  .section__top { display: grid; margin-bottom: 36px; }
+  .section__top .section__head { margin-bottom: 0; }
+  .section__art { display: block; width: 100%; height: auto; }
+  .section__top { grid-template-columns: minmax(0, 760px) minmax(360px, 1fr); align-items: end; gap: 56px; }
+  .section__art { justify-self: end; max-width: 620px; }
+}
 .section > .btn, .prose .btn, .page-hero__actions { margin-top: 36px; }
 .page-hero__actions { display: flex; flex-wrap: wrap; gap: 14px; }
 @media (min-width: 900px) { .section { padding: 96px var(--pad); } }
