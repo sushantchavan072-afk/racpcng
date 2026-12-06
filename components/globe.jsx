@@ -39,12 +39,16 @@ export default function Globe({ className = '', id = 'g', lift = 0, spin = false
     let drag = null; // { x, from }
     let offset = 0;
     let stopIo = () => {};
+    let tilt = lift; // eases to 0 when the intro's globe lands on the hero's (data-land)
+    let swing = 1;
     const frame = (now) => {
-      if (spin && last && !held.current && !drag) turned += (now - last) * 0.00006; // a full turn in about 100 s
+      const html = document.documentElement.classList;
+      const behind = !canvas.closest('.intro') && (html.contains('intro-on') || html.contains('intro-landing')); // the hero's globe waits while the intro covers it
+      if (spin && last && !behind && !held.current && !drag) turned += (now - last) * 0.00006; // a full turn in about 100 s
       last = now;
-      const sway = spin ? 0 : Math.sin((now - t0) / 5200) * 0.35;
-      const behind = !canvas.closest('.intro') && document.documentElement.classList.contains('intro-on'); // the hero's globe waits while the intro covers it
-      if (!behind) globe.update({ phi: HOME_PHI + offset + turned + sway });
+      if (canvas.dataset.land) { tilt *= 0.93; swing *= 0.93; } // match the hero's globe by the time it arrives
+      const sway = spin ? 0 : Math.sin((now - t0) / 5200) * 0.35 * swing;
+      if (!behind) globe.update({ phi: HOME_PHI + offset + turned + sway, theta: HOME_THETA - tilt });
       raf = requestAnimationFrame(frame);
     };
     const start = () => {

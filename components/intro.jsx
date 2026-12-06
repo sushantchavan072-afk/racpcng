@@ -6,8 +6,9 @@ import Globe from './globe';
 
 /**
  * The opening, once per visit: the club's name types itself out (with quiet key clicks), then "Stellar Pursuit"
- * rises letter by letter as it comes forward in 3D with a soft chime; stars drift in out of deep space and the globe rises as a horizon, Pune glowing on it; the sky collapses into one point
- * and goes supernova (a lens flare and light-speed rays), and the camera moves through the words onto the site.
+ * rises letter by letter as it comes forward in 3D with a soft chime; stars drift in out of deep space and the globe rises as a horizon, Pune glowing on it; after a beat
+ * the globe flies to its place in the hero (turning to match it) while the dark dissolves and the home page arrives.
+ * On other pages the globe sinks away instead.
  * Skipped for reduced motion, the Admin Portal and automated browsers (see INTRO_SCRIPT in app/layout.jsx).
  * Sounds are made in the browser (Web Audio). Browsers keep a page silent until the visitor first taps or
  * presses a key, so the sound starts from that moment (or from the sound button).
@@ -80,13 +81,12 @@ function makeSfx() {
       const f = burst(t, 'bandpass', 400, 1, 0.08, dur * 0.95, dur * 0.05);
       f.frequency.exponentialRampToValueAtTime(2600, t + dur);
     },
-    bang() {
+    land(dur) {
       if (ac.state !== 'running') return;
       const t = ac.currentTime;
-      tone(t, 'sine', 110, 34, 0.8, 0.005, 1.2); // the boom
-      burst(t, 'lowpass', 800, 0.7, 0.5, 0.003, 0.6); // its body
-      burst(t, 'highpass', 4200, 0.8, 0.14, 0.01, 1.1).frequency.exponentialRampToValueAtTime(500, t + 1.1); // the rays rushing out
-      [1318.5, 1760, 2637].forEach((hz, i) => tone(t + 0.08 + i * 0.07, 'sine', hz, hz, 0.05, 0.01, 1.5)); // starlight after it
+      tone(t, 'sine', 82, 98, 0.12, dur * 0.4, dur * 0.8); // a low swell under the move
+      burst(t, 'bandpass', 500, 0.9, 0.06, dur * 0.45, dur * 0.6).frequency.exponentialRampToValueAtTime(1800, t + dur); // air as the globe travels
+      [1318.5, 1975.5, 2637].forEach((hz, i) => tone(t + dur * 0.7 + i * 0.09, 'sine', hz, hz, 0.03, 0.02, 1.4)); // it settles
     },
   };
 }
@@ -131,6 +131,38 @@ export default function Intro() {
       root.classList.add('is-opening'); // fades away (CSS)
       html.classList.remove('intro-on'); // the hero's own entrance starts underneath
       await new Promise((res) => setTimeout(res, 800));
+      setDone(true);
+    };
+    // The ending: the globe flies to the hero's globe (same place, size and turn) while the dark dissolves around it.
+    const land = async () => {
+      if (!alive) return;
+      alive = false;
+      timers.forEach(clearTimeout);
+      try { sessionStorage.setItem('intro', '1'); } catch { /* private mode */ }
+      const dur = 1800;
+      const ease = 'cubic-bezier(.65, 0, .35, 1)';
+      const globe = q('.intro__globe');
+      const canvas = globe.querySelector('canvas');
+      const target = document.querySelector('.hero .globe');
+      html.classList.add('intro-landing'); // keeps the hero's own globe hidden until this one arrives (CSS)
+      root.classList.add('is-landing');
+      setTimeout(() => html.classList.remove('intro-on'), 420); // the hero's entrance plays once the words have gone, never over them
+      fx?.land(dur / 1000);
+      q('.intro__bg').animate([{ opacity: 1 }, { opacity: 0 }], { duration: dur, easing: 'cubic-bezier(.45, 0, .2, 1)', fill: 'forwards' });
+      q('.intro__stage').animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(1.05)' }], { duration: 450, easing: 'cubic-bezier(.4, 0, 1, 1)', fill: 'forwards' });
+      if (target) {
+        const a = globe.getBoundingClientRect();
+        const b = target.getBoundingClientRect();
+        const dx = b.left + b.width / 2 - (a.left + a.width / 2);
+        const dy = b.top + b.height / 2 - (a.top + a.height / 2);
+        globe.animate([{ transform: 'none' }, { transform: `translate(${dx}px, ${dy}px) scale(${b.width / a.width})` }], { duration: dur, easing: ease, fill: 'forwards' });
+        canvas.animate([{ opacity: 1 }, { opacity: getComputedStyle(target.querySelector('canvas')).opacity }], { duration: dur, easing: ease, fill: 'forwards' });
+        canvas.dataset.land = '1'; // turns to face the way the hero's globe does (components/globe.jsx)
+      } else {
+        globe.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(25%)', opacity: 0 }], { duration: dur, easing: ease, fill: 'forwards' });
+      }
+      await new Promise((res) => setTimeout(res, dur));
+      html.classList.remove('intro-landing');
       setDone(true);
     };
     stop.current = () => finish(true);
@@ -183,39 +215,10 @@ export default function Intro() {
       // ...and home rises into view: a horizon of the globe below the words, Pune glowing near its rim.
       q('.intro__globe').animate([{ opacity: 0, transform: 'translateY(60px) scale(.94)' }, { opacity: 1, transform: 'none' }],
         { duration: 2400, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'forwards' });
-      fx?.rise(3);
-      await wait(2350);
+      fx?.rise(2.4);
+      await wait(2400 + 1300); // the globe arrives, and rests a moment
       if (!alive) return;
-      // ...then the whole sky collapses into one point behind the words (the title is pulled in a little)...
-      const field = q('.intro__stars');
-      const cx = field.clientWidth / 2;
-      const cy = field.clientHeight / 2;
-      stars.forEach(({ el, glow, z }) => el.animate([{ opacity: glow, transform: `translateZ(${z}px)` },
-        { opacity: 1, transform: `translate(${cx - el.offsetLeft}px, ${cy - el.offsetTop}px) translateZ(${z}px) scale(.4)` }],
-      { duration: 650, easing: 'cubic-bezier(.7, 0, .9, .4)', fill: 'forwards' }));
-      theme.animate([{ transform: 'none' }, { transform: 'scale(.965)' }], { duration: 650, easing: 'cubic-bezier(.7, 0, .9, .4)', fill: 'forwards' });
-      q('.intro__core').animate([{ opacity: 0, transform: 'scale(0)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 300, delay: 380, easing: 'ease-in', fill: 'forwards' });
-      await wait(680);
-      if (!alive) return;
-      // ...and goes supernova: the point blooms into light, a lens flare streaks across, rays race outward
-      // at light speed, and the title punches forward. (Light-speed rays after 21st.dev's Light Speed / Warp Tunnel.)
-      fx?.bang();
-      stars.forEach(({ el }) => el.getAnimations().forEach((x) => x.cancel()));
-      q('.intro__core').animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(2.6)' }], { duration: 380, easing: 'ease-out', fill: 'forwards' });
-      q('.intro__bloom').animate([{ opacity: 0, transform: 'scale(.02)' }, { opacity: 0.95, transform: 'scale(.55)', offset: 0.18 }, { opacity: 0, transform: 'scale(1)' }],
-        { duration: 1400, easing: 'cubic-bezier(.1, .7, .3, 1)' });
-      q('.intro__flare').animate([{ opacity: 1, transform: 'scaleX(0)' }, { opacity: 1, transform: 'scaleX(1)', offset: 0.22 }, { opacity: 0, transform: 'scaleX(1.15) scaleY(.3)' }],
-        { duration: 1200, easing: 'cubic-bezier(.16, 1, .3, 1)' });
-      root.querySelectorAll('.intro__rays i').forEach((el, i, all) => {
-        const a = (i / all.length) * 360 + rand(-4, 4);
-        el.style.height = `${rand(1, 2.4)}px`;
-        el.animate([{ opacity: 1, transform: `rotate(${a}deg) translateX(1vmax) scaleX(.05)` }, { opacity: 0, transform: `rotate(${a}deg) translateX(${rand(55, 80)}vmax) scaleX(1)` }],
-          { duration: rand(800, 1200), delay: rand(0, 90), easing: 'cubic-bezier(.2, .7, .3, 1)', fill: 'backwards' });
-      });
-      theme.animate([{ transform: 'scale(.965) translateZ(140px)' }, { transform: 'none' }], { duration: 1000, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'forwards' });
-      q('.intro__globe').animate([{ transform: 'translateY(14px)' }, { transform: 'none' }], { duration: 1000, easing: 'cubic-bezier(.16, 1, .3, 1)', composite: 'add' });
-      await wait(900);
-      finish(false);
+      land();
     })();
 
     return () => {
@@ -236,13 +239,10 @@ export default function Intro() {
   };
   return (
     <div className="intro" ref={box} role="presentation" data-lenis-prevent>
+      <span className="intro__bg" />
       <Globe className="intro__globe" id="pune-intro" lift={1.05} />
       <div className="intro__stage" aria-hidden="true">
         <div className="intro__stars">{Array.from({ length: 34 }, (_, i) => <i key={i} />)}</div>
-        <span className="intro__flare" />
-        <div className="intro__rays">{Array.from({ length: 44 }, (_, i) => <i key={i} />)}</div>
-        <span className="intro__bloom" />
-        <span className="intro__core" />
         <div className="intro__name"><span className="intro__line"><span className="intro__typed" /><span className="intro__caret" /></span></div>
         <div className="intro__theme">
           {THEME.map((w) => <span key={w} className="intro__word">{[...w].map((c, i) => <b key={i}>{c}</b>)}</span>)}
