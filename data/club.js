@@ -21,7 +21,8 @@ export const club = {
   shortName: 'Rotaract Pune Camp Next Gen',
   logoLines: ['Rotaract Club of', 'Pune Camp Next Gen'],
   type: 'Community Based Club',
-  clubId: '00000000', // SAMPLE
+  clubId: '217270',
+  zone: 'Zone 7',
   charteredOn: 'July 2024', // SAMPLE
   district: 'Rotaract District 3131',
   sponsor: 'Rotary Club of Pune Camp',
@@ -70,9 +71,11 @@ export const clubFacts = [
   ['Club ID', club.clubId],
   ['Chartered', club.charteredOn],
   ['Based in', club.town],
-  ['District', club.district],
+  ['District', `${club.district}, ${club.zone}`],
   ['Sponsored by', club.sponsor],
   ['Parent organisation', 'Rotary International'],
+  ['Standing', 'In good standing: dues clear, officers reported'],
+  ['The Rotary Foundation', 'PolioPlus contributor'],
 ];
 
 export const quote = {
@@ -263,7 +266,7 @@ export function avenueEvents(avenue, now = Date.now()) {
 
 export const stats = [
   { value: '2024', label: 'The year of our charter' }, // SAMPLE
-  { value: '40+', label: 'Members and friends' }, // SAMPLE
+  { value: '19', label: 'Reported members' },
   { value: String(events.length), label: 'Projects this Rotaract year' },
   { value: String(avenues.length), label: 'Avenues of service' },
 ];
