@@ -144,7 +144,7 @@ export default function Intro() {
       const globe = q('.intro__globe');
       const canvas = globe.querySelector('canvas');
       const target = document.querySelector('.hero .globe');
-      html.classList.add('intro-landing'); // keeps the hero's own globe hidden until this one arrives (CSS)
+      html.classList.add('intro-landing'); // the hero's globe waits underneath, its place names hidden, until this one arrives (CSS)
       root.classList.add('is-landing');
       setTimeout(() => html.classList.remove('intro-on'), 420); // the hero's entrance plays once the words have gone, never over them
       fx?.land(dur / 1000);
@@ -156,15 +156,18 @@ export default function Intro() {
         const b = target.getBoundingClientRect();
         const dx = b.left + b.width / 2 - (a.left + a.width / 2);
         const dy = b.top + b.height / 2 - (a.top + a.height / 2);
+        canvas.dataset.land = '1'; // holds its picture for the flight (components/globe.jsx)
         flight = globe.animate([{ transform: 'none' }, { transform: `translate(${dx}px, ${dy}px) scale(${b.width / a.width})` }], { duration: dur, easing: ease, fill: 'forwards' });
-        canvas.animate([{ opacity: 1 }, { opacity: getComputedStyle(target.querySelector('canvas')).opacity }], { duration: dur, easing: ease, fill: 'forwards' });
-        canvas.dataset.land = '1'; // turns to face the way the hero's globe does (components/globe.jsx)
+        // Over the last part of the flight it dissolves into the hero's own globe, already in place underneath.
+        const there = target.querySelector('canvas');
+        const end = getComputedStyle(there).opacity;
+        there.animate([{ opacity: 0 }, { opacity: 0, offset: 0.55 }, { opacity: end }], { duration: dur, easing: 'linear', fill: 'backwards' });
+        canvas.animate([{ opacity: 1 }, { opacity: end, offset: 0.55 }, { opacity: 0 }], { duration: dur, easing: 'linear', fill: 'forwards' });
       } else {
         flight = globe.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(25%)', opacity: 0 }], { duration: dur, easing: ease, fill: 'forwards' });
       }
       await flight.finished.catch(() => {});
-      html.classList.remove('intro-landing'); // the hero's globe, drawn the same, takes over in the same frame
-      await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res))); // let it draw before this one goes
+      html.classList.remove('intro-landing');
       setDone(true);
     };
     stop.current = () => finish(true);

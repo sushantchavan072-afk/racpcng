@@ -49,9 +49,9 @@ const orgJsonLd = {
   ],
 };
 
-// Runs before the page is drawn: decides whether the opening plays (once per visit; never for reduced motion, the
+// Runs before the page is drawn: decides whether the opening plays (once per visit; never on phones and tablets, for reduced motion, the
 // Admin Portal or automated browsers, unless the address has ?intro). If the opening's script never starts, the page is released after 5 s.
-const INTRO_SCRIPT = `try{var d=document.documentElement;if(sessionStorage.getItem('intro')||matchMedia('(prefers-reduced-motion: reduce)').matches||location.pathname.indexOf('/admin')===0||(navigator.webdriver&&!/[?&]intro/.test(location.search))){d.classList.add('no-intro')}else{d.classList.add('intro-on');window.__introGuard=setTimeout(function(){d.classList.remove('intro-on')},5000)}}catch(e){}`;
+const INTRO_SCRIPT = `try{var d=document.documentElement;if(sessionStorage.getItem('intro')||matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(max-width: 899.98px), (pointer: coarse)').matches||location.pathname.indexOf('/admin')===0||(navigator.webdriver&&!/[?&]intro/.test(location.search))){d.classList.add('no-intro')}else{d.classList.add('intro-on');window.__introGuard=setTimeout(function(){d.classList.remove('intro-on')},5000)}}catch(e){}`;
 
 export default function RootLayout({ children }) {
   return (
