@@ -44,7 +44,7 @@ export function PageHero({ eyebrow, title, lead, children, tone = 'dark', aside 
 }
 
 /** A full-width band. tone: dark (default), light or cream. */
-// art: an illustration { src, width, height } beside the heading (below it on phones).
+// art: an illustration beside the heading, on wide screens only (globals.css).
 export function Section({ tone = 'dark', eyebrow, title, lead, id, art, children }) {
   const head = (eyebrow || title) && (
     <header className="section__head">
@@ -55,7 +55,7 @@ export function Section({ tone = 'dark', eyebrow, title, lead, id, art, children
   );
   return (
     <section className={`section section--${tone}`} id={id}>
-      {art ? <div className="section__top">{head}<Image src={art.src} alt="" width={art.width} height={art.height} sizes="620px" className="section__art" /></div> : head}
+      {art ? <div className="section__top">{head}<div className="section__art">{art}</div></div> : head}
       {children}
     </section>
   );

@@ -5,6 +5,7 @@ import { imageExists } from '../lib/images';
 import { ArrowUpRight, Play, QuoteMark, Star } from '../components/icons';
 import ShootingStars from '../components/shooting-stars';
 import Globe from '../components/globe';
+import Together from '../components/together';
 
 export const metadata = {
   title: { absolute: `${club.name} | An invitation to serve, beautifully` },
@@ -72,7 +73,7 @@ export default function Home() {
         </>
       )} />
 
-      <Section tone="light" eyebrow="Seven avenues" title={<>The many forms <em>of giving</em></>} lead={club.intro} art={{ src: '/images/illustrations/together.png', width: 1314, height: 514 }}>
+      <Section tone="light" eyebrow="Seven avenues" title={<>The many forms <em>of giving</em></>} lead={club.intro} art={<Together />}>
         <Cards items={avenues.slice(0, 3).map((a) => ({ title: a.name, body: a.text, href: `/avenues/${a.slug}`, icon: a.icon }))} />
         <ButtonLink href="/avenues" dark>Explore every avenue</ButtonLink>
       </Section>
