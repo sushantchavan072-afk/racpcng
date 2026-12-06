@@ -380,17 +380,18 @@ body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not
 }
 .together { position: relative; }
 .together img { display: block; width: 100%; height: auto; }
-.together .together__part { position: absolute; animation: 6s ease-in-out infinite both; will-change: transform; }
-.together .together__part--head1 { animation-name: tg-think; animation-duration: 7s; }
-.together .together__part--hand2 { animation-name: tg-talk; animation-duration: 4.6s; animation-delay: .4s; }
-.together .together__part--head3 { animation-name: tg-nod; animation-duration: 5.2s; animation-delay: 1.6s; }
-.together .together__part--pen3 { animation-name: tg-write; animation-duration: 2.8s; animation-delay: .9s; }
-.together .together__part--plant { animation-name: tg-sway; animation-duration: 6.5s; }
-@keyframes tg-think { 0%, 100% { transform: none; } 40%, 62% { transform: rotate(-2deg); } }
-@keyframes tg-talk { 0%, 66%, 100% { transform: none; } 12% { transform: rotate(-7deg); } 26% { transform: rotate(2deg); } 40% { transform: rotate(-5deg); } 54% { transform: rotate(1deg); } }
-@keyframes tg-nod { 0%, 60%, 100% { transform: none; } 18% { transform: rotate(-2.6deg); } 32% { transform: rotate(.4deg); } 46% { transform: rotate(-2deg); } }
-@keyframes tg-write { 0%, 32%, 100% { transform: none; } 5% { transform: rotate(-4deg); } 10% { transform: rotate(3deg); } 15% { transform: rotate(-3deg); } 20% { transform: rotate(4deg); } 26% { transform: rotate(-2deg); } }
-@keyframes tg-sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+.together .together__part { position: absolute; animation: 4s ease-in-out infinite both; will-change: transform; }
+/* Always moving, never resting: each part on its own beat so they never fall into step. */
+.together .together__part--head1 { animation-name: tg-think; animation-duration: 4.4s; }
+.together .together__part--hand2 { animation-name: tg-talk; animation-duration: 2.6s; }
+.together .together__part--head3 { animation-name: tg-nod; animation-duration: 3.2s; animation-delay: -1s; }
+.together .together__part--pen3 { animation-name: tg-write; animation-duration: .7s; }
+.together .together__part--plant { animation-name: tg-sway; animation-duration: 3.8s; }
+@keyframes tg-think { 0%, 100% { transform: rotate(1.5deg); } 50% { transform: rotate(-4deg); } }
+@keyframes tg-talk { 0%, 100% { transform: rotate(2deg); } 25% { transform: rotate(-14deg); } 50% { transform: rotate(4deg); } 75% { transform: rotate(-9deg); } }
+@keyframes tg-nod { 0%, 100% { transform: rotate(1.5deg); } 25% { transform: rotate(-5.5deg); } 50% { transform: rotate(1deg); } 75% { transform: rotate(-4deg); } }
+@keyframes tg-write { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+@keyframes tg-sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
 @media (prefers-reduced-motion: reduce) { .together .together__part { animation: none; } }
 .section > .btn, .prose .btn, .page-hero__actions { margin-top: 36px; }
 .page-hero__actions { display: flex; flex-wrap: wrap; gap: 14px; }
