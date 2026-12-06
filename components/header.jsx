@@ -106,8 +106,8 @@ export default function Header() {
                   <button type="button" className="navdrop__label" aria-haspopup="true">{title}<Plus size={13} /></button>
                   <div className="navdrop__panel">
                     <ul>
-                      {links.map(([label, href]) => (
-                        <li key={href}><Link href={href} aria-current={pathname.startsWith(href) ? 'page' : undefined}>{label}</Link></li>
+                      {links.map(([label, href], i) => (
+                        <li key={href} style={{ '--i': i }}><Link href={href} aria-current={pathname.startsWith(href) ? 'page' : undefined}>{label}</Link></li>
                       ))}
                     </ul>
                   </div>
