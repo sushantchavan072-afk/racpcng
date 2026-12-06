@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { club, ALL_PAGES, FAMILY_LOGOS, dateParts, upcomingEvents, reviews, allFaqs, coreMembers } from '../data/club';
+import { club, ALL_PAGES, dateParts, upcomingEvents, reviews, allFaqs, coreMembers } from '../data/club';
 import { ArrowUpRight, Icon, QuoteMark, Plus } from './icons';
 import { Socials } from './header';
 import { Avatar } from './avatar';
@@ -125,17 +125,6 @@ export function MemberGrid({ members, bios = false, feature = false }) {
           {bios && m.bio && <p className="team__bio">{m.bio}</p>}
         </li>
       ))}
-    </ul>
-  );
-}
-
-export function FamilyLogos() {
-  return (
-    <ul className="logos">
-      {FAMILY_LOGOS.map((l) => {
-        const img = <Image src={l.src} alt={l.alt} width={l.w} height={l.h} sizes="240px" />;
-        return <li key={l.src}>{l.href ? <Link href={l.href}>{img}</Link> : img}</li>;
-      })}
     </ul>
   );
 }

@@ -408,8 +408,6 @@ body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not
 .section--dark .team__photo { color: var(--text); }
 
 /* Logos, facts, outcomes */
-.logos { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
-.logos img { height: 72px; width: auto; }
 .facts--light div { border-color: #e4ddd2; display: grid; grid-template-columns: minmax(120px, 240px) 1fr; }
 .facts--light dd { text-align: left; }
 .facts--light { max-width: 900px; margin-top: 36px; }
@@ -879,3 +877,33 @@ html.intro-on { overflow: hidden; }
 .intro__tools button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; background: none; border: 1px solid rgba(239, 227, 198, .25); color: rgba(255, 255, 255, .75);
   font: inherit; font-size: 13px; letter-spacing: .04em; cursor: pointer; transition: border-color .2s, color .2s; }
 .intro__tools button:hover { border-color: var(--cream); color: var(--cream); }
+
+/* ---------- The Rotary family orbit (components/family-orbit.jsx, after 21st.dev's Orbiting Circles 02): the wheels circle the crest and stay upright ---------- */
+.orbit { position: relative; height: 400px; overflow: hidden; margin-top: 8px; }
+.orbit__globe, .orbit__ring, .orbit__crest { position: absolute; left: 50%; bottom: 0; }
+.orbit__globe { width: 300px; aspect-ratio: 1; translate: -50% 50%; pointer-events: none; }
+.orbit__ring { aspect-ratio: 1; translate: -50% 50%; border-radius: 50%; border: 1px solid rgba(26, 23, 22, .12); }
+.orbit__ring--1 { width: 440px; }
+.orbit__ring--2 { width: 600px; }
+.orbit__ring--3 { width: 720px; }
+.orbit__arm { position: absolute; left: 50%; top: 0; width: 0; height: 50%; transform-origin: 50% 100%; transform: rotate(var(--a)); animation: orbit-cw var(--dur) linear infinite; }
+.orbit__icon { position: absolute; top: 0; left: 0; translate: -50% -50%; display: grid; place-items: center; padding: 10px; border-radius: 50%; background: #fff;
+  border: 1px solid rgba(26, 23, 22, .12); box-shadow: 0 6px 18px rgba(26, 23, 22, .08); transform: rotate(var(--a)); animation: orbit-ccw var(--dur) linear infinite; }
+.orbit__icon img { width: 28px; height: 28px; }
+.is-ccw .orbit__arm { animation-name: orbit-ccw; }
+.is-ccw .orbit__icon { animation-name: orbit-cw; }
+.orbit__crest { width: 132px; height: auto; translate: -50% 0; bottom: 14px; z-index: 1; }
+/* the arm turns one way and its wheel the other, so the wheel stays upright */
+@keyframes orbit-cw { from { transform: rotate(var(--a, 0deg)); } to { transform: rotate(calc(var(--a, 0deg) + 360deg)); } }
+@keyframes orbit-ccw { from { transform: rotate(var(--a, 0deg)); } to { transform: rotate(calc(var(--a, 0deg) - 360deg)); } }
+@media (min-width: 768px) {
+  .orbit { height: 580px; }
+  .orbit__globe { width: 580px; }
+  .orbit__ring--1 { width: 720px; }
+  .orbit__ring--2 { width: 880px; }
+  .orbit__ring--3 { width: 1060px; }
+  .orbit__icon { padding: 14px; }
+  .orbit__icon img { width: 36px; height: 36px; }
+  .orbit__crest { width: 220px; bottom: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .orbit__arm, .orbit__icon { animation: none; } }

@@ -78,12 +78,6 @@ export const clubFacts = [
   ['Parent organisation', 'Rotary International'],
 ];
 
-export const FAMILY_LOGOS = [
-  { src: '/images/logos/rotaract-district-3131.png', alt: 'Rotaract District 3131', w: 790, h: 277, href: '/district-3131' },
-  { src: '/images/logos/rotary-district-3131.png', alt: 'Rotary District 3131', w: 741, h: 286, href: '/rotary-information' },
-  { src: '/images/logos/interact-district-3131.png', alt: 'Interact District 3131', w: 753, h: 277, href: null },
-];
-
 export const quote = {
   text: 'We gather as family, serve with grace, and leave every place a little more beautiful than we found it.',
   name: 'Service Above Self',

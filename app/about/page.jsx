@@ -1,5 +1,6 @@
 import { club, clubFacts, coreMembers, stats, values } from '../../data/club';
-import { PageHero, Photo, Section, Stats, MemberGrid, FamilyLogos, ButtonLink } from '../../components/site';
+import { PageHero, Photo, Section, Stats, MemberGrid, ButtonLink } from '../../components/site';
+import FamilyOrbit from '../../components/family-orbit';
 
 export const metadata = { title: 'About', description: 'The story of Rotaract Club of Pune Camp Next Gen: who we are, what we stand for and how the club began.' };
 
@@ -38,7 +39,7 @@ export default function About() {
       </Section>
 
       <Section tone="light" eyebrow="The Rotary family" title="Rotary, Rotaract and Interact" lead="Every Rotaract club is sponsored by a Rotary club; Interact welcomes the school years. One family, across generations.">
-        <FamilyLogos />
+        <FamilyOrbit crest="/images/logos/club-crest.png" />
       </Section>
 
     </>
