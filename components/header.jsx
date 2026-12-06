@@ -79,8 +79,16 @@ export default function Header() {
     document.documentElement.classList.add('menu-open');
     return () => { removeEventListener('keydown', onKey); document.documentElement.classList.remove('menu-open'); };
   }, [open]);
-  // After the first screen, the header shrinks into a bar that stays at the top.
-  const [compact, setCompact] = useState(false);
+  // The home page opens with the large side menu over its hero; after the first screen (and on every other page)
+  // the header is a bar that stays at the top.
+  const [scrolled, setCompact] = useState(false);
+  const compact = scrolled || pathname !== '/';
+  // A menu link was followed: keep the groups shut on the new page until the pointer leaves the menu
+  // (otherwise the group under the still mouse stays open over the page).
+  const [shutOn, setShutOn] = useState(null);
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) { setLastPath(pathname); setShutOn(pathname); }
+  useEffect(() => { if (document.activeElement?.closest?.('.header__side')) document.activeElement.blur(); }, [pathname]); // the followed link lets go of focus too
   useEffect(() => {
     const onScroll = () => setCompact(scrollY > 160);
     onScroll();
@@ -98,7 +106,7 @@ export default function Header() {
         </button>
         <div className="header__side">
           <Socials />
-          <nav aria-label="Main">
+          <nav aria-label="Main" data-shut={shutOn === pathname ? '' : undefined} onPointerLeave={() => setShutOn(null)}>
             <ul>
               {/* Computers: every page in three groups, each opening while the mouse rests on it (or keyboard focus is inside). */}
               {ALL_PAGES.map(([title, links]) => (

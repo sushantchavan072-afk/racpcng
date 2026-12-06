@@ -6,6 +6,7 @@ import { Footer } from '../components/site';
 import { club, SITE_URL } from '../data/club';
 import Motion from '../components/motion';
 import ContextMenu from '../components/ui/context-menu';
+import PageTransitions from '../components/page-transitions';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -38,6 +39,7 @@ export default function RootLayout({ children }) {
         <Intro />
         <a className="skip" href="#main">Skip to content</a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd).replace(/</g, '\\u003c') }} />
+        <PageTransitions />
         <Header />
         <main id="main">{children}</main>
         <Footer />
