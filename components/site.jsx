@@ -156,7 +156,8 @@ export function LeaderMessage({ leader }) {
   );
 }
 
-export function EventList({ events, title = 'Upcoming', empty = 'The next season is being composed. Follow us to hear first.' }) {
+/** aside: shown in the light half when there is only one event (or none), so it is never left empty. */
+export function EventList({ events, title = 'Upcoming', empty = 'The next season is being composed. Follow us to hear first.', aside }) {
   const [first, ...rest] = events;
   return (
     <section className="upcoming" aria-label={title}>
@@ -164,11 +165,11 @@ export function EventList({ events, title = 'Upcoming', empty = 'The next season
         <h2 className="upcoming__title">{title}</h2>
         {first ? <EventRow event={first} /> : <p className="upcoming__empty">{empty}</p>}
       </div>
-      {rest.length > 0 && (
+      {rest.length > 0 ? (
         <ul className="upcoming__light">
           {rest.map((e) => <li key={e.slug}><EventRow event={e} /></li>)}
         </ul>
-      )}
+      ) : aside && <div className="upcoming__light upcoming__aside">{aside}</div>}
     </section>
   );
 }

@@ -33,7 +33,7 @@ export default function Reviews() {
           <figcaption>Write to us below; we publish only what you permit.</figcaption>
         </figure>
       )}
-      <section className="split split--top">
+      <section className="split split--top" id="share">
         <div className="prose">
           <p className="eyebrow">Your reflection</p>
           <h2>Shared a moment with us? We would love to hear</h2>

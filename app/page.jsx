@@ -61,7 +61,14 @@ export default function Home() {
         <p className="theme__tagline"><Star size={18} width={1.6} /> {club.theme.tagline} <Star size={18} width={1.6} /></p>
       </section>
 
-      <EventList events={upcomingEvents()} empty="The next gathering is being planned. Follow us on Instagram to hear first." />
+      <EventList events={upcomingEvents()} empty="The next gathering is being planned. Follow us on Instagram to hear first." aside={(
+        <>
+          <p className="eyebrow">Been with us?</p>
+          <h2>Tell us how it went</h2>
+          <p>A project, a meeting or a day of service: a few words from you help the next person decide to join.</p>
+          <Link href="/reviews#share" className="link-arrow">Write a review <ArrowUpRight /></Link>
+        </>
+      )} />
 
       <Section tone="light" eyebrow="Seven avenues" title={<>The many forms <em>of giving</em></>} lead={club.intro}>
         <Cards items={avenues.slice(0, 3).map((a) => ({ title: a.name, body: a.text, href: `/avenues/${a.slug}`, icon: a.icon }))} />

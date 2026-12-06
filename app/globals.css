@@ -255,6 +255,12 @@ html.menu-open { overflow: hidden; }
 .event__title { font-weight: 300; font-size: 22px; line-height: 1.28; letter-spacing: -.03em; }
 .event__time { justify-self: end; align-self: end; color: var(--muted); font-size: 18px; letter-spacing: -.02em; text-align: right; }
 .upcoming__light .event__time { color: #6f6861; }
+.upcoming__aside { gap: 14px; }
+#share { scroll-margin-top: 90px; } /* clear of the sticky header */
+.upcoming__aside .eyebrow { color: #9a6a32; margin: 0; }
+.upcoming__aside h2 { font-weight: 300; font-size: clamp(30px, 2.8vw, 40px); line-height: 1.08; letter-spacing: -.045em; }
+.upcoming__aside p:not(.eyebrow) { color: #5c5651; font-size: 17px; max-width: 460px; }
+.upcoming__aside .link-arrow { justify-self: start; }
 
 @media (min-width: 900px) {
   .upcoming { display: grid; grid-template-columns: 1fr 1fr; }
