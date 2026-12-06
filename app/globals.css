@@ -857,6 +857,7 @@ body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact) .na
 .intro-on .intro { position: fixed; inset: 0; z-index: 200; display: block; overflow: hidden; color: #fff; cursor: default; transition: opacity .8s ease;
   background: radial-gradient(60% 50% at 50% 60%, rgba(214, 160, 70, .12), transparent 70%), var(--black); }
 .intro.is-opening { opacity: 0; }
+.intro__globe { opacity: 0; left: 50%; bottom: 0; width: max(130vmin, 560px); margin-left: calc(max(130vmin, 560px) / -2); translate: 0 75%; } /* a horizon below the words; rises in with the stars (intro.jsx) */
 html.intro-on { overflow: hidden; }
 /* The site's own entrance waits until the opening is over. */
 .intro-on .hero .display span, .intro-on .hero__sub, .intro-on .hero__join, .intro-on .logo, .intro-on .socials li, .intro-on .header__side nav li { animation-play-state: paused; }
@@ -913,3 +914,19 @@ html.intro-on { overflow: hidden; }
   .orbit__crest { width: 220px; bottom: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { .orbit__arm, .orbit__icon { animation: none; } }
+
+/* ---------- The globe turned to Pune (components/globe.jsx): top right of the hero; a horizon in the intro ---------- */
+.globe { position: absolute; aspect-ratio: 1; }
+.globe canvas { width: 100%; height: 100%; border-radius: 50%; opacity: 0; transition: opacity 1.6s ease; cursor: grab; touch-action: pan-y; }
+.globe canvas:active { cursor: grabbing; }
+.globe canvas.is-ready { opacity: 1; }
+.globe__pulse { position: absolute; bottom: anchor(center); left: anchor(center); translate: -50% 50%; width: 44px; height: 44px; display: grid; place-items: center; pointer-events: none; transition: opacity .4s; }
+.globe__pulse i { position: absolute; inset: 0; border: 1.5px solid rgba(240, 190, 110, .9); border-radius: 50%; opacity: 0; animation: globe-pulse 2.4s ease-out infinite; }
+.globe__pulse i + i { animation-delay: 1.2s; }
+.globe__pulse b { width: 8px; height: 8px; border-radius: 50%; background: #f7e7bd; box-shadow: 0 0 12px 3px rgba(240, 174, 92, .8); }
+@keyframes globe-pulse { from { transform: scale(.25); opacity: .9; } to { transform: scale(1.6); opacity: 0; } }
+@supports not (position-anchor: --a) { .globe__pulse { display: none; } } /* browsers without anchor positioning keep the globe's own gold dot */
+@media (prefers-reduced-motion: reduce) { .globe__pulse i { animation: none; } }
+/* top right of the first screen, part off the edge */
+.globe--sky { z-index: -1; top: 92px; right: -24vw; width: 88vw; }
+@media (min-width: 900px) { .globe--sky { top: 9vh; right: -6vw; width: min(48vw, 78vh); } }

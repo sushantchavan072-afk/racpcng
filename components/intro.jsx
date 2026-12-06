@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from './icons';
+import Globe from './globe';
 
 /**
  * The opening, once per visit: the club's name types itself out (with quiet key clicks), then "Stellar Pursuit"
- * rises letter by letter as it comes forward in 3D with a soft chime; stars drift in out of deep space and rush past with a bang
+ * rises letter by letter as it comes forward in 3D with a soft chime; stars drift in out of deep space and the globe rises as a horizon, Pune glowing on it; the stars rush past with a bang
  * (a tilted shockwave ring), and the camera moves through the words onto the site.
  * Skipped for reduced motion, the Admin Portal and automated browsers (see INTRO_SCRIPT in app/layout.jsx).
  * Sounds are made in the browser (Web Audio). Browsers keep a page silent until the visitor first taps or
@@ -178,6 +179,9 @@ export default function Intro() {
           { duration: 2000, delay: rand(0, 900), easing: 'cubic-bezier(.2, .6, .3, 1)', fill: 'both' });
         return { el, glow, z };
       });
+      // ...and home rises into view: a horizon of the globe, Pune glowing near its rim.
+      q('.intro__globe').animate([{ opacity: 0, transform: 'translateY(60px) scale(.94)' }, { opacity: 1, transform: 'none' }],
+        { duration: 2400, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'forwards' });
       fx?.rise(2.4);
       await wait(2400);
       if (!alive) return;
@@ -213,6 +217,7 @@ export default function Intro() {
   };
   return (
     <div className="intro" ref={box} role="presentation" data-lenis-prevent>
+      <Globe className="intro__globe" id="pune-intro" lift={1.05} />
       <div className="intro__stage" aria-hidden="true">
         <div className="intro__stars">{Array.from({ length: 34 }, (_, i) => <i key={i} />)}</div>
         <span className="intro__flash" />
