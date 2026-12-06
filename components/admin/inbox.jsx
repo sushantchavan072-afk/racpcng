@@ -66,7 +66,9 @@ export default function InboxTab({ notify }) {
           )}
           <ul className="adm-requests">
             {shown.map((m) => {
-              const email = value(m, /e-?mail/i);
+              // Typed by a visitor: only a plain address becomes a mailto link, so no ?cc=…&body=… can ride along into the reply.
+              const typed = value(m, /e-?mail/i);
+              const email = /^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(typed) ? typed : '';
               const phone = value(m, /phone|mobile|whatsapp/i).replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '');
               const name = value(m, /name/i) || 'Someone';
               return (
