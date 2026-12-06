@@ -23,7 +23,7 @@ const HOME_PHI = Math.PI - (rad(PLACES[0].at[1]) - Math.PI / 2); // cobe's angle
 const HOME_THETA = rad(PLACES[0].at[0]) * 0.8;
 
 // id: unique per page (it prefixes the CSS anchor names). lift: how far (radians) Pune sits above the middle.
-// all: every place (otherwise only Pune).
+// all: every place (otherwise only Pune). spin: true, or the seconds one full turn takes.
 export default function Globe({ className = '', id = 'g', lift = 0, spin = false, all = false }) {
   const ref = useRef(null);
   const held = useRef(false); // a dot is pointed at: hold still so its name stays put
@@ -48,7 +48,7 @@ export default function Globe({ className = '', id = 'g', lift = 0, spin = false
       const html = document.documentElement.classList;
       const behind = !canvas.closest('.intro') && (html.contains('intro-on') || html.contains('intro-landing')); // the hero's globe waits while the intro covers it
       const dt = last ? now - last : 0;
-      if (spin && !behind && !held.current && !drag) turned += dt * 0.00006; // a full turn in about 100 s
+      if (spin && !behind && !held.current && !drag) turned += dt * (2 * Math.PI) / ((spin === true ? 100 : spin) * 1000); // one full turn every `spin` seconds (100 by default)
       last = now;
       const sway = spin ? 0 : Math.sin((now - t0) / 5200) * 0.35;
       let phi = HOME_PHI + offset + turned + sway;

@@ -20,7 +20,7 @@ export default function Home() {
         <div className="hero__sky" aria-hidden="true" />
         <span className="hero__star" aria-hidden="true" />
         <ShootingStars />
-        <Globe className="globe--corner" id="hero" spin all />
+        <Globe className="globe--corner" id="hero" spin={24} all />
         <div className="hero__copy">
           <h1 className="display">
             {club.headline.map(([plain, accent]) => <span key={plain}>{plain}<em>{accent}</em></span>)}
