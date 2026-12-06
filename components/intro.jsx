@@ -5,7 +5,8 @@ import { Icon } from './icons';
 
 /**
  * The opening, once per visit: the club's name types itself out (with quiet key clicks), then "Stellar Pursuit"
- * rises in letter by letter with a soft chime, and the screen fades onto the site.
+ * rises in letter by letter with a soft chime; a few stars gather in the sky, rush to the centre with a bang,
+ * and the screen fades onto the site.
  * Skipped for reduced motion, the Admin Portal and automated browsers (see INTRO_SCRIPT in app/layout.jsx).
  * Sounds are made in the browser (Web Audio). Browsers keep a page silent until the visitor first taps or
  * presses a key, so the sound starts from that moment (or from the sound button).
@@ -70,6 +71,20 @@ function makeSfx() {
       const t = ac.currentTime;
       tone(t, 'sine', 98, 92, 0.18, 0.04, 1.4); // a soft low note
       [1318.5, 1975.5].forEach((hz, i) => tone(t + 0.12 + i * 0.12, 'sine', hz, hz, 0.035, 0.02, 1.6)); // a faint chime
+    },
+    rise(dur) {
+      if (ac.state !== 'running') return;
+      const t = ac.currentTime;
+      tone(t, 'sine', 180, 520, 0.08, dur * 0.9, dur * 0.1); // builds while the stars gather
+      const f = burst(t, 'bandpass', 400, 1, 0.08, dur * 0.95, dur * 0.05);
+      f.frequency.exponentialRampToValueAtTime(2600, t + dur);
+    },
+    bang() {
+      if (ac.state !== 'running') return;
+      const t = ac.currentTime;
+      tone(t, 'sine', 110, 34, 0.8, 0.005, 1.2); // the boom
+      burst(t, 'lowpass', 800, 0.7, 0.5, 0.003, 0.6); // its body
+      [1318.5, 1760, 2637].forEach((hz, i) => tone(t + 0.08 + i * 0.07, 'sine', hz, hz, 0.05, 0.01, 1.5)); // starlight after it
     },
   };
 }
@@ -145,7 +160,32 @@ export default function Intro() {
       letters.forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(35%)' }, { opacity: 1, transform: 'none' }],
         { duration: 900, delay: i * 45, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'both' }));
       fx?.chime();
-      await wait(1800);
+      await wait(1300);
+      if (!alive) return;
+      // A few stars appear across the sky and slowly brighten...
+      const W = innerWidth;
+      const H = innerHeight;
+      const stars = [...root.querySelectorAll('.intro__stars i')].map((el) => {
+        const x = rand(0.04, 0.96);
+        const y = rand(0.06, 0.94);
+        const glow = rand(0.45, 1);
+        Object.assign(el.style, { left: `${x * 100}%`, top: `${y * 100}%`, width: `${rand(2, 4.5)}px` });
+        el.animate([{ opacity: 0, transform: 'scale(.2)' }, { opacity: glow, transform: 'none' }], { duration: 900, delay: rand(0, 1300), easing: 'ease-out', fill: 'both' });
+        return { el, glow, dx: (0.5 - x) * W, dy: (0.5 - y) * H };
+      });
+      fx?.rise(2.2);
+      await wait(2200);
+      if (!alive) return;
+      // ...then rush to the centre: bang.
+      stars.forEach(({ el, glow, dx, dy }) => el.animate([{ opacity: glow, transform: 'none' }, { opacity: 0, transform: `translate(${dx}px, ${dy}px) scale(.3)` }],
+        { duration: 380, easing: 'cubic-bezier(.6, 0, .9, .4)', fill: 'forwards', composite: 'replace' }));
+      await wait(360);
+      if (!alive) return;
+      fx?.bang();
+      theme.animate([{ transform: 'scale(1.08)' }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.16, 1, .3, 1)' });
+      q('.intro__flash').animate([{ opacity: 0 }, { opacity: 0.8, offset: 0.15 }, { opacity: 0 }], { duration: 900, easing: 'ease-out' });
+      q('.intro__ring').animate([{ transform: 'translate(-50%, -50%) scale(0)', opacity: 0.9 }, { transform: 'translate(-50%, -50%) scale(1)', opacity: 0 }], { duration: 1100, easing: 'cubic-bezier(.1, .8, .3, 1)' });
+      await wait(900);
       finish(false);
     })();
 
@@ -168,6 +208,9 @@ export default function Intro() {
   return (
     <div className="intro" ref={box} role="presentation" data-lenis-prevent>
       <div className="intro__stage" aria-hidden="true">
+        <div className="intro__stars">{Array.from({ length: 34 }, (_, i) => <i key={i} />)}</div>
+        <span className="intro__flash" />
+        <span className="intro__ring" />
         <div className="intro__name"><span className="intro__line"><span className="intro__typed" /><span className="intro__caret" /></span></div>
         <div className="intro__theme">
           {THEME.map((w) => <span key={w} className="intro__word">{[...w].map((c, i) => <b key={i}>{c}</b>)}</span>)}

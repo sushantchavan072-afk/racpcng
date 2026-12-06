@@ -848,7 +848,7 @@ svg[data-slot='icon'] { width: 20px; height: 20px; flex: none; stroke: currentCo
 .mnav__sign:hover { color: var(--cream); }
 body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact) .navdrop:is(:hover, :focus-within, .is-here) .navdrop__label { color: #9a6a32; }
 
-/* ---------- The opening (components/intro.jsx): typed club name, "Stellar Pursuit" rising in, then the site fades in ---------- */
+/* ---------- The opening (components/intro.jsx): typed club name, "Stellar Pursuit" rising in, stars gathering into a bang, then the site ---------- */
 .intro { display: none; }
 .intro-on .intro { position: fixed; inset: 0; z-index: 200; display: block; overflow: hidden; color: #fff; cursor: default; transition: opacity .8s ease;
   background: radial-gradient(60% 50% at 50% 60%, rgba(214, 160, 70, .12), transparent 70%), var(--black); }
@@ -857,6 +857,11 @@ html.intro-on { overflow: hidden; }
 /* The site's own entrance waits until the opening is over. */
 .intro-on .hero .display span, .intro-on .hero__sub, .intro-on .hero__join, .intro-on .logo, .intro-on .socials li, .intro-on .header__side nav li { animation-play-state: paused; }
 .intro__stage { position: absolute; inset: 0; display: grid; place-items: center; }
+.intro__stars, .intro__flash { position: absolute; inset: 0; pointer-events: none; }
+.intro__stars i { position: absolute; aspect-ratio: 1; border-radius: 50%; background: #fff6e4; box-shadow: 0 0 8px 1px rgba(255, 220, 170, .7); opacity: 0; }
+.intro__flash { background: radial-gradient(45% 40% at 50% 50%, rgba(255, 236, 196, .85), rgba(240, 174, 92, .2) 55%, transparent 80%); opacity: 0; }
+.intro__ring { position: absolute; top: 50%; left: 50%; width: 130vmax; height: 130vmax; border-radius: 50%; border: 1px solid rgba(247, 231, 189, .7);
+  box-shadow: 0 0 30px rgba(240, 174, 92, .35); opacity: 0; transform: translate(-50%, -50%) scale(0); pointer-events: none; }
 .intro__name { position: absolute; top: 50%; left: 0; right: 0; height: 0; }
 .intro__line { position: absolute; left: 50%; top: 0; display: flex; align-items: center; white-space: pre; translate: 0 -50%;
   font-size: clamp(14px, 4.6vw, 52px); font-weight: 300; letter-spacing: -.03em; color: var(--cream); transition: transform .18s ease-out; }
