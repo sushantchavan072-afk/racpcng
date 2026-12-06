@@ -6,7 +6,7 @@ import Globe from './globe';
 
 /**
  * The opening, once per visit: the club's name types itself out (with quiet key clicks), then "Stellar Pursuit"
- * rises letter by letter as it comes forward in 3D with a soft chime; stars drift in out of deep space and the globe rises as a horizon, Pune glowing on it; after a beat
+ * rises letter by letter as it comes forward in 3D with a run of bell notes; stars drift in out of deep space and the globe rises as a horizon, Pune glowing on it; after a beat
  * the globe flies to its place in the hero (turning to match it) while the dark dissolves and the home page arrives.
  * On other pages the globe sinks away instead.
  * Skipped for reduced motion, the Admin Portal and automated browsers (see INTRO_SCRIPT in app/layout.jsx).
@@ -17,7 +17,13 @@ const FIRST = 'Rotaract';
 const REST = ' Club of Pune Camp Next Gen';
 const THEME = ['Stellar', 'Pursuit'];
 
-/** The sounds: soft key clicks and one low note with a chime, all synthesised. */
+/**
+ * The sounds, all synthesised and following the picture: soft key ticks while the name types, a breath as it
+ * recedes, a rising run of bell notes as Stellar Pursuit's letters come up (one per letter), faint twinkles as the
+ * stars drift in over a low swell for the globe, then a whoosh with the flight and a warm chord as it lands.
+ * Everything rings in a small generated hall, and sits in one key (D major pentatonic) so it never clashes.
+ */
+const PENT = [587.33, 659.25, 739.99, 880, 987.77, 1174.66, 1318.51]; // D5 E5 F#5 A5 B5 D6 E6
 function makeSfx() {
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return null;
@@ -28,65 +34,109 @@ function makeSfx() {
   const noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
   const ch = noise.getChannelData(0);
   for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+  // the hall: two seconds of fading noise as the impulse
+  const hall = ac.createConvolver();
+  const ir = ac.createBuffer(2, ac.sampleRate * 2, ac.sampleRate);
+  for (let c = 0; c < 2; c++) {
+    const d = ir.getChannelData(c);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3;
+  }
+  hall.buffer = ir;
+  const wet = ac.createGain();
+  wet.gain.value = 0.4;
+  hall.connect(wet).connect(out);
   const env = (g, t, peak, attack, decay) => {
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(peak, t + attack);
     g.gain.exponentialRampToValueAtTime(0.0001, t + attack + decay);
   };
-  const burst = (t, type, freq, q, peak, attack, decay) => {
+  const send = (g, space) => {
+    g.connect(out);
+    if (space) { const s = ac.createGain(); s.gain.value = space; g.connect(s).connect(hall); }
+  };
+  const burst = (t, type, freq, q, peak, attack, decay, space = 0) => {
     const src = ac.createBufferSource();
     src.buffer = noise;
+    src.loop = true;
     const f = ac.createBiquadFilter();
     f.type = type;
-    f.frequency.value = freq;
+    f.frequency.setValueAtTime(freq, t);
     f.Q.value = q;
     const g = ac.createGain();
     env(g, t, peak, attack, decay);
-    src.connect(f).connect(g).connect(out);
-    src.start(t, Math.random() * 0.5, attack + decay + 0.05);
+    src.connect(f).connect(g);
+    send(g, space);
+    src.start(t, Math.random() * 0.5);
+    src.stop(t + attack + decay + 0.05);
     return f;
   };
-  const tone = (t, type, from, to, peak, attack, decay) => {
+  const tone = (t, type, from, to, peak, attack, decay, space = 0) => {
     const o = ac.createOscillator();
     o.type = type;
     o.frequency.setValueAtTime(from, t);
-    o.frequency.exponentialRampToValueAtTime(to, t + attack + decay);
+    if (to !== from) o.frequency.exponentialRampToValueAtTime(to, t + attack + decay);
     const g = ac.createGain();
     env(g, t, peak, attack, decay);
-    o.connect(g).connect(out);
+    o.connect(g);
+    send(g, space);
     o.start(t);
     o.stop(t + attack + decay + 0.05);
   };
+  const live = () => ac.state === 'running';
   return {
     ac,
-    on: () => ac.state === 'running',
+    on: live,
     resume: () => ac.resume().catch(() => {}),
     close: () => ac.close().catch(() => {}),
     key(soft = false) {
-      if (ac.state !== 'running') return;
+      if (!live()) return;
       const t = ac.currentTime;
-      burst(t, 'bandpass', 2400 + Math.random() * 1800, 1.4, soft ? 0.12 : 0.2, 0.002, 0.03);
-      tone(t, 'triangle', 170 + Math.random() * 50, 80, soft ? 0.06 : 0.11, 0.002, 0.045);
+      burst(t, 'bandpass', 2600 + Math.random() * 1400, 1.6, soft ? 0.09 : 0.15, 0.002, 0.025, 0.15);
+      tone(t, 'triangle', 190 + Math.random() * 40, 90, soft ? 0.05 : 0.09, 0.002, 0.04);
     },
-    chime() {
-      if (ac.state !== 'running') return;
+    recede(dur) { // the name draws back into the dark
+      if (!live()) return;
       const t = ac.currentTime;
-      tone(t, 'sine', 98, 92, 0.18, 0.04, 1.4); // a soft low note
-      [1318.5, 1975.5].forEach((hz, i) => tone(t + 0.12 + i * 0.12, 'sine', hz, hz, 0.035, 0.02, 1.6)); // a faint chime
+      burst(t, 'lowpass', 2200, 0.7, 0.05, dur * 0.3, dur * 0.7, 0.5).frequency.exponentialRampToValueAtTime(260, t + dur);
     },
-    rise(dur) {
-      if (ac.state !== 'running') return;
+    title(count, step) { // a bell note as each letter rises, the second word a fifth higher
+      if (!live()) return;
       const t = ac.currentTime;
-      tone(t, 'sine', 180, 520, 0.08, dur * 0.9, dur * 0.1); // builds while the stars gather
-      const f = burst(t, 'bandpass', 400, 1, 0.08, dur * 0.95, dur * 0.05);
-      f.frequency.exponentialRampToValueAtTime(2600, t + dur);
+      tone(t, 'sine', 73.42, 73.42, 0.16, 0.1, 2.4, 0.3); // D2, the floor under it
+      tone(t + 0.05, 'sine', 146.83, 146.83, 0.05, 0.3, 2, 0.5);
+      const half = Math.ceil(count / 2);
+      for (let i = 0; i < count; i++) {
+        const hz = PENT[i % half % PENT.length] * (i < half ? 1 : 1.5);
+        const at = t + 0.12 + i * step;
+        tone(at, 'sine', hz, hz, 0.028, 0.006, 0.9, 0.6);
+        tone(at, 'sine', hz * 2, hz * 2, 0.006, 0.004, 0.35, 0.6); // a little shine on top
+      }
     },
-    land(dur) {
-      if (ac.state !== 'running') return;
+    stars(dur, n = 14) { // faint twinkles as they drift in
+      if (!live()) return;
       const t = ac.currentTime;
-      tone(t, 'sine', 82, 98, 0.12, dur * 0.4, dur * 0.8); // a low swell under the move
-      burst(t, 'bandpass', 500, 0.9, 0.06, dur * 0.45, dur * 0.6).frequency.exponentialRampToValueAtTime(1800, t + dur); // air as the globe travels
-      [1318.5, 1975.5, 2637].forEach((hz, i) => tone(t + dur * 0.7 + i * 0.09, 'sine', hz, hz, 0.03, 0.02, 1.4)); // it settles
+      for (let i = 0; i < n; i++) {
+        const hz = PENT[Math.floor(Math.random() * PENT.length)] * 2;
+        tone(t + Math.random() * dur, 'sine', hz, hz, 0.008 + Math.random() * 0.008, 0.01, 0.7, 0.8);
+      }
+    },
+    rise(dur) { // a low swell and a wind that opens as the globe comes up
+      if (!live()) return;
+      const t = ac.currentTime;
+      tone(t, 'sine', 146.83, 146.83, 0.05, dur * 0.7, dur * 0.6, 0.4);
+      tone(t, 'sine', 220.5, 220.5, 0.03, dur * 0.75, dur * 0.6, 0.4); // a hair sharp, so the fifth slowly beats
+      burst(t, 'bandpass', 280, 0.8, 0.035, dur * 0.8, dur * 0.4, 0.4).frequency.exponentialRampToValueAtTime(1100, t + dur);
+    },
+    land(dur) { // a whoosh that follows the flight, then a soft landing and a warm chord
+      if (!live()) return;
+      const t = ac.currentTime;
+      const f = burst(t, 'bandpass', 260, 1.1, 0.075, dur * 0.5, dur * 0.55, 0.3);
+      f.frequency.exponentialRampToValueAtTime(2200, t + dur * 0.5);
+      f.frequency.exponentialRampToValueAtTime(420, t + dur);
+      const at = t + dur * 0.9; // the globe is all but home
+      tone(at, 'sine', 120, 48, 0.2, 0.006, 0.55); // a soft thump
+      [293.66, 369.99, 440, 587.33].forEach((hz, i) => tone(at + i * 0.045, 'sine', hz, hz, 0.032, 0.03, 2.6, 0.7)); // D major
+      tone(at + 0.2, 'sine', 1760, 1760, 0.01, 0.01, 1.4, 0.9); // and a glint
     },
   };
 }
@@ -152,13 +202,15 @@ export default function Intro() {
       q('.intro__stage').animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(1.05)' }], { duration: 450, easing: 'cubic-bezier(.4, 0, 1, 1)', fill: 'forwards' });
       let flight = null;
       if (target) {
+        globe.getAnimations().forEach((x) => x.finish()); // a rise still running (slow device) would skew the measure
         const a = globe.getBoundingClientRect();
         const b = target.getBoundingClientRect();
         const dx = b.left + b.width / 2 - (a.left + a.width / 2);
         const dy = b.top + b.height / 2 - (a.top + a.height / 2);
         canvas.dataset.land = '1'; // holds its picture for the flight (components/globe.jsx)
+        target.querySelector('canvas').from = canvas.view; // the hero's globe takes the same turn, so the two pictures match exactly
         flight = globe.animate([{ transform: 'none' }, { transform: `translate(${dx}px, ${dy}px) scale(${b.width / a.width})` }], { duration: dur, easing: ease, fill: 'forwards' });
-        // Over the last part of the flight it dissolves into the hero's own globe, already in place underneath.
+        // Over the last part of the flight it hands over to the hero's own globe, in place underneath and drawn the same.
         const there = target.querySelector('canvas');
         const end = getComputedStyle(there).opacity;
         there.animate([{ opacity: 0 }, { opacity: 0, offset: 0.55 }, { opacity: end }], { duration: dur, easing: 'linear', fill: 'backwards' });
@@ -197,6 +249,7 @@ export default function Intro() {
       const rise = (theme.offsetHeight / 2 + line.offsetHeight + 20) * (1000 - depth) / 1000; // in front of the title, scaled for the depth
       line.parentElement.animate([{ transform: 'none', opacity: 1 }, { transform: `translateY(${-rise}px) translateZ(${depth}px)`, opacity: 0.6 }],
         { duration: 900, easing: 'cubic-bezier(.7, 0, .2, 1)', fill: 'forwards' });
+      fx?.recede(0.9);
       await wait(300);
       if (!alive) return;
       // ...and Stellar Pursuit comes forward out of the dark while each letter rises out of its line
@@ -205,7 +258,7 @@ export default function Intro() {
       theme.animate([{ transform: 'translateZ(-260px) rotateX(16deg)' }, { transform: 'none' }], { duration: 1600, easing: 'cubic-bezier(.16, 1, .3, 1)' });
       letters.forEach((el, i) => el.animate([{ transform: 'translateY(105%)' }, { transform: 'none' }],
         { duration: 900, delay: 120 + i * 45, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' }));
-      fx?.chime();
+      fx?.title(letters.length, 0.045); // matches the letters' stagger above
       await wait(1500);
       if (!alive) return;
       // Stars drift towards the viewer out of deep space...
@@ -217,6 +270,7 @@ export default function Intro() {
           { duration: 2000, delay: rand(0, 900), easing: 'cubic-bezier(.2, .6, .3, 1)', fill: 'both' });
         return { el, glow, z };
       });
+      fx?.stars(2.9);
       // ...and home rises into view: a horizon of the globe below the words, Pune glowing near its rim.
       q('.intro__globe').animate([{ opacity: 0, transform: 'translateY(60px) scale(.94)' }, { opacity: 1, transform: 'none' }],
         { duration: 2400, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'forwards' });

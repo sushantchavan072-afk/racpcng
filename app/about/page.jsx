@@ -30,7 +30,7 @@ export default function About() {
       </section>
 
       <Section tone="light" eyebrow="Charter facts" title="The particulars">
-        <dl className="facts facts--light">{clubFacts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <dl className="facts facts--light facts--split">{clubFacts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       </Section>
 
       <Section eyebrow={`Rotaract year ${club.rotaractYear}`} title="The core team">

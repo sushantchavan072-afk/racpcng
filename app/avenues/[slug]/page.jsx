@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { avenues, avenueTeam, avenueEvents, dateParts, PERSON_FIELDS } from '../../../data/club';
-import { PageHero, Section, Cards, MemberGrid, EventList } from '../../../components/site';
+import { PageHero, Section, Cards, MemberGrid, EventList, ButtonLink } from '../../../components/site';
 import { ArrowUpRight } from '../../../components/icons';
 import Form from '../../../components/form';
 
@@ -57,7 +57,15 @@ export default async function Avenue({ params }) {
 
       {director && (
         <Section tone="light" eyebrow="Leading the avenue" title="The person behind it">
-          <MemberGrid members={[director]} />
+          <div className="solo">
+            <MemberGrid members={[director]} />
+            <div className="solo__text">
+              <p className="solo__name">{director.name}</p>
+              <p className="solo__role">{director.role}</p>
+              <blockquote>{a.aim}</blockquote>
+              <ButtonLink href="/contact">Write to the avenue</ButtonLink>
+            </div>
+          </div>
         </Section>
       )}
 

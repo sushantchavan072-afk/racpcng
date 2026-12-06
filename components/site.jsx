@@ -147,12 +147,12 @@ export function LeaderMessage({ leader }) {
         <h3>{leader.name}</h3>
         <p className="leader__role">{leader.role}</p>
         {leader.highlight && <blockquote>{leader.highlight}</blockquote>}
-        <details>
-          <summary>Read the message in full</summary>
+        {/* The whole message, always open; two columns on wide screens so lines stay readable and the width is used. */}
+        <div className="leader__letter">
           <p>{leader.greeting}</p>
           {leader.message.map((p) => <p key={p}>{p}</p>)}
           <p className="leader__signoff">{leader.signoff.map((l) => <span key={l}>{l}</span>)}</p>
-        </details>
+        </div>
       </div>
     </article>
   );
@@ -171,7 +171,18 @@ export function EventList({ events, title = 'Upcoming', empty = 'The next season
         <ul className="upcoming__light">
           {rest.map((e) => <li key={e.slug}><EventRow event={e} /></li>)}
         </ul>
-      ) : aside && <div className="upcoming__light upcoming__aside">{aside}</div>}
+      ) : (aside || !first) && (
+        <div className="upcoming__light upcoming__aside">
+          {aside || (
+            <>
+              <p className="eyebrow">Hear it first</p>
+              <h2>New dates go up on Instagram</h2>
+              <p>Projects, meetings and fellowship evenings are announced there before anywhere else.</p>
+              {club.social.instagram && <a className="link-arrow" href={club.social.instagram} target="_blank" rel="noopener noreferrer">Follow the club <ArrowUpRight /></a>}
+            </>
+          )}
+        </div>
+      )}
     </section>
   );
 }

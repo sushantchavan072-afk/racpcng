@@ -40,6 +40,7 @@ export default function Globe({ className = '', id = 'g', lift = 0, spin = false
     let offset = 0;
     let stopIo = () => {};
     let drawn = false;
+    let adopt = null; // { phi, theta, at }: a turn taken over from the intro's globe, eased away once it has landed
     const frame = (now) => {
       // The intro's globe keeps its last picture while it flies to the hero (intro.jsx): redrawing a near-full-screen
       // globe every frame of the flight stalls weaker graphics chips, while moving a still picture is cheap.
@@ -50,7 +51,24 @@ export default function Globe({ className = '', id = 'g', lift = 0, spin = false
       if (spin && !behind && !held.current && !drag) turned += dt * 0.00006; // a full turn in about 100 s
       last = now;
       const sway = spin ? 0 : Math.sin((now - t0) / 5200) * 0.35;
-      if (!behind || !drawn) { globe.update({ phi: HOME_PHI + offset + turned + sway, theta: HOME_THETA - lift }); drawn = true; } // drawn once even when waiting, so it is ready to be revealed
+      let phi = HOME_PHI + offset + turned + sway;
+      let theta = HOME_THETA - lift;
+      // The intro's globe is landing here (intro.jsx): start from exactly its picture, so the hand-over can't be seen,
+      // then turn to this globe's own resting place once it has arrived.
+      if (canvas.from) {
+        const d = canvas.from.phi - phi;
+        adopt = { phi: d - Math.round(d / (2 * Math.PI)) * 2 * Math.PI, theta: canvas.from.theta - theta, at: 0 };
+        canvas.from = null;
+        drawn = false;
+      }
+      if (adopt) {
+        if (!behind && !adopt.at) adopt.at = now;
+        const t = adopt.at ? Math.min(1, (now - adopt.at) / 1800) : 0;
+        const k = (1 - t) ** 3; // what is left of the borrowed turn, easing out
+        phi += adopt.phi * k; theta += adopt.theta * k;
+        if (t === 1) adopt = null;
+      }
+      if (!behind || !drawn) { globe.update({ phi, theta }); canvas.view = { phi, theta }; drawn = true; } // drawn once even when waiting, so it is ready to be revealed
       raf = requestAnimationFrame(frame);
     };
     const start = () => {

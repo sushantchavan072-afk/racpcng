@@ -10,7 +10,10 @@ export default function RotaryInfo() {
         <a href={rotary.website} target="_blank" rel="noopener noreferrer" className="btn btn--inline">rotary.org ↗</a>
       </PageHero>
       <Section tone="light" eyebrow="History" title="From one meeting in Chicago">
-        <div className="prose narrow">{rotary.history.map((p) => <p key={p}>{p}</p>)}</div>
+        <div className="prose-aside">
+          <div className="prose narrow">{rotary.history.map((p) => <p key={p}>{p}</p>)}</div>
+          <dl className="facts facts--light">{rotary.historyFacts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+        </div>
       </Section>
       <Stats stats={rotary.stats} photo="hero.jpg" />
       <Section eyebrow="Vision and mission" title="What Rotary is for">
@@ -20,7 +23,7 @@ export default function RotaryInfo() {
         </div>
       </Section>
       <Section tone="light" eyebrow="Timeline" title="Moments that shaped Rotary">
-        <ol className="timeline">{rotary.timeline.map((t) => <li key={t.year}><span className="tile">{t.year}</span><p>{t.text}</p></li>)}</ol>
+        <ol className="timeline" style={{ '--rows': Math.ceil(rotary.timeline.length / 2) }}>{rotary.timeline.map((t) => <li key={t.year}><span className="tile">{t.year}</span><p>{t.text}</p></li>)}</ol>
       </Section>
       <Section eyebrow="The Four-Way Test" title="Of the things we think, say or do">
         <ol className="fourway">{rotary.fourWayTest.map((q) => <li key={q}>{q}</li>)}</ol>

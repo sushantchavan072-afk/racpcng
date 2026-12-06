@@ -33,7 +33,7 @@ export default function Contact() {
           { name: 'message', label: 'Your message', rows: 5, required: true, minLength: 10 },
         ]} />
       </section>
-      <Section tone="light" eyebrow="FAQs" title="Questions, answered"><Faq /></Section>
+      <Section tone="light" eyebrow="FAQs" title="Questions, answered"><Faq columns={2} /></Section>
     </>
   );
 }

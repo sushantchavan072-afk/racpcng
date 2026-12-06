@@ -41,6 +41,7 @@ export const districtGovernor = {
   themeLabel: 'District Governor\u2019s vision',
   themeLogo: { src: '/images/themes/create-lasting-impact.png', w: 409, h: 409, alt: 'Create Lasting Impact, Rotary theme 2026-27' },
   photo: '/images/leaders/district-governor.webp',
+  highlight: 'True success is measured not by the number of activities we conduct, but by the lives we touch and the impact we create.',
   greeting: 'Dear Rotaractors, Greetings!',
   message: [
     'It is a privilege to address the energetic and inspiring members of Rotaract District 3131. You are the young leaders, innovators, and changemakers who are shaping a better future through selfless service.',
@@ -64,6 +65,7 @@ export const drr = {
   themeInLogo: true,
   themeLogo: { src: '/images/themes/reign.png', w: 651, h: 267, alt: 'REIGN, Rotaract Empowering Individuals for Growth and Networking, DRR Dr. Karishma Awari, RIY 2026-27, RID 3131' },
   photo: '/images/leaders/drr.webp',
+  highlight: 'When individuals grow, clubs grow. When clubs grow, our district creates impact that is measurable, inclusive, and lasting.',
   greeting: 'Dear Rotaractors of District 3131,',
   message: [
     'It gives me immense pleasure to welcome you to Rotary International Year 2026\u201327 under our district theme REIGN.',
@@ -108,6 +110,14 @@ export const rotary = {
   website: 'https://www.rotary.org/who-we-are',
   founded: '23 February 1905',
   intro: 'Rotary is a worldwide network of neighbours, friends and professionals who volunteer their time and skills to improve their communities. Every Rotaract club, including ours, is part of the Rotary family.',
+  historyFacts: [
+    { label: 'Founded', value: '23 February 1905' },
+    { label: 'Where', value: 'Chicago, USA' },
+    { label: 'Founder', value: 'Paul Harris' },
+    { label: 'Interact', value: 'Since 1962, for ages 12 to 18' },
+    { label: 'Rotaract', value: 'Since 1968, for young adults' },
+    { label: 'Rotaract membership', value: 'Since 2019' },
+  ],
   history: [
     'Rotary began on 23 February 1905 in Chicago, USA, when attorney Paul Harris met three friends, Gustavus Loehr, Silvester Schiele and Hiram Shorey, to form a club where professionals from different fields could exchange ideas and build lasting friendships. The name "Rotary" came from their early habit of rotating meetings between members\' offices.',
     'The idea spread quickly. Clubs opened across the United States and then around the world, and the organisation became Rotary International. Today Rotary members work together on local projects in their own towns and on global causes such as the long fight to end polio.',
