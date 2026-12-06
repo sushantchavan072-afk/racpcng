@@ -189,9 +189,14 @@ function EventRow({ event }) {
 }
 
 /** Closing call to action on most pages. */
+// Specks of light drifting up through the band's rays: [left %, delay s, duration s].
+const MOTES = [[8, 0, 11], [19, 4, 14], [31, 1.5, 12], [44, 6, 15], [53, 2.5, 10], [61, 8, 13], [70, 0.8, 16], [79, 5, 11], [88, 3, 14], [95, 7, 12]];
+
 export function JoinBand() {
   return (
     <Photo src="hero.jpg" className="join-band photo--hero">
+      <span className="join-band__glow" aria-hidden="true" />
+      <span className="join-band__motes" aria-hidden="true">{MOTES.map(([x, d, t], i) => <i key={i} style={{ left: `${x}%`, animationDelay: `${d}s`, animationDuration: `${t}s` }} />)}</span>
       <div className="join-band__inner">
         <h2 className="display">Leave the world <em>more beautiful</em></h2>
         <div className="join-band__actions">
@@ -208,7 +213,7 @@ export function Footer() {
     <footer className="footer">
       <div className="footer__top">
         <div>
-          <p className="footer__name"><Image src="/images/logos/rotary-wheel.png" alt="" width={253} height={252} className="logo__wheel" /> {club.name}</p>
+          <p className="footer__name"><Image src="/images/logos/rotary-wheel.png" alt="" width={253} height={252} className="logo__wheel" /><span>{club.logoLines[0]}<br />{club.logoLines[1]}</span></p>
           <p className="footer__muted">RI District 3131</p>
         </div>
         <Socials />

@@ -52,6 +52,12 @@ summary, button, .btn, .link-arrow, .header__side a, .faces, .socials a { -webki
 /* Rays live on their own layer: animating a background that holds url() makes browsers re-request the photo every frame */
 .photo--hero::before { content: ''; position: absolute; inset: 0; pointer-events: none;
   background: repeating-conic-gradient(from var(--ang) at 62% -10%, rgba(255, 226, 170, .07) 0deg 2deg, transparent 2deg 9deg); }
+/* Join band: the ray layer is twice the band's size, centred on the same light (62% -10%), so it can turn without showing an edge */
+.join-band::before { inset: -50%; background: repeating-conic-gradient(from 168deg at 56% 20%, rgba(255, 226, 170, .08) 0deg 2deg, transparent 2deg 9deg); transform-origin: 56% 20%; }
+.join-band__glow { position: absolute; left: 62%; top: 18%; width: 70vmax; height: 70vmax; margin: -35vmax 0 0 -35vmax; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 236, 196, .28), rgba(240, 174, 92, .1) 35%, transparent 65%); }
+.join-band__motes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.join-band__motes i { position: absolute; bottom: -8px; width: 3px; height: 3px; border-radius: 50%; background: #fff3dc; box-shadow: 0 0 8px 2px rgba(255, 220, 170, .55); opacity: 0; }
 .photo--table { background: radial-gradient(80% 80% at 50% 45%, #7a4b2c, #3b2418 70%, #1e1410); }
 
 /* ---------- Header ---------- */
@@ -61,7 +67,7 @@ summary, button, .btn, .link-arrow, .header__side a, .faces, .socials a { -webki
 @media (min-width: 900px) { .logo { gap: 14px; font-size: 16px; } }
 .logo__wheel { flex: none; width: 34px; height: 34px; }
 @media (min-width: 900px) { .logo__wheel { width: 40px; height: 40px; } }
-.footer__name .logo__wheel { width: 34px; height: 34px; }
+.footer__name .logo__wheel { width: 56px; height: 56px; }
 .header__toggle { width: 44px; height: 44px; display: grid; place-items: center; margin: -4px -8px 0 0; }
 .header__side { display: none; }
 .socials { display: flex; }
@@ -346,7 +352,7 @@ body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not
 /* ---------- Footer ---------- */
 .footer { background: var(--black); padding: 56px var(--pad) 40px; display: grid; gap: 48px; }
 .footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
-.footer__name { display: flex; align-items: center; gap: 16px; font-size: 22px; letter-spacing: -.03em; margin-bottom: 10px; }
+.footer__name { display: flex; align-items: center; gap: 18px; font-size: 22px; line-height: 1.2; letter-spacing: -.02em; margin-bottom: 14px; } /* the header's logo, larger */
 .footer__muted { color: var(--muted); }
 .footer__muted a { color: var(--cream); }
 .footer__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px; }
@@ -754,8 +760,14 @@ body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not
 .faces__plus:hover svg { transform: rotate(270deg); }
 
 
-/* Join band: rays sweep, and the headline floats */
+/* Join band: the rays sweep, the light breathes, specks drift up through it, and the headline floats */
 .join-band .display { animation: float 6s ease-in-out infinite; }
+.join-band::before { animation: band-sweep 16s ease-in-out infinite alternate; }
+@keyframes band-sweep { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+.join-band__glow { animation: band-breathe 7s ease-in-out infinite alternate; }
+@keyframes band-breathe { from { opacity: .55; transform: scale(.92); } to { opacity: 1; transform: scale(1.08); } }
+.join-band__motes i { animation: band-mote 12s linear infinite; }
+@keyframes band-mote { 0% { opacity: 0; transform: translate(0, 0); } 12% { opacity: .9; } 80% { opacity: .5; } 100% { opacity: 0; transform: translate(40px, -480px); } }
 @keyframes float { 50% { transform: translateY(-10px); } }
 
 /* FAQ answers slide open */
