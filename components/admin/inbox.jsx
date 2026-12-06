@@ -48,7 +48,7 @@ export default function InboxTab({ notify }) {
   };
 
   return (
-    <>
+    <div className="adm-tab">
       <SectionHead title="Inbox" desc="Messages from the website’s forms: contact, patronage, reviews, board applications and avenue sign-ups. Join applications are under Members." />
       {state.error && <p className="adm-notice">The inbox couldn’t be loaded: {state.error}</p>}
       {!state.ready && <p className="adm-notice">The inbox needs saving switched on (GITHUB_TOKEN) and a key (FINANCE_KEY, or the admin password).</p>}
@@ -98,6 +98,6 @@ export default function InboxTab({ notify }) {
           </ul>
         </>
       )}
-    </>
+    </div>
   );
 }
