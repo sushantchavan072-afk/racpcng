@@ -28,7 +28,7 @@ export default async function Avenue({ params }) {
 
   return (
     <>
-      <PageHero eyebrow={a.focus} title={a.name} lead={a.text} />
+      <PageHero eyebrow={a.focus} title={a.name} lead={a.text} crumbs={[['Avenues', '/avenues'], [a.name]]} />
 
       <section className="split split--top">
         <div className="prose">

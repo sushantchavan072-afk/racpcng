@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { club, quote, upcomingEvents, stats, waysToHelp, avenues, reviews, allFaqs } from '../data/club';
+import { club, quote, upcomingEvents, pastEvents, stats, waysToHelp, avenues, reviews, allFaqs } from '../data/club';
 import { Photo, EventList, Section, Cards, Stats, Testimonials, Faq, JoinBand, ButtonLink, JoinFaces } from '../components/site';
 import { imageExists } from '../lib/images';
 import { ArrowUpRight, Play, QuoteMark, Star } from '../components/icons';
@@ -14,6 +14,7 @@ export const metadata = {
 export const revalidate = 3600; // re-check hourly so past events leave the Upcoming list
 
 export default function Home() {
+  const soon = upcomingEvents();
   return (
     <>
       <section className="hero">
@@ -64,7 +65,8 @@ export default function Home() {
         <p className="theme__tagline"><Star size={18} width={1.6} /><span>{club.theme.tagline.split(/(?<=\.) /).map((l) => <span key={l}>{l} </span>)}</span><Star size={18} width={1.6} /></p>
       </section>
 
-      <EventList events={upcomingEvents()} empty="The next gathering is being planned. Follow us on Instagram to hear first." aside={(
+      {/* nothing coming up: the latest event instead, beside the invitation to say how it went */}
+      <EventList events={soon.length ? soon : pastEvents().slice(0, 1)} title={soon.length ? 'Upcoming' : 'Most recent'} empty="The next gathering is being planned. Follow us on Instagram to hear first." aside={(
         <>
           <p className="eyebrow">Been with us?</p>
           <h2>Tell us how it went</h2>

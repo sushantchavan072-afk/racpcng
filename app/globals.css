@@ -315,7 +315,7 @@ body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not
 .team { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px 24px; } /* a short row stretches across, never leaving the right side empty */
 .solo { display: grid; gap: 32px; }
 .solo .team { grid-template-columns: minmax(0, 320px); }
-.solo :is(.team__name, .team__role) { display: none; } /* the name is set large beside the photo */
+.solo :is(.team__name, .team__role, .team__link) { display: none; } /* the name is set large beside the photo */
 .solo__name { font-weight: 300; font-size: clamp(36px, 4.4vw, 64px); line-height: 1; letter-spacing: -.05em; }
 .solo__role { margin-top: 12px; color: #6f6861; font-size: 18px; }
 .solo blockquote { margin-top: 32px; padding-left: 20px; border-left: 2px solid #9a6a32; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.4; letter-spacing: -.03em; max-width: 720px; }
@@ -642,6 +642,8 @@ input:-webkit-autofill, textarea:-webkit-autofill, select:-webkit-autofill { tra
 .bento .photo { position: absolute; inset: 0; }
 .bento figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 14px; background: linear-gradient(transparent, rgba(13, 11, 10, .8)); color: #fff; font-size: 15px; transform: translateY(6px); opacity: .9; transition: transform .5s var(--ease), opacity .5s; }
 .bento li:hover figcaption { transform: none; opacity: 1; }
+.bento__link { display: block; height: 100%; color: inherit; }
+.bento__link figcaption::after { content: ' ↗'; }
 @media (min-width: 900px) {
   .bento { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 240px; }
   .bento li:nth-child(4) { grid-row: span 2; }
@@ -1032,3 +1034,16 @@ html.intro-on { overflow: hidden; }
 @keyframes vt-out { to { opacity: 0; transform: translateY(-18px) scale(.985); } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(26px); } }
 @supports (view-transition-name: none) { .page-enter { animation: none; } } /* the transition is the entrance; the old fade stays for other browsers */
+
+/* Links between pages */
+.crumbs { margin-bottom: 22px; font-size: 13px; letter-spacing: .02em; }
+.crumbs ol { display: flex; flex-wrap: wrap; gap: 4px 0; }
+.crumbs li { display: flex; align-items: center; min-width: 0; color: currentColor; opacity: .6; }
+.crumbs li + li::before { content: '/'; margin: 0 10px; opacity: .6; }
+.crumbs li:last-child { opacity: .9; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 46ch; }
+.crumbs a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color .2s; }
+.crumbs a:hover { text-decoration-color: currentColor; }
+.team__link { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(154, 106, 50, .5); }
+.team__link svg { width: 12px; height: 12px; }
+.section__head + .post-list { margin-top: 0; }
+.section--light + .section--light { padding-top: 0; } /* one light band running on: no double gap */

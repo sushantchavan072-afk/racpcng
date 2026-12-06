@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { club, ALL_PAGES, dateParts, upcomingEvents, reviews, allFaqs, coreMembers } from '../data/club';
+import { club, ALL_PAGES, dateParts, upcomingEvents, reviews, allFaqs, coreMembers, avenues, SITE_URL } from '../data/club';
 import { ArrowUpRight, Icon, QuoteMark, Plus } from './icons';
 import { Socials } from './header';
 import { Avatar } from './avatar';
@@ -29,10 +29,24 @@ export function JoinFaces() {
 }
 
 /** Title band for inner pages (the header sits on top of it). tone: dark, cream or paper; aside: a second column on wide screens. */
-export function PageHero({ eyebrow, title, lead, children, tone = 'dark', aside }) {
+/** Where this page sits in the site (crumbs: [[label, href], ...], the page itself last), for people and search engines. */
+function Crumbs({ crumbs }) {
+  const trail = [['Home', '/'], ...crumbs];
+  const jsonLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: trail.map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, ...(href && { item: SITE_URL + href }) })) };
+  return (
+    <nav className="crumbs" aria-label="Breadcrumb">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+      <ol>{trail.map(([name, href], i) => <li key={name}>{href && i < trail.length - 1 ? <Link href={href}>{name}</Link> : <span aria-current="page">{name}</span>}</li>)}</ol>
+    </nav>
+  );
+}
+
+export function PageHero({ eyebrow, title, lead, children, tone = 'dark', aside, crumbs }) {
   return (
     <section className={`page-hero page-hero--${tone}${aside ? ' page-hero--aside' : ''}`}>
       <div className="page-hero__inner">
+        {crumbs && <Crumbs crumbs={crumbs} />}
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
         <h1 className="display">{title}</h1>
         {lead && <p className="page-hero__lead">{lead}</p>}
@@ -116,6 +130,9 @@ export function Testimonials({ items = reviews }) {
   );
 }
 
+/** The avenue a person directs, if any (their role is the avenue's lead). */
+const avenueOf = (m) => avenues.find((a) => m.roles?.includes(a.lead));
+
 export function MemberGrid({ members, bios = false, feature = false }) {
   return (
     <ul className={`team${feature ? ' team--feature' : ''}`}>
@@ -124,6 +141,7 @@ export function MemberGrid({ members, bios = false, feature = false }) {
           <Avatar member={m} className="team__photo" />
           <p className="team__name">{m.name}</p>
           <p className="team__role">{m.role}</p>
+          {avenueOf(m) && <Link className="team__link" href={`/avenues/${avenueOf(m).slug}`}>{avenueOf(m).name} <ArrowUpRight /></Link>}
           {bios && m.bio && <p className="team__bio">{m.bio}</p>}
         </li>
       ))}
