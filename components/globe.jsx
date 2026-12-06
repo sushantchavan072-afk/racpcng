@@ -4,31 +4,47 @@ import createGlobe from 'cobe';
 import { useEffect, useRef } from 'react';
 
 /**
- * A dotted globe (cobe, WebGL) turned to Pune, with a pulse on the club's home (after 21st.dev's "Cobe Globe Pulse").
- * It sways gently around Pune rather than spinning, so the pulse stays in view, and can be dragged sideways.
- * Draws only while on screen; one still frame for reduced motion.
+ * A dotted globe (cobe, WebGL) starting on Pune, with a pulse on the club's home (after 21st.dev's "Cobe Globe Pulse")
+ * and dots on places in Rotary's story; pointing at (or tapping) a dot names it. With `spin` it turns slowly so every
+ * place comes round (holding still while a dot is pointed at); otherwise it sways around Pune. Drag sideways to
+ * turn it. Draws only while on screen; one still frame for reduced motion.
  */
-const PUNE = [18.52, 73.86];
+export const PLACES = [
+  { key: 'pune', at: [18.52, 73.86], name: 'District 3131', note: 'Pune, our home' },
+  { key: 'chicago', at: [41.88, -87.63], name: 'Rotary is founded', note: 'Chicago, 1905' },
+  { key: 'winnipeg', at: [49.9, -97.14], name: 'First club beyond the USA', note: 'Winnipeg, 1910' },
+  { key: 'kolkata', at: [22.57, 88.36], name: 'Rotary comes to India', note: 'Kolkata, 1919' },
+  { key: 'melbourne', at: [28.08, -80.61], name: 'The first Interact club', note: 'Melbourne, Florida, 1962' },
+  { key: 'charlotte', at: [35.23, -80.84], name: 'The first Rotaract club', note: 'Charlotte, North Carolina, 1968' },
+];
+const HOME = [PLACES[0]];
 const rad = (d) => (d * Math.PI) / 180;
-const HOME_PHI = Math.PI - (rad(PUNE[1]) - Math.PI / 2); // cobe's angle that faces this longitude
-const HOME_THETA = rad(PUNE[0]) * 0.8;
+const HOME_PHI = Math.PI - (rad(PLACES[0].at[1]) - Math.PI / 2); // cobe's angle that faces Pune's longitude
+const HOME_THETA = rad(PLACES[0].at[0]) * 0.8;
 
-// id: unique per page (it names the CSS anchor). lift: how far (radians) Pune sits above the middle, e.g. near the rim of a horizon.
-export default function Globe({ className = '', id = 'pune', lift = 0 }) {
+// id: unique per page (it prefixes the CSS anchor names). lift: how far (radians) Pune sits above the middle.
+// all: every place (otherwise only Pune).
+export default function Globe({ className = '', id = 'g', lift = 0, spin = false, all = false }) {
   const ref = useRef(null);
+  const held = useRef(false); // a dot is pointed at: hold still so its name stays put
+  const places = all ? PLACES : HOME;
   useEffect(() => {
     const canvas = ref.current;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let globe = null;
     let raf = 0;
     let t0 = 0;
+    let last = 0;
+    let turned = 0; // how far the spin has gone
     let drag = null; // { x, from }
     let offset = 0;
     let stopIo = () => {};
-    const phi = (now) => HOME_PHI + offset + (still ? 0 : Math.sin((now - t0) / 5200) * 0.35);
-    const behind = !canvas.closest('.intro'); // the hero's globe waits while the intro covers it
     const frame = (now) => {
-      if (!(behind && document.documentElement.classList.contains('intro-on'))) globe.update({ phi: phi(now) });
+      if (spin && last && !held.current && !drag) turned += (now - last) * 0.00006; // a full turn in about 100 s
+      last = now;
+      const sway = spin ? 0 : Math.sin((now - t0) / 5200) * 0.35;
+      const behind = !canvas.closest('.intro') && document.documentElement.classList.contains('intro-on'); // the hero's globe waits while the intro covers it
+      if (!behind) globe.update({ phi: HOME_PHI + offset + turned + sway });
       raf = requestAnimationFrame(frame);
     };
     const start = () => {
@@ -38,12 +54,12 @@ export default function Globe({ className = '', id = 'pune', lift = 0 }) {
         devicePixelRatio: Math.min(devicePixelRatio || 1, 2), width, height: width,
         phi: HOME_PHI, theta: HOME_THETA - lift, dark: 1, diffuse: 1.2, mapSamples: 16000, mapBrightness: 5, mapBaseBrightness: 0.02,
         baseColor: [0.32, 0.28, 0.24], markerColor: [0.94, 0.72, 0.4], glowColor: [0.16, 0.12, 0.08], opacity: 0.85,
-        markers: [{ location: PUNE, size: 0.05, id }], markerElevation: 0,
+        markers: places.map((p, i) => ({ location: p.at, size: i ? 0.03 : 0.05, id: `${id}-${p.key}` })), markerElevation: 0,
       });
       t0 = performance.now();
       canvas.classList.add('is-ready'); // fades in (CSS)
       if (still) return;
-      const io = new IntersectionObserver(([e]) => { cancelAnimationFrame(raf); if (e.isIntersecting) raf = requestAnimationFrame(frame); });
+      const io = new IntersectionObserver(([e]) => { cancelAnimationFrame(raf); last = 0; if (e.isIntersecting) raf = requestAnimationFrame(frame); });
       io.observe(canvas);
       stopIo = () => io.disconnect();
     };
@@ -63,11 +79,23 @@ export default function Globe({ className = '', id = 'pune', lift = 0 }) {
       removeEventListener('pointermove', move);
       removeEventListener('pointerup', up);
     };
-  }, [id, lift]);
+  }, [id, lift, spin, places]);
+  const hold = (on) => () => { held.current = on; };
   return (
     <div className={`globe ${className}`} aria-hidden="true">
       <canvas ref={ref} />
-      <span className="globe__pulse" style={{ positionAnchor: `--cobe-${id}`, opacity: `var(--cobe-visible-${id}, 0)` }}><i /><i /><b /></span>
+      {places.map((p, i) => {
+        const name = `${id}-${p.key}`;
+        // Pinned to its marker (CSS anchor positioning); shrinks to nothing while the place is behind the globe.
+        return (
+          <span key={p.key} className={`globe__spot${i ? '' : ' is-home'}`} tabIndex={-1}
+            style={{ positionAnchor: `--cobe-${name}`, '--seen': `var(--cobe-visible-${name}, 0)` }}
+            onPointerEnter={hold(true)} onPointerLeave={hold(false)} onFocus={hold(true)} onBlur={hold(false)}>
+            {!i && <span className="globe__pulse"><i /><i /><b /></span>}
+            <span className="globe__tip"><b>{p.name}</b>{p.note}</span>
+          </span>
+        );
+      })}
     </div>
   );
 }

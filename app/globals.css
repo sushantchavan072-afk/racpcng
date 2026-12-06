@@ -842,6 +842,11 @@ svg[data-slot='icon'] { width: 20px; height: 20px; flex: none; stroke: currentCo
 .navdrop:hover .navdrop__panel, .navdrop:focus-within .navdrop__panel { grid-template-rows: 1fr; opacity: 1; transition-delay: .06s; } /* opens after a brief rest, so sweeping across the menu does not make it jump */
 .navdrop__panel li { opacity: 0; transform: translateY(-6px); transition: opacity .3s ease, transform .5s var(--nav-ease); }
 .navdrop:hover .navdrop__panel li, .navdrop:focus-within .navdrop__panel li { opacity: 1; transform: none; transition-delay: calc(.1s + var(--i, 0) * .035s); }
+/* one group at a time: while one is hovered, any other (say one still focused after a click) shuts at once */
+nav:has(.navdrop:hover) .navdrop:not(:hover) .navdrop__panel { grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .3s var(--nav-ease), opacity .1s linear; transition-delay: 0s; }
+nav:has(.navdrop:hover) .navdrop:not(:hover) .navdrop__panel li { opacity: 0; transition: opacity .1s linear; transition-delay: 0s; }
+nav:has(.navdrop:hover) .navdrop:not(:hover) .navdrop__label svg { transform: none; }
+nav:has(.navdrop:hover) .navdrop:not(:hover, .is-here) .navdrop__label { color: inherit; }
 .navdrop__panel > ul { min-height: 0; overflow-x: visible; overflow-y: clip; }
 .header .header__side .navdrop__panel ul { display: grid; gap: 10px; margin: 0; padding-top: 14px; }
 .header__side .navdrop__panel li { animation: none; }
@@ -909,7 +914,7 @@ html.intro-on { overflow: hidden; }
 .intro__tools button:hover { border-color: var(--cream); color: var(--cream); }
 
 /* ---------- The Rotary family orbit (components/family-orbit.jsx, after 21st.dev's Orbiting Circles 02): the wheels circle the crest and stay upright ---------- */
-.orbit { position: relative; height: 400px; overflow: hidden; margin-top: 8px; }
+.orbit { position: relative; height: 400px; overflow: hidden; margin: 8px calc(var(--pad) * -1) -64px; } /* full width, down to the section's bottom edge: no gap */
 .orbit__globe, .orbit__ring, .orbit__crest { position: absolute; left: 50%; bottom: 0; }
 .orbit__globe { width: 300px; aspect-ratio: 1; translate: -50% 50%; pointer-events: none; }
 .orbit__ring { aspect-ratio: 1; translate: -50% 50%; border-radius: 50%; border: 1px solid rgba(26, 23, 22, .12); }
@@ -927,7 +932,7 @@ html.intro-on { overflow: hidden; }
 @keyframes orbit-cw { from { transform: rotate(var(--a, 0deg)); } to { transform: rotate(calc(var(--a, 0deg) + 360deg)); } }
 @keyframes orbit-ccw { from { transform: rotate(var(--a, 0deg)); } to { transform: rotate(calc(var(--a, 0deg) - 360deg)); } }
 @media (min-width: 768px) {
-  .orbit { height: 580px; }
+  .orbit { height: 580px; margin-bottom: -96px; }
   .orbit__globe { width: 580px; }
   .orbit__ring--1 { width: 720px; }
   .orbit__ring--2 { width: 880px; }
@@ -943,12 +948,20 @@ html.intro-on { overflow: hidden; }
 .globe canvas { width: 100%; height: 100%; border-radius: 50%; opacity: 0; transition: opacity 1.6s ease; cursor: grab; touch-action: pan-y; }
 .globe canvas:active { cursor: grabbing; }
 .globe canvas.is-ready { opacity: 1; }
-.globe__pulse { position: absolute; bottom: anchor(center); left: anchor(center); translate: -50% 50%; width: 44px; height: 44px; display: grid; place-items: center; pointer-events: none; transition: opacity .4s; }
+.globe__spot { position: absolute; z-index: 1; bottom: anchor(center); left: anchor(center); translate: -50% 50%; width: 26px; height: 26px; border-radius: 50%; outline: 0; cursor: pointer;
+  scale: var(--seen); opacity: var(--seen); transition: opacity .4s; } /* a place behind the globe shrinks away, so it can't be pointed at */
+.globe__spot.is-home { width: 44px; height: 44px; }
+.globe__pulse { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.globe__tip { position: absolute; bottom: calc(100% + 8px); left: 50%; translate: -50% 4px; display: grid; gap: 2px; padding: 9px 13px; white-space: nowrap; pointer-events: none;
+  background: var(--black); border: 1px solid rgba(239, 227, 198, .28); color: rgba(255, 255, 255, .68); font-size: 13px; letter-spacing: -.01em; text-align: left;
+  opacity: 0; transition: opacity .2s ease, translate .3s var(--ease); }
+.globe__tip b { color: var(--cream); font-weight: 400; font-size: 15px; }
+.globe__spot:hover .globe__tip, .globe__spot:focus .globe__tip { opacity: 1; translate: -50% 0; }
 .globe__pulse i { position: absolute; inset: 0; border: 1.5px solid rgba(240, 190, 110, .9); border-radius: 50%; opacity: 0; animation: globe-pulse 2.4s ease-out infinite; }
 .globe__pulse i + i { animation-delay: 1.2s; }
 .globe__pulse b { width: 8px; height: 8px; border-radius: 50%; background: #f7e7bd; box-shadow: 0 0 12px 3px rgba(240, 174, 92, .8); }
 @keyframes globe-pulse { from { transform: scale(.25); opacity: .9; } to { transform: scale(1.6); opacity: 0; } }
-@supports not (position-anchor: --a) { .globe__pulse { display: none; } } /* browsers without anchor positioning keep the globe's own gold dot */
+@supports not (position-anchor: --a) { .globe__spot { display: none; } } /* browsers without anchor positioning keep the globe's own gold dots, unnamed */
 @media (prefers-reduced-motion: reduce) { .globe__pulse i { animation: none; } }
 .globe--corner { z-index: 0; right: 0; bottom: 0; width: 96vw; translate: 26% 31%; } /* bottom right, about 70% showing, over the hero's shading but under its words */
 .globe--corner canvas.is-ready { opacity: .32; }
