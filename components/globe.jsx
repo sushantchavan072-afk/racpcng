@@ -44,9 +44,10 @@ export default function Globe({ className = '', id = 'g', lift = 0, spin = false
     const frame = (now) => {
       const html = document.documentElement.classList;
       const behind = !canvas.closest('.intro') && (html.contains('intro-on') || html.contains('intro-landing')); // the hero's globe waits while the intro covers it
-      if (spin && last && !behind && !held.current && !drag) turned += (now - last) * 0.00006; // a full turn in about 100 s
+      const dt = last ? now - last : 0;
+      if (spin && !behind && !held.current && !drag) turned += dt * 0.00006; // a full turn in about 100 s
       last = now;
-      if (canvas.dataset.land) { tilt *= 0.93; swing *= 0.93; } // match the hero's globe by the time it arrives
+      if (canvas.dataset.land) { const k = 0.93 ** (dt / 16.7); tilt *= k; swing *= k; } // match the hero's globe by the time it arrives, at any frame rate
       const sway = spin ? 0 : Math.sin((now - t0) / 5200) * 0.35 * swing;
       if (!behind) globe.update({ phi: HOME_PHI + offset + turned + sway, theta: HOME_THETA - tilt });
       raf = requestAnimationFrame(frame);

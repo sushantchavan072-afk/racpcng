@@ -150,19 +150,21 @@ export default function Intro() {
       fx?.land(dur / 1000);
       q('.intro__bg').animate([{ opacity: 1 }, { opacity: 0 }], { duration: dur, easing: 'cubic-bezier(.45, 0, .2, 1)', fill: 'forwards' });
       q('.intro__stage').animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(1.05)' }], { duration: 450, easing: 'cubic-bezier(.4, 0, 1, 1)', fill: 'forwards' });
+      let flight = null;
       if (target) {
         const a = globe.getBoundingClientRect();
         const b = target.getBoundingClientRect();
         const dx = b.left + b.width / 2 - (a.left + a.width / 2);
         const dy = b.top + b.height / 2 - (a.top + a.height / 2);
-        globe.animate([{ transform: 'none' }, { transform: `translate(${dx}px, ${dy}px) scale(${b.width / a.width})` }], { duration: dur, easing: ease, fill: 'forwards' });
+        flight = globe.animate([{ transform: 'none' }, { transform: `translate(${dx}px, ${dy}px) scale(${b.width / a.width})` }], { duration: dur, easing: ease, fill: 'forwards' });
         canvas.animate([{ opacity: 1 }, { opacity: getComputedStyle(target.querySelector('canvas')).opacity }], { duration: dur, easing: ease, fill: 'forwards' });
         canvas.dataset.land = '1'; // turns to face the way the hero's globe does (components/globe.jsx)
       } else {
-        globe.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(25%)', opacity: 0 }], { duration: dur, easing: ease, fill: 'forwards' });
+        flight = globe.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(25%)', opacity: 0 }], { duration: dur, easing: ease, fill: 'forwards' });
       }
-      await new Promise((res) => setTimeout(res, dur));
-      html.classList.remove('intro-landing');
+      await flight.finished.catch(() => {});
+      html.classList.remove('intro-landing'); // the hero's globe, drawn the same, takes over in the same frame
+      await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res))); // let it draw before this one goes
       setDone(true);
     };
     stop.current = () => finish(true);
@@ -240,7 +242,7 @@ export default function Intro() {
   return (
     <div className="intro" ref={box} role="presentation" data-lenis-prevent>
       <span className="intro__bg" />
-      <Globe className="intro__globe" id="pune-intro" lift={1.05} />
+      <Globe className="intro__globe" id="pune-intro" lift={1.05} all />
       <div className="intro__stage" aria-hidden="true">
         <div className="intro__stars">{Array.from({ length: 34 }, (_, i) => <i key={i} />)}</div>
         <div className="intro__name"><span className="intro__line"><span className="intro__typed" /><span className="intro__caret" /></span></div>

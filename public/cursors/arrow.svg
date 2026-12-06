@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="36" viewBox="0 0 26 36">
+  <defs>
+    <linearGradient id="l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8862c"/><stop offset=".45" stop-color="#ffd77a"/><stop offset="1" stop-color="#7a4f12" stop-opacity="0"/></linearGradient>
+    <linearGradient id="f" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".45" stop-color="#e9b552"/><stop offset=".75" stop-color="#ffe39a"/><stop offset="1" stop-color="#c98f2a"/></linearGradient>
+    <linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9a441"/><stop offset="1" stop-color="#6e4610"/></linearGradient>
+  </defs>
+  <g transform="translate(1 1)">
+    <path d="M0 0 L21 19.6 L12 20.2 L16.4 30.2 Q16.8 31.4 15.6 31.9 L14 32.6 Q12.9 33 12.4 31.8 L8 22 L0.2 28.2 Z" fill="#070605"/>
+    <path d="M0 0 L3.4 4.6 L3 24.6 L0.2 28.2 Z" fill="url(#l)"/>
+    <path d="M0 0 L21 19.6 L20 19.7 L0.9 1.7 Z" fill="url(#r)" opacity=".85"/>
+    <path d="M3.2 12 Q6 17.4 12.4 18.2 L21 19.6 L12 20.2 L9.6 20.6 Q5.4 20.8 3.2 23.6 Z" fill="url(#f)" opacity=".9"/>
+    <rect x="12.15" y="23.4" width="1.5" height="6.4" rx=".75" transform="rotate(-24 12.9 26.6)" fill="#e3ad4a"/>
+  </g>
+</svg>

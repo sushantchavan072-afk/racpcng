@@ -1297,11 +1297,11 @@ body:has(.adm-gate) { background: #0b0a0d !important; }
   .adm-msheet-panel { max-height: 100svh; overflow-y: auto; overscroll-behavior: contain; padding: calc(14px + env(safe-area-inset-top)) 16px 18px; background: #0d0b0a; color: #fff;
     border-bottom: 1px solid rgba(239, 227, 198, .18); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .7); transform: translateY(-100%); transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
   .adm-msheet.is-open .adm-msheet-panel { transform: none; }
-  .adm-msheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-  .adm-msheet-head strong { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: rgba(255, 255, 255, .7); font-weight: 500; }
+  .admin .adm-topbar { justify-content: space-between; }
+  .adm-msheet-head { display: flex; margin-bottom: 10px; }
   .adm-msheet .adm-msheet-close { width: 46px; min-height: 46px; padding: 0; justify-content: center; }
-  .adm-msheet nav { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .adm-msheet button, .adm-msheet a { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, .1); background: transparent;
+  .adm-msheet nav { display: grid; }
+  .adm-msheet button, .adm-msheet a { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border: 0; background: transparent;
     color: rgba(255, 255, 255, .85); font: 500 15px var(--font); text-align: left; text-decoration: none; cursor: pointer; transition: background-color .2s, color .2s; }
   .adm-msheet :is(button, a) > :first-child { flex: none; }
   .adm-msheet :is(button, a) > span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1309,7 +1309,7 @@ body:has(.adm-gate) { background: #0b0a0d !important; }
   .adm-msheet button:hover, .adm-msheet a:hover { background: rgba(255, 255, 255, .06); color: #fff; }
   .adm-msheet button[aria-current='page'] { background: #efe3c6; color: #1a1716; border-color: #efe3c6; }
   .adm-msheet button[aria-current='page'] small { color: rgba(26, 23, 22, .6); }
-  .adm-msheet-more { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .1); }
-  .adm-msheet-more > * { min-height: 46px; font-size: 14px; color: rgba(255, 255, 255, .7); }
+  .adm-msheet-more { display: grid; margin-top: 10px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .1); }
+  .adm-msheet-more > * { font-size: 14px; color: rgba(255, 255, 255, .7); }
 }
 @media (max-width: 960px) and (prefers-reduced-motion: reduce) { .adm-msheet, .adm-msheet-panel { transition: none; } }

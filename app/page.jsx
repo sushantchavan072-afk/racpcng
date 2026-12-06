@@ -60,7 +60,7 @@ export default function Home() {
           {club.theme.lines.map(([word, meaning]) => <div key={word}><dt>{word}</dt><dd>{meaning}</dd></div>)}
         </dl>
         <p className="theme__close">{club.theme.close.map((l) => <span key={l}>{l}</span>)}</p>
-        <p className="theme__tagline"><Star size={18} width={1.6} /> {club.theme.tagline} <Star size={18} width={1.6} /></p>
+        <p className="theme__tagline"><Star size={18} width={1.6} /><span>{club.theme.tagline.split(/(?<=\.) /).map((l) => <span key={l}>{l} </span>)}</span><Star size={18} width={1.6} /></p>
       </section>
 
       <EventList events={upcomingEvents()} empty="The next gathering is being planned. Follow us on Instagram to hear first." aside={(

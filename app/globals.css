@@ -24,6 +24,9 @@ em { font-style: normal; color: var(--cream); }
 /* No blue boxes: no tap flash on phones, no focus ring after a mouse click (keyboard users keep theirs),
    no text selection on controls when double-clicked, and the site's own selection colour elsewhere */
 html { -webkit-tap-highlight-color: transparent; }
+/* The club's cursor, a gold-edged arrow, everywhere on the site; fields you type in keep the text caret. */
+*, *::before, *::after { cursor: url('/cursors/arrow.svg') 2 2, auto !important; }
+:is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='button'], [type='submit'], [type='file'], [type='color']), textarea, [contenteditable='true']) { cursor: text !important; }
 :focus:not(:focus-visible) { outline: none; }
 summary, button, .btn, .link-arrow, .header__side a, .faces, .socials a { -webkit-user-select: none; user-select: none; }
 ::selection { background: var(--cream); color: var(--text); }
@@ -67,7 +70,6 @@ summary, button, .btn, .link-arrow, .header__side a, .faces, .socials a { -webki
 @media (min-width: 900px) { .logo { gap: 14px; font-size: 16px; } }
 .logo__wheel { flex: none; width: 34px; height: 34px; }
 @media (min-width: 900px) { .logo__wheel { width: 40px; height: 40px; } }
-.footer__name .logo__wheel { width: 56px; height: 56px; }
 .header__toggle { width: 44px; height: 44px; display: grid; place-items: center; margin: -4px -8px 0 0; }
 .header__side { display: none; }
 .socials { display: flex; }
@@ -353,7 +355,7 @@ body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not
 /* ---------- Footer ---------- */
 .footer { background: var(--black); padding: 56px var(--pad) 40px; display: grid; gap: 48px; }
 .footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
-.footer__name { display: flex; align-items: center; gap: 18px; font-size: 22px; line-height: 1.2; letter-spacing: -.02em; margin-bottom: 14px; } /* the header's logo, larger */
+.footer__name { font-size: 17px; line-height: 1.25; letter-spacing: -.02em; margin-bottom: 10px; } /* the club's name on two lines, like the header's logo */
 .footer__muted { color: var(--muted); }
 .footer__muted a { color: var(--cream); }
 .footer__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px; }
@@ -529,7 +531,10 @@ body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not
 .theme__lines dd { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.45; color: rgba(255, 255, 255, .8); }
 @media (min-width: 900px) { .theme__lines { grid-template-columns: repeat(3, 1fr); gap: 48px; } }
 .theme__close { display: grid; gap: 4px; margin-top: 56px; font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -.03em; }
-.theme__tagline { display: inline-flex; align-items: center; gap: 14px; margin-top: 40px; color: #d9b36c; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .32em; }
+.theme__tagline { display: inline-flex; align-items: center; gap: 14px; margin-top: 40px; color: #d9b36c; font-size: 13px; font-weight: 500; line-height: 1.9; text-transform: uppercase; letter-spacing: .32em; }
+.theme__tagline > span { margin-right: -.32em; } /* the tracking after the last letter would push the right star out */
+.theme__tagline svg { flex: none; }
+@media (max-width: 639.98px) { .theme__tagline { gap: 12px; font-size: 12px; letter-spacing: .26em; } .theme__tagline > span { margin-right: -.26em; text-align: center; } .theme__tagline span span { display: block; } }
 
 
 /* About: a manifesto in large type */
@@ -892,7 +897,8 @@ body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact) .na
 .intro__bg { position: absolute; inset: 0; z-index: -2; background: radial-gradient(60% 50% at 50% 60%, rgba(214, 160, 70, .12), transparent 70%), var(--black); } /* its own layer, so it can dissolve while the globe flies */
 .intro.is-landing { pointer-events: none; }
 .intro.is-landing .intro__tools { opacity: 0; }
-.intro-landing .hero .globe { opacity: 0; } /* the intro's globe is on its way here */
+.intro-landing .hero .globe canvas { visibility: hidden; } /* the intro's globe is on its way here */
+.intro-landing .hero .globe__spot { opacity: 0; }
 .intro.is-opening { opacity: 0; }
 .intro__globe { opacity: 0; left: 50%; bottom: 0; width: max(130vmin, 560px); margin-left: calc(max(130vmin, 560px) / -2); translate: 0 75%; } /* a horizon below the words; rises in with the stars (intro.jsx) */
 html.intro-on { overflow: hidden; }
@@ -977,6 +983,8 @@ html.intro-on { overflow: hidden; }
 /* ---------- Page transitions (components/page-transitions.jsx): the old screen lifts away, the new one rises in; the bar stays put ---------- */
 .header--compact { view-transition-name: site-bar; }
 ::view-transition-group(site-bar) { animation: none; }
+::view-transition-old(site-bar) { display: none; } /* an open menu's tall bar would otherwise hang under the new one */
+::view-transition-new(site-bar) { animation: none; }
 ::view-transition-old(root) { animation: vt-out .32s cubic-bezier(.4, 0, 1, 1) both; }
 ::view-transition-new(root) { animation: vt-in .62s cubic-bezier(.16, 1, .3, 1) .06s both; }
 @keyframes vt-out { to { opacity: 0; transform: translateY(-18px) scale(.985); } }

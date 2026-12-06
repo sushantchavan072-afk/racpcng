@@ -483,17 +483,14 @@ export default function AdminApp() {
         </aside>
         <div className="adm-panel">
         <header className="adm-topbar">
-          <div className="adm-brand">
-            <strong>Admin Portal</strong>
-            <span>Rotaract Club of Pune Camp Next Gen</span>
-          </div>
+          {/* Phones: the menu button sits at the top left. */}
+          <button type="button" className="adm-round adm-menu-btn" aria-expanded={menuOpen} aria-controls="adm-msheet" aria-label={menuOpen ? 'Close the menu' : 'Open the menu'} onClick={() => setMenuOpen((o) => !o)}>
+            <Icon name={menuOpen ? 'x' : 'menu'} size={20} />
+          </button>
           <div className="adm-topbar-tools">
             <StatusChip state={state} />
             <a className="adm-round" href="/" target="_blank" rel="noreferrer" aria-label="View website" title="View website"><FaArrowUpRightFromSquare size={15} /></a>
             <button type="button" className="adm-round" aria-label="Sign out" title="Sign out" onClick={signOut}><FaRightFromBracket size={15} /></button>
-            <button type="button" className="adm-round adm-menu-btn" aria-expanded={menuOpen} aria-controls="adm-msheet" aria-label={menuOpen ? 'Close the menu' : 'Open the menu'} onClick={() => setMenuOpen((o) => !o)}>
-              <Icon name={menuOpen ? 'x' : 'menu'} size={20} />
-            </button>
           </div>
         </header>
         <div className="adm-main">
@@ -533,7 +530,6 @@ export default function AdminApp() {
         <div className={`adm-msheet${menuOpen ? ' is-open' : ''}`} id="adm-msheet" inert={!menuOpen} onClick={(e) => { if (e.target === e.currentTarget) setMenuOpen(false); }}>
           <div className="adm-msheet-panel">
             <div className="adm-msheet-head">
-              <strong>Admin Portal</strong>
               <button type="button" className="adm-msheet-close" aria-label="Close the menu" onClick={() => setMenuOpen(false)}><Icon name="x" size={20} /></button>
             </div>
             <nav aria-label="Admin sections">

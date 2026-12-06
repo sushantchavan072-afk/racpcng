@@ -213,7 +213,7 @@ export function Footer() {
     <footer className="footer">
       <div className="footer__top">
         <div>
-          <p className="footer__name"><Image src="/images/logos/rotary-wheel.png" alt="" width={253} height={252} className="logo__wheel" /><span>{club.logoLines[0]}<br />{club.logoLines[1]}</span></p>
+          <p className="footer__name">{club.logoLines[0]}<br />{club.logoLines[1]}</p>
           <p className="footer__muted">RI District 3131</p>
         </div>
         <Socials />
