@@ -1,5 +1,6 @@
 import '@fontsource-variable/manrope';
 import './globals.css';
+import Intro from '../components/intro';
 import Header from '../components/header';
 import { Footer } from '../components/site';
 import { club, SITE_URL } from '../data/club';
@@ -25,10 +26,16 @@ const orgJsonLd = {
   parentOrganization: { '@type': 'Organization', name: 'Rotary International' },
 };
 
+// Runs before the page is drawn: decides whether the opening plays (once per visit; never for reduced motion, the
+// Admin Portal or automated browsers, unless the address has ?intro). If the opening's script never starts, the page is released after 5 s.
+const INTRO_SCRIPT = `try{var d=document.documentElement;if(sessionStorage.getItem('intro')||matchMedia('(prefers-reduced-motion: reduce)').matches||location.pathname.indexOf('/admin')===0||(navigator.webdriver&&!/[?&]intro/.test(location.search))){d.classList.add('no-intro')}else{d.classList.add('intro-on');window.__introGuard=setTimeout(function(){d.classList.remove('intro-on')},5000)}}catch(e){}`;
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
+        <Intro />
         <a className="skip" href="#main">Skip to content</a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd).replace(/</g, '\\u003c') }} />
         <Header />
