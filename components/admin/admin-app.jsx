@@ -117,6 +117,26 @@ function StatusChip({ state }) {
   return <span className={`adm-status is-${state[0]}`} role="status"><Icon size={13} aria-hidden="true" />{state[1]}</span>;
 }
 
+/* Phones: the main sections in a bar along the bottom. The current one rises into a cream circle that sits in a
+   notch cut out of the bar, and both slide to whichever section is picked (CSS). Every section is in the menu too. */
+const BAR = ['overview', 'events', 'inbox', 'members', 'finance'].map((k) => SECTIONS.find((s) => s[0] === k));
+function TabBar({ tab, go }) {
+  const at = BAR.findIndex(([k]) => k === tab);
+  return (
+    <nav className={`adm-tabbar${at < 0 ? ' is-off' : ''}`} aria-label="Main sections" style={{ '--i': Math.max(at, 0) }}>
+      <span className="adm-tabbar-bg" aria-hidden="true" />
+      <span className="adm-tabbar-bubble" aria-hidden="true">
+        {BAR.map(([k, , , SectionIcon], j) => <span key={k} className={j === at ? 'is-on' : undefined}><SectionIcon size={20} /></span>)}
+      </span>
+      {BAR.map(([k, label, short, SectionIcon]) => (
+        <button key={k} type="button" aria-label={label} aria-current={tab === k ? 'page' : undefined} onClick={() => go(k)}>
+          <SectionIcon size={18} /><span>{short}</span>
+        </button>
+      ))}
+    </nav>
+  );
+}
+
 export default function AdminApp() {
   const [status, setStatus] = useState(null); // { configured, canSave, signedIn, live }
   const [draft, setDraft] = useState(null); // { events, team, gallery, reviews, site } being edited
@@ -549,6 +569,8 @@ export default function AdminApp() {
         </div>,
         document.body,
       )}
+
+      {client && ready && createPortal(<TabBar tab={tab} go={go} />, document.body)}
 
       {client && bar.on && createPortal(
         <div className={`adm-savebar is-${bar.tone}${bar.leaving ? ' is-leaving' : ''}`} role="status" aria-live="polite">
