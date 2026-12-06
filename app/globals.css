@@ -1021,7 +1021,15 @@ html.intro-on { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .globe__pulse i { animation: none; } }
 .globe--corner { z-index: 0; right: 0; bottom: 0; width: 96vw; translate: 20% 31%; } /* bottom right, about 70% showing, over the hero's shading but under its words */
 .globe--corner canvas.is-ready { opacity: .32; }
-@media (max-width: 899.98px) { .hero__join { position: relative; } } /* phones: above the globe (desktop already places it absolutely, z 2) */
+.hero__globe { display: contents; }
+@media (max-width: 899.98px) {
+  .hero__join { position: relative; } /* above the globe (desktop already places it absolutely, z 2) */
+  /* Phones: the globe fills the dark space between the bar and the headline, never behind the words */
+  .hero__globe { display: block; position: relative; flex: 1 1 0; min-height: 0; margin-top: 108px; container-type: size; }
+  .globe--corner { inset: 50% auto auto 0; width: min(100cqw, 100cqh); translate: -8% -50%; }
+  .globe--corner canvas.is-ready { opacity: .5; }
+  .hero__copy { padding-top: 12px; }
+}
 @media (min-width: 900px) { .globe--corner { width: min(58vw, 96vh); translate: 12% 33%; } .globe--corner canvas.is-ready { opacity: .42; } }
 
 /* ---------- Page transitions (components/page-transitions.jsx): the old screen lifts away, the new one rises in; the bar stays put ---------- */
