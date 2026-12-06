@@ -848,7 +848,7 @@ svg[data-slot='icon'] { width: 20px; height: 20px; flex: none; stroke: currentCo
 .mnav__sign:hover { color: var(--cream); }
 body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact) .navdrop:is(:hover, :focus-within, .is-here) .navdrop__label { color: #9a6a32; }
 
-/* ---------- The opening (components/intro.jsx): typed club name, "Stellar Pursuit" rising in, stars gathering into a bang, then the site ---------- */
+/* ---------- The opening (components/intro.jsx): typed club name, "Stellar Pursuit" rising in, 3D: the title coming forward as its letters rise, stars flying in and past with a bang, the camera moving onto the site ---------- */
 .intro { display: none; }
 .intro-on .intro { position: fixed; inset: 0; z-index: 200; display: block; overflow: hidden; color: #fff; cursor: default; transition: opacity .8s ease;
   background: radial-gradient(60% 50% at 50% 60%, rgba(214, 160, 70, .12), transparent 70%), var(--black); }
@@ -856,11 +856,12 @@ body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact) .na
 html.intro-on { overflow: hidden; }
 /* The site's own entrance waits until the opening is over. */
 .intro-on .hero .display span, .intro-on .hero__sub, .intro-on .hero__join, .intro-on .logo, .intro-on .socials li, .intro-on .header__side nav li { animation-play-state: paused; }
-.intro__stage { position: absolute; inset: 0; display: grid; place-items: center; }
+.intro__stage { position: absolute; inset: 0; display: grid; place-items: center; perspective: 1000px; }
 .intro__stars, .intro__flash { position: absolute; inset: 0; pointer-events: none; }
+.intro__stars { transform-style: preserve-3d; }
 .intro__stars i { position: absolute; aspect-ratio: 1; border-radius: 50%; background: #fff6e4; box-shadow: 0 0 8px 1px rgba(255, 220, 170, .7); opacity: 0; }
 .intro__flash { background: radial-gradient(45% 40% at 50% 50%, rgba(255, 236, 196, .85), rgba(240, 174, 92, .2) 55%, transparent 80%); opacity: 0; }
-.intro__ring { position: absolute; top: 50%; left: 50%; width: 130vmax; height: 130vmax; border-radius: 50%; border: 1px solid rgba(247, 231, 189, .7);
+.intro__ring { position: absolute; top: 50%; left: 50%; width: 160vmax; height: 160vmax; border-radius: 50%; border: 2px solid rgba(247, 231, 189, .75);
   box-shadow: 0 0 30px rgba(240, 174, 92, .35); opacity: 0; transform: translate(-50%, -50%) scale(0); pointer-events: none; }
 .intro__name { position: absolute; top: 50%; left: 0; right: 0; height: 0; }
 .intro__line { position: absolute; left: 50%; top: 0; display: flex; align-items: center; white-space: pre; translate: 0 -50%;
@@ -870,9 +871,9 @@ html.intro-on { overflow: hidden; }
 @keyframes intro-caret { 50% { opacity: 0; } }
 .intro__theme { position: relative; display: flex; flex-wrap: wrap; justify-content: center; column-gap: .22em; max-width: 92vw; opacity: 0; padding: .06em .1em .14em;
   font-size: clamp(56px, 13vw, 196px); font-weight: 200; line-height: .95; letter-spacing: -.06em; text-align: center; }
-.intro__word { display: inline-flex; }
+.intro__word { display: inline-flex; overflow: hidden; padding: .08em .04em .12em; margin: -.08em -.04em -.12em; } /* each letter rises out of this */
 @media (max-width: 599px) { .intro__theme { flex-direction: column; align-items: center; font-size: 23vw; line-height: .9; } }
-.intro__theme b { display: inline-block; font-weight: 200; background: linear-gradient(180deg, #f7e7bd 20%, #c99a4b 90%); -webkit-background-clip: text; background-clip: text; color: transparent; opacity: 0; }
+.intro__theme b { display: inline-block; font-weight: 200; background: linear-gradient(180deg, #f7e7bd 20%, #c99a4b 90%); -webkit-background-clip: text; background-clip: text; color: transparent; transform: translateY(105%); }
 .intro__tools { position: absolute; left: 0; right: 0; bottom: calc(22px + env(safe-area-inset-bottom)); display: flex; justify-content: space-between; padding: 0 var(--pad); transition: opacity .3s ease; }
 .intro.is-opening .intro__tools { opacity: 0; }
 .intro__tools button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; background: none; border: 1px solid rgba(239, 227, 198, .25); color: rgba(255, 255, 255, .75);
