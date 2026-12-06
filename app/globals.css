@@ -945,7 +945,7 @@ html.intro-on { overflow: hidden; }
 @keyframes globe-pulse { from { transform: scale(.25); opacity: .9; } to { transform: scale(1.6); opacity: 0; } }
 @supports not (position-anchor: --a) { .globe__pulse { display: none; } } /* browsers without anchor positioning keep the globe's own gold dot */
 @media (prefers-reduced-motion: reduce) { .globe__pulse i { animation: none; } }
-.globe--corner { z-index: 0; right: 0; bottom: 0; width: 96vw; translate: 26% 26%; } /* bottom right, about 70% showing, over the hero's shading but under its words */
+.globe--corner { z-index: 0; right: 0; bottom: 0; width: 96vw; translate: 26% 31%; } /* bottom right, about 70% showing, over the hero's shading but under its words */
 .globe--corner canvas.is-ready { opacity: .32; }
 @media (max-width: 899.98px) { .hero__join { position: relative; } } /* phones: above the globe (desktop already places it absolutely, z 2) */
-@media (min-width: 900px) { .globe--corner { width: min(58vw, 96vh); translate: 22% 22%; } .globe--corner canvas.is-ready { opacity: .42; } }
+@media (min-width: 900px) { .globe--corner { width: min(58vw, 96vh); translate: 22% 33%; } .globe--corner canvas.is-ready { opacity: .42; } }
