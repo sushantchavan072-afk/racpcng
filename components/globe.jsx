@@ -40,7 +40,7 @@ export default function Globe({ className = '', id = 'g', lift = 0, spin = false
     let offset = 0;
     let stopIo = () => {};
     let drawn = false;
-    let adopt = null; // { phi, theta, at }: a turn taken over from the intro's globe, eased away once it has landed
+    let adopt = null; // { phi, theta }: the turn taken over from the intro's globe as it landed
     const frame = (now) => {
       // The intro's globe keeps its last picture while it flies to the hero (intro.jsx): redrawing a near-full-screen
       // globe every frame of the flight stalls weaker graphics chips, while moving a still picture is cheap.
@@ -53,21 +53,15 @@ export default function Globe({ className = '', id = 'g', lift = 0, spin = false
       const sway = spin ? 0 : Math.sin((now - t0) / 5200) * 0.35;
       let phi = HOME_PHI + offset + turned + sway;
       let theta = HOME_THETA - lift;
-      // The intro's globe is landing here (intro.jsx): start from exactly its picture, so the hand-over can't be seen,
-      // then turn to this globe's own resting place once it has arrived.
+      // The intro's globe is landing here (intro.jsx): take over exactly its picture and keep it, so the globe
+      // that arrives is the globe that stays, spinning on from where it landed.
       if (canvas.from) {
         const d = canvas.from.phi - phi;
-        adopt = { phi: d - Math.round(d / (2 * Math.PI)) * 2 * Math.PI, theta: canvas.from.theta - theta, at: 0 };
+        adopt = { phi: d - Math.round(d / (2 * Math.PI)) * 2 * Math.PI, theta: canvas.from.theta - theta };
         canvas.from = null;
         drawn = false;
       }
-      if (adopt) {
-        if (!behind && !adopt.at) adopt.at = now;
-        const t = adopt.at ? Math.min(1, (now - adopt.at) / 1800) : 0;
-        const k = (1 - t) ** 3; // what is left of the borrowed turn, easing out
-        phi += adopt.phi * k; theta += adopt.theta * k;
-        if (t === 1) adopt = null;
-      }
+      if (adopt) { phi += adopt.phi; theta += adopt.theta; }
       if (!behind || !drawn) { globe.update({ phi, theta }); canvas.view = { phi, theta }; drawn = true; } // drawn once even when waiting, so it is ready to be revealed
       raf = requestAnimationFrame(frame);
     };

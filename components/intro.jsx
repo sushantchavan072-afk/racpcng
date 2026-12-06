@@ -201,6 +201,7 @@ export default function Intro() {
       q('.intro__bg').animate([{ opacity: 1 }, { opacity: 0 }], { duration: dur, easing: 'cubic-bezier(.45, 0, .2, 1)', fill: 'forwards' });
       q('.intro__stage').animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(1.05)' }], { duration: 450, easing: 'cubic-bezier(.4, 0, 1, 1)', fill: 'forwards' });
       let flight = null;
+      let hold = null;
       if (target) {
         globe.getAnimations().forEach((x) => x.finish()); // a rise still running (slow device) would skew the measure
         const a = globe.getBoundingClientRect();
@@ -210,15 +211,19 @@ export default function Intro() {
         canvas.dataset.land = '1'; // holds its picture for the flight (components/globe.jsx)
         target.querySelector('canvas').from = canvas.view; // the hero's globe takes the same turn, so the two pictures match exactly
         flight = globe.animate([{ transform: 'none' }, { transform: `translate(${dx}px, ${dy}px) scale(${b.width / a.width})` }], { duration: dur, easing: ease, fill: 'forwards' });
-        // Over the last part of the flight it hands over to the hero's own globe, in place underneath and drawn the same.
+        // The hero's globe stays hidden underneath until the flight ends, while the flying one dims to its brightness;
+        // on the last frame they are the same picture in the same place, so the swap can't be seen (no crossfade).
         const there = target.querySelector('canvas');
+        there.getAnimations().forEach((x) => x.finish()); // its own fade-in done, so this reads its resting brightness
         const end = getComputedStyle(there).opacity;
-        there.animate([{ opacity: 0 }, { opacity: 0, offset: 0.55 }, { opacity: end }], { duration: dur, easing: 'linear', fill: 'backwards' });
-        canvas.animate([{ opacity: 1 }, { opacity: end, offset: 0.55 }, { opacity: 0 }], { duration: dur, easing: 'linear', fill: 'forwards' });
+        hold = there.animate([{ opacity: 0 }, { opacity: 0 }], { duration: dur, fill: 'forwards' });
+        canvas.animate([{ opacity: 1 }, { opacity: end }], { duration: dur, easing: ease, fill: 'forwards' });
       } else {
         flight = globe.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(25%)', opacity: 0 }], { duration: dur, easing: ease, fill: 'forwards' });
       }
       await flight.finished.catch(() => {});
+      canvas.style.visibility = 'hidden'; // in the same frame as the hero's globe shows, never both at once
+      hold?.cancel();
       html.classList.remove('intro-landing');
       setDone(true);
     };
