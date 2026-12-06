@@ -1088,7 +1088,7 @@ body:has(.admin):not(:has(.adm-gate)) {
   --adm-active: #efe3c6; --adm-hover: #efe3c6; --focus: 0 0 0 2px #efe3c6;
 }
 body:has(.admin) { background: #1c1918 !important; background-image: none !important; color: #fff; }
-body:has(.admin) .header, body:has(.admin) .footer, body:has(.admin) .progress, body:has(.admin) .mnav { display: none; }
+body:has(.admin) .header, body:has(.admin) .footer, body:has(.admin) .progress, body:has(.admin) .mnav:not(.adm-mnav) { display: none; }
 .admin, .admin * { font-family: var(--font); }
 .admin { color: #fff; font-weight: 300; background: radial-gradient(50% 60% at 85% 10%, rgba(240, 174, 92, .12), transparent 70%), #1c1918 !important; }
 .admin h1, .admin h2, .admin h3, .admin strong { color: #fff; }
@@ -1284,35 +1284,23 @@ body:has(.adm-gate) { background: #0b0a0d !important; }
 .adm-message dd { margin: 0; color: var(--text-2); font-size: 14.5px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
 
 /* ---------- Phones: a menu button in the top bar opens a sheet with every section (replaces the bottom bar) ---------- */
-.adm-menu-btn, .adm-msheet { display: none; }
+.adm-menu-btn { display: none; }
+.mnav.adm-mnav { display: none; }
 @media (max-width: 960px) {
   .adm-dock { display: none !important; }
-  .admin .adm-menu-btn { display: grid; }
-  .admin .adm-menu-btn[aria-expanded='true'] { background: #efe3c6 !important; color: #1a1716 !important; border-color: #efe3c6 !important; }
   .adm-savebar, .adm-savebar.is-error { bottom: calc(16px + env(safe-area-inset-bottom)); }
   .admin { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
   html.adm-menu-open { overflow: hidden; }
-  .adm-msheet { position: fixed; inset: 0; z-index: 97; display: block; background: rgba(8, 7, 6, .6); visibility: hidden; opacity: 0; transition: opacity .25s ease, visibility 0s .4s; }
-  .adm-msheet.is-open { visibility: visible; opacity: 1; transition: opacity .25s ease, visibility 0s; }
-  .adm-msheet-panel { max-height: 100svh; overflow-y: auto; overscroll-behavior: contain; padding: calc(14px + env(safe-area-inset-top)) 16px 18px; background: #0d0b0a; color: #fff;
-    border-bottom: 1px solid rgba(239, 227, 198, .18); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .7); transform: translateY(-100%); transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
-  .adm-msheet.is-open .adm-msheet-panel { transform: none; }
   .admin .adm-topbar { justify-content: space-between; }
-  .adm-msheet-head { display: flex; margin-bottom: 10px; }
-  .adm-msheet .adm-msheet-close { width: 46px; min-height: 46px; padding: 0; justify-content: center; }
-  .adm-msheet nav { display: grid; }
-  .adm-msheet button, .adm-msheet a { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border: 0; background: transparent;
-    color: rgba(255, 255, 255, .85); font: 500 15px var(--font); text-align: left; text-decoration: none; cursor: pointer; transition: background-color .2s, color .2s; }
-  .adm-msheet :is(button, a) > :first-child { flex: none; }
-  .adm-msheet :is(button, a) > span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .adm-msheet small { color: rgba(255, 255, 255, .5); font-size: 13px; }
-  .adm-msheet button:hover, .adm-msheet a:hover { background: rgba(255, 255, 255, .06); color: #fff; }
-  .adm-msheet button[aria-current='page'] { background: #efe3c6; color: #1a1716; border-color: #efe3c6; }
-  .adm-msheet button[aria-current='page'] small { color: rgba(26, 23, 22, .6); }
-  .adm-msheet-more { display: grid; margin-top: 10px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .1); }
-  .adm-msheet-more > * { font-size: 14px; color: rgba(255, 255, 255, .7); }
+  /* The website's burger (globals.css): borderless, folding into a cross, kept above the sheet */
+  .admin .adm-menu-btn { position: relative; z-index: 99; display: grid; place-items: center; width: 44px; height: 44px; margin-left: -9px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; }
+  .mnav.adm-mnav { display: flex; z-index: 98; }
+  .adm-mnav .mnav__drop button { display: block; width: 100%; padding: 9px 0; border: 0; background: none; color: rgba(255, 255, 255, .72); font: inherit; font-size: 19px; letter-spacing: -.02em; text-align: left; cursor: pointer; transition: color .2s; }
+  .adm-mnav .mnav__drop button:hover, .adm-mnav .mnav__drop button[aria-current] { color: var(--cream); }
+  .adm-mnav .mnav__home { color: #fff; }
+  .adm-mnav .mnav__home[aria-current] { color: var(--cream); }
+  .adm-mnav .mnav__sign { border: 0; background: none; font: inherit; font-size: 18px; cursor: pointer; }
 }
-@media (max-width: 960px) and (prefers-reduced-motion: reduce) { .adm-msheet, .adm-msheet-panel { transition: none; } }
 
 /* autofill keeps the admin's text colour (globals.css holds off its background) */
 .admin input:-webkit-autofill, .admin textarea:-webkit-autofill { -webkit-text-fill-color: var(--ink); caret-color: var(--ink); }

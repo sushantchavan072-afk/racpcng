@@ -14,7 +14,7 @@ import MembersTab from './members';
 import InboxTab from './inbox';
 import { Field, api, whenSaved } from './shared';
 import { tidyDraft } from './tidy';
-import { Icon } from '../icons';
+import { Icon, Menu, Plus } from '../icons';
 
 /**
  * The club's admin page (/admin): events, team, gallery, reviews and club details, without code.
@@ -119,6 +119,45 @@ function StatusChip({ state }) {
 
 /* Phones: the main sections in a bar along the bottom. The current one rises into a cream circle that sits in a
    notch cut out of the bar, and both slide to whichever section is picked (CSS). Every section is in the menu too. */
+// Phones: the menu copies the website's (components/header.jsx MobileMenu): Overview, then three groups that open one at a time.
+// [title, [[label, section, sub-page]]]
+const MENU_GROUPS = [
+  ['Website', [['Events', 'events'], ['Team', 'team'], ['Gallery', 'gallery'], ['Reviews', 'reviews'], ['Club details', 'site']]],
+  ['People', [['Members', 'members', 'list'], ['Dues', 'members', 'dues'], ['Join requests', 'members', 'requests'], ['Inbox', 'inbox']]],
+  ['Money', [['Income and expenses', 'finance', 'sheet'], ['Avenue budgets', 'finance', 'budgets'], ['Reimbursements', 'finance', 'claims']]],
+];
+function AdminMenu({ open, tab, sub, go, close, signOut }) {
+  const isHere = ([, k, page]) => tab === k && (!page || sub[k] === page);
+  const here = MENU_GROUPS.findIndex(([, links]) => links.some(isHere));
+  const [picked, setPicked] = useState(null); // [tab, group] opened by hand
+  const group = picked?.[0] === tab ? picked[1] : here;
+  return (
+    <div className={`mnav adm-mnav${open ? ' is-open' : ''}`} id="adm-mnav" inert={!open} data-lenis-prevent>
+      <nav aria-label="Admin sections">
+        <button type="button" className="mnav__home" onClick={() => go('overview')} aria-current={tab === 'overview' ? 'page' : undefined}>Overview</button>
+        {MENU_GROUPS.map(([title, links], i) => (
+          <div key={title} className={`mnav__group${group === i ? ' is-open' : ''}`}>
+            <button type="button" aria-expanded={group === i} aria-controls={`adm-mnav-${i}`} onClick={() => setPicked([tab, group === i ? -1 : i])}>
+              {title}<Plus size={20} />
+            </button>
+            <div className="mnav__drop" id={`adm-mnav-${i}`}>
+              <ul>
+                {links.map((l) => (
+                  <li key={l[0]}><button type="button" onClick={() => go(l[1], l[2])} aria-current={isHere(l) ? 'page' : undefined}>{l[0]}</button></li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))}
+      </nav>
+      <div className="mnav__foot">
+        <a href="/" target="_blank" rel="noreferrer" className="mnav__sign" onClick={close}>View website ↗</a>
+        <button type="button" className="mnav__sign" onClick={signOut}>Sign out</button>
+      </div>
+    </div>
+  );
+}
+
 const BAR = ['overview', 'events', 'inbox', 'members', 'finance'].map((k) => SECTIONS.find((s) => s[0] === k));
 function TabBar({ tab, go }) {
   const at = BAR.findIndex(([k]) => k === tab);
@@ -421,7 +460,7 @@ export default function AdminApp() {
     document.documentElement.classList.add('adm-menu-open');
     return () => { removeEventListener('keydown', onKey); document.documentElement.classList.remove('adm-menu-open'); };
   }, [menuOpen]);
-  const pick = (run) => () => { setMenuOpen(false); run(); };
+  const pick = (run) => (...args) => { setMenuOpen(false); run(...args); };
   const [hue, setHue] = useState(0);
   // Hovering a menu item colours its words: the next club colour each time the pointer moves to another item.
   const hover = useRef({ item: null, n: 3 });
@@ -504,8 +543,8 @@ export default function AdminApp() {
         <div className="adm-panel">
         <header className="adm-topbar">
           {/* Phones: the menu button sits at the top left. */}
-          <button type="button" className="adm-round adm-menu-btn" aria-expanded={menuOpen} aria-controls="adm-msheet" aria-label={menuOpen ? 'Close the menu' : 'Open the menu'} onClick={() => setMenuOpen((o) => !o)}>
-            <Icon name={menuOpen ? 'x' : 'menu'} size={20} />
+          <button type="button" className="adm-menu-btn" aria-expanded={menuOpen} aria-controls="adm-mnav" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen((o) => !o)}>
+            <Menu />
           </button>
           <div className="adm-topbar-tools">
             <StatusChip state={state} />
@@ -545,28 +584,9 @@ export default function AdminApp() {
         </div>
       </div>
 
-      {/* Phones: the menu sheet, dropping from the top bar. Drawn at the page's top level so nothing can cover it. */}
+      {/* Phones: the website's menu sheet (globals.css .mnav), drawn at the page's top level so nothing can cover it. */}
       {client && createPortal(
-        <div className={`adm-msheet${menuOpen ? ' is-open' : ''}`} id="adm-msheet" inert={!menuOpen} onClick={(e) => { if (e.target === e.currentTarget) setMenuOpen(false); }}>
-          <div className="adm-msheet-panel">
-            <div className="adm-msheet-head">
-              <button type="button" className="adm-msheet-close" aria-label="Close the menu" onClick={() => setMenuOpen(false)}><Icon name="x" size={20} /></button>
-            </div>
-            <nav aria-label="Admin sections">
-              {SECTIONS.map(([k, label, , SectionIcon]) => (
-                <button key={k} type="button" aria-current={tab === k ? 'page' : undefined} onClick={pick(() => go(k))}>
-                  <SectionIcon size={18} /><span>{label}</span>{counts[k] !== undefined && <small>{counts[k]}</small>}
-                </button>
-              ))}
-            </nav>
-            <div className="adm-msheet-more">
-              <button type="button" onClick={pick(addEvent)}><Icon name="plus" size={18} /><span>New event</span></button>
-              <button type="button" onClick={pick(() => go('finance'))}><Icon name="credit-card" size={18} /><span>Income or expense</span></button>
-              <a href="/" target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}><Icon name="external-link" size={18} /><span>View website</span></a>
-              <button type="button" onClick={pick(signOut)}><Icon name="log-out" size={18} /><span>Sign out</span></button>
-            </div>
-          </div>
-        </div>,
+        <AdminMenu open={menuOpen} tab={tab} sub={{ finance: financePage, members: membersPage }} go={pick(go)} close={() => setMenuOpen(false)} signOut={pick(signOut)} />,
         document.body,
       )}
 

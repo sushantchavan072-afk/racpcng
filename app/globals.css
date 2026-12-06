@@ -105,9 +105,9 @@ html.menu-open { overflow: hidden; }
 .mnav .socials { margin-top: auto; }
 /* The three bars fold into a cross */
 .burger path { transform-origin: 13px 13px; transition: transform .45s var(--ease), opacity .25s ease; }
-.header__toggle[aria-expanded='true'] .burger path:nth-child(1) { transform: rotate(45deg) translateY(8px); }
-.header__toggle[aria-expanded='true'] .burger path:nth-child(2) { opacity: 0; transform: scaleX(0); }
-.header__toggle[aria-expanded='true'] .burger path:nth-child(3) { transform: rotate(-45deg) translateY(-8px); }
+:is(.header__toggle, .adm-menu-btn)[aria-expanded='true'] .burger path:nth-child(1) { transform: rotate(45deg) translateY(8px); }
+:is(.header__toggle, .adm-menu-btn)[aria-expanded='true'] .burger path:nth-child(2) { opacity: 0; transform: scaleX(0); }
+:is(.header__toggle, .adm-menu-btn)[aria-expanded='true'] .burger path:nth-child(3) { transform: rotate(-45deg) translateY(-8px); }
 @media (min-width: 900px) { .mnav { display: none; } }
 
 @media (min-width: 900px) {
