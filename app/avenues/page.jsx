@@ -13,7 +13,7 @@ export default function Avenues() {
         <nav className="index-list" aria-label="Avenues">
           {avenues.map((a) => (
             <Link key={a.slug} href={`/avenues/${a.slug}`}>
-              <h2><span className="index-list__icon"><Icon name={a.icon} size={36} /></span>{a.name}</h2>
+              <h2><span className="index-list__icon"><Icon name={a.icon} size={36} /></span><span>{a.name}</span></h2>
               <span className="index-list__meta"><small>{a.focus}</small><p>{a.text}</p></span>
               <span className="index-list__arrow"><ArrowUpRight size={34} /></span>
             </Link>

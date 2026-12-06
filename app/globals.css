@@ -539,7 +539,8 @@ body:has(.page-hero--cream, .page-hero--paper) .header:not(.header--compact):not
 .index-list small { color: var(--cream); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .24em; }
 .index-list p { color: rgba(255, 255, 255, .7); font-size: 17px; max-width: 520px; }
 .index-list__arrow { justify-self: end; display: block; transition: transform .5s var(--ease); }
-.index-list__icon { display: inline-block; margin-right: .35em; vertical-align: .08em; color: var(--cream); transition: color .4s var(--ease); }
+.index-list h2 { display: flex; align-items: flex-start; gap: .3em; } /* a wrapped name lines up under its first letter, not under the icon */
+.index-list__icon { flex: none; margin-top: calc(.55em - 18px); line-height: 0; color: var(--cream); transition: color .4s var(--ease); }
 .index-list a:hover .index-list__icon { color: #9a6a32; }
 .index-list a:hover { background: var(--cream); color: var(--text); }
 .index-list a:hover small { color: #9a6a32; }
