@@ -495,7 +495,7 @@ export default function AdminApp() {
         <div className="adm-frame">
           <div className="adm-gatecard">
             <Link className="adm-gatecard-tile" href="/" aria-label="Back to the website">
-              <Image src="/images/logos/rotary-wheel.png" alt="" width={253} height={252} priority />
+              <Image src="/images/logos/club-crest-tile.png" alt="" width={192} height={192} priority />
             </Link>
             <h1>Sign In</h1>
             <p className="adm-gatecard-sub">Welcome back to the Admin Portal</p>

@@ -1203,9 +1203,9 @@ body:has(.adm-gate) { background: #0b0a0d !important; }
 .adm-frame { width: min(420px, 100%); display: grid; gap: 4px; animation: adm-card-in .7s cubic-bezier(.2, .8, .2, 1) both; } /* no cards: just the words and square controls on the sky */
 @keyframes adm-card-in { from { opacity: 0; transform: translateY(18px) scale(.98); } }
 .adm-gatecard { position: relative; display: grid; gap: 0; color: #fff; }
-.adm-gatecard-tile { position: relative; display: block; justify-self: start; width: 44px; height: 44px; margin-bottom: 40px; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.adm-gatecard-tile { position: relative; display: block; justify-self: start; width: 56px; height: 56px; margin-bottom: 40px; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
 .adm-gatecard-tile:hover { transform: translateY(-2px); }
-.adm-gatecard-tile img { width: 44px; height: 44px; }
+.adm-gatecard-tile img { width: 56px; height: 56px; border-radius: 12px; }
 .admin .adm-gatecard h1 { position: relative; margin: 0; color: #fff; font-size: clamp(2.1rem, 7vw, 2.5rem) !important; font-weight: 500 !important; letter-spacing: -.035em; line-height: 1.05; }
 .adm-gatecard-sub { position: relative; margin: 8px 0 28px; color: rgba(255, 255, 255, .55); font-size: 15px; }
 .adm-gate .adm-signin { display: grid; gap: 18px; }
