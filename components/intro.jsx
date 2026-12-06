@@ -6,8 +6,8 @@ import Globe from './globe';
 
 /**
  * The opening, once per visit: the club's name types itself out (with quiet key clicks), then "Stellar Pursuit"
- * rises letter by letter as it comes forward in 3D with a soft chime; stars drift in out of deep space and the globe rises as a horizon, Pune glowing on it; the stars rush past with a bang
- * (a tilted shockwave ring), and the camera moves through the words onto the site.
+ * rises letter by letter as it comes forward in 3D with a soft chime; stars drift in out of deep space and the globe rises as a horizon, Pune glowing on it; the sky collapses into one point
+ * and goes supernova (a lens flare and light-speed rays), and the camera moves through the words onto the site.
  * Skipped for reduced motion, the Admin Portal and automated browsers (see INTRO_SCRIPT in app/layout.jsx).
  * Sounds are made in the browser (Web Audio). Browsers keep a page silent until the visitor first taps or
  * presses a key, so the sound starts from that moment (or from the sound button).
@@ -85,6 +85,7 @@ function makeSfx() {
       const t = ac.currentTime;
       tone(t, 'sine', 110, 34, 0.8, 0.005, 1.2); // the boom
       burst(t, 'lowpass', 800, 0.7, 0.5, 0.003, 0.6); // its body
+      burst(t, 'highpass', 4200, 0.8, 0.14, 0.01, 1.1).frequency.exponentialRampToValueAtTime(500, t + 1.1); // the rays rushing out
       [1318.5, 1760, 2637].forEach((hz, i) => tone(t + 0.08 + i * 0.07, 'sine', hz, hz, 0.05, 0.01, 1.5)); // starlight after it
     },
   };
@@ -179,22 +180,40 @@ export default function Intro() {
           { duration: 2000, delay: rand(0, 900), easing: 'cubic-bezier(.2, .6, .3, 1)', fill: 'both' });
         return { el, glow, z };
       });
-      // ...and home rises into view: a horizon of the globe, Pune glowing near its rim.
+      // ...and home rises into view: a horizon of the globe below the words, Pune glowing near its rim.
       q('.intro__globe').animate([{ opacity: 0, transform: 'translateY(60px) scale(.94)' }, { opacity: 1, transform: 'none' }],
         { duration: 2400, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'forwards' });
-      fx?.rise(2.4);
-      await wait(2400);
+      fx?.rise(3);
+      await wait(2350);
       if (!alive) return;
-      // ...then rush past the camera: bang. The shockwave is a disc tilted in space, like a planet's ring.
-      stars.forEach(({ el, glow, z }) => el.animate([{ opacity: glow, transform: `translateZ(${z}px)` }, { opacity: 0, transform: 'translateZ(700px)' }],
-        { duration: 420, easing: 'cubic-bezier(.6, 0, .9, .5)', fill: 'forwards' }));
-      await wait(260);
+      // ...then the whole sky collapses into one point behind the words (the title is pulled in a little)...
+      const field = q('.intro__stars');
+      const cx = field.clientWidth / 2;
+      const cy = field.clientHeight / 2;
+      stars.forEach(({ el, glow, z }) => el.animate([{ opacity: glow, transform: `translateZ(${z}px)` },
+        { opacity: 1, transform: `translate(${cx - el.offsetLeft}px, ${cy - el.offsetTop}px) translateZ(${z}px) scale(.4)` }],
+      { duration: 650, easing: 'cubic-bezier(.7, 0, .9, .4)', fill: 'forwards' }));
+      theme.animate([{ transform: 'none' }, { transform: 'scale(.965)' }], { duration: 650, easing: 'cubic-bezier(.7, 0, .9, .4)', fill: 'forwards' });
+      q('.intro__core').animate([{ opacity: 0, transform: 'scale(0)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 300, delay: 380, easing: 'ease-in', fill: 'forwards' });
+      await wait(680);
       if (!alive) return;
+      // ...and goes supernova: the point blooms into light, a lens flare streaks across, rays race outward
+      // at light speed, and the title punches forward. (Light-speed rays after 21st.dev's Light Speed / Warp Tunnel.)
       fx?.bang();
-      theme.animate([{ transform: 'translateZ(90px)' }, { transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.16, 1, .3, 1)' });
-      q('.intro__flash').animate([{ opacity: 0 }, { opacity: 0.7, offset: 0.15 }, { opacity: 0 }], { duration: 900, easing: 'ease-out' });
-      q('.intro__ring').animate([{ transform: 'translate(-50%, -50%) rotateX(74deg) scale(0)', opacity: 0.9 }, { transform: 'translate(-50%, -50%) rotateX(74deg) scale(1)', opacity: 0 }],
-        { duration: 1300, easing: 'cubic-bezier(.1, .8, .3, 1)' });
+      stars.forEach(({ el }) => el.getAnimations().forEach((x) => x.cancel()));
+      q('.intro__core').animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(2.6)' }], { duration: 380, easing: 'ease-out', fill: 'forwards' });
+      q('.intro__bloom').animate([{ opacity: 0, transform: 'scale(.02)' }, { opacity: 0.95, transform: 'scale(.55)', offset: 0.18 }, { opacity: 0, transform: 'scale(1)' }],
+        { duration: 1400, easing: 'cubic-bezier(.1, .7, .3, 1)' });
+      q('.intro__flare').animate([{ opacity: 1, transform: 'scaleX(0)' }, { opacity: 1, transform: 'scaleX(1)', offset: 0.22 }, { opacity: 0, transform: 'scaleX(1.15) scaleY(.3)' }],
+        { duration: 1200, easing: 'cubic-bezier(.16, 1, .3, 1)' });
+      root.querySelectorAll('.intro__rays i').forEach((el, i, all) => {
+        const a = (i / all.length) * 360 + rand(-4, 4);
+        el.style.height = `${rand(1, 2.4)}px`;
+        el.animate([{ opacity: 1, transform: `rotate(${a}deg) translateX(1vmax) scaleX(.05)` }, { opacity: 0, transform: `rotate(${a}deg) translateX(${rand(55, 80)}vmax) scaleX(1)` }],
+          { duration: rand(800, 1200), delay: rand(0, 90), easing: 'cubic-bezier(.2, .7, .3, 1)', fill: 'backwards' });
+      });
+      theme.animate([{ transform: 'scale(.965) translateZ(140px)' }, { transform: 'none' }], { duration: 1000, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'forwards' });
+      q('.intro__globe').animate([{ transform: 'translateY(14px)' }, { transform: 'none' }], { duration: 1000, easing: 'cubic-bezier(.16, 1, .3, 1)', composite: 'add' });
       await wait(900);
       finish(false);
     })();
@@ -220,8 +239,10 @@ export default function Intro() {
       <Globe className="intro__globe" id="pune-intro" lift={1.05} />
       <div className="intro__stage" aria-hidden="true">
         <div className="intro__stars">{Array.from({ length: 34 }, (_, i) => <i key={i} />)}</div>
-        <span className="intro__flash" />
-        <span className="intro__ring" />
+        <span className="intro__flare" />
+        <div className="intro__rays">{Array.from({ length: 44 }, (_, i) => <i key={i} />)}</div>
+        <span className="intro__bloom" />
+        <span className="intro__core" />
         <div className="intro__name"><span className="intro__line"><span className="intro__typed" /><span className="intro__caret" /></span></div>
         <div className="intro__theme">
           {THEME.map((w) => <span key={w} className="intro__word">{[...w].map((c, i) => <b key={i}>{c}</b>)}</span>)}

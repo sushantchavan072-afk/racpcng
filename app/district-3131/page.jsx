@@ -11,8 +11,10 @@ export default function District() {
       </PageHero>
       <Stats stats={district.stats} photo="hero.jpg" />
       <Section tone="light" eyebrow="About the district" title="Pune and Raigad, as one">
-        <div className="prose narrow">{district.about.map((p) => <p key={p}>{p}</p>)}</div>
-        <dl className="facts facts--light">{district.facts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+        <div className="prose-aside">
+          <div className="prose narrow">{district.about.map((p) => <p key={p}>{p}</p>)}</div>
+          <dl className="facts facts--light">{district.facts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+        </div>
       </Section>
       <Section eyebrow="What the district does" title="Greater than any one club"><Cards items={district.roles.map((r) => ({ title: r.title, body: r.body }))} /></Section>
       <Section tone="light" eyebrow="Leadership" title="Those who lead us this year">
