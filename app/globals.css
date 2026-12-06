@@ -24,9 +24,6 @@ em { font-style: normal; color: var(--cream); }
 /* No blue boxes: no tap flash on phones, no focus ring after a mouse click (keyboard users keep theirs),
    no text selection on controls when double-clicked, and the site's own selection colour elsewhere */
 html { -webkit-tap-highlight-color: transparent; }
-/* The club's cursor, a gold-edged arrow, everywhere on the site; fields you type in keep the text caret. */
-*, *::before, *::after { cursor: url('/cursors/arrow.svg') 2 2, auto !important; }
-:is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='button'], [type='submit'], [type='file'], [type='color']), textarea, [contenteditable='true']) { cursor: text !important; }
 :focus:not(:focus-visible) { outline: none; }
 summary, button, .btn, .link-arrow, .header__side a, .faces, .socials a { -webkit-user-select: none; user-select: none; }
 ::selection { background: var(--cream); color: var(--text); }

@@ -8,7 +8,7 @@ export const generateStaticParams = () => posts.map((p) => ({ slug: p.slug }));
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const p = posts.find((x) => x.slug === slug);
-  return { title: p?.title, description: p?.excerpt };
+  return { title: p?.title, description: p?.excerpt, openGraph: { type: 'article', publishedTime: p?.date, url: './', siteName: 'Rotaract Club of Pune Camp Next Gen', locale: 'en_IN' } };
 }
 
 export default async function Post({ params }) {

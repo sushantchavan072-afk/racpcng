@@ -11,20 +11,42 @@ import PageTransitions from '../components/page-transitions';
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: club.name, template: `%s | ${club.name}` },
-  description: `${club.name}: a distinguished circle of young leaders in Pune, devoted to service and to one another. ${club.district}, sponsored by the ${club.sponsor}.`,
-  openGraph: { siteName: club.name, type: 'website' },
+  description: `${club.name} (RACPCNG): a distinguished circle of young leaders in Pune, devoted to service and to one another. ${club.district}, sponsored by the ${club.sponsor}.`,
+  applicationName: club.name,
+  keywords: ['RACPCNG', 'Rotaract Club of Pune Camp Next Gen', 'Rotaract Pune', 'Rotaract Pune Camp', 'Rotaract club in Pune', 'Rotaract District 3131',
+    'Rotary Club of Pune Camp', 'Rotaract', 'Rotary', 'volunteering in Pune', 'community service Pune', 'youth leadership Pune'],
+  alternates: { canonical: './' }, // each page names its own address as the original
+  openGraph: { siteName: club.name, type: 'website', locale: 'en_IN', url: './' },
+  twitter: { card: 'summary_large_image' },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
+  category: 'nonprofit',
+  // Google Search Console: paste the code from its "HTML tag" method into GOOGLE_SITE_VERIFICATION on Vercel.
+  ...(process.env.GOOGLE_SITE_VERIFICATION && { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }),
 };
 
 export const viewport = { themeColor: '#1c1918' };
 
+// What Google reads about the club: the organisation, and the website's name for search results.
 const orgJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: club.name,
-  url: SITE_URL,
-  email: club.email,
-  sameAs: Object.values(club.social).filter(Boolean),
-  parentOrganization: { '@type': 'Organization', name: 'Rotary International' },
+  '@graph': [
+    {
+      '@type': 'NGO',
+      '@id': `${SITE_URL}/#club`,
+      name: club.name,
+      alternateName: ['RACPCNG', club.shortName],
+      url: SITE_URL,
+      logo: `${SITE_URL}/images/logos/club-crest.png`,
+      email: club.email,
+      description: club.intro,
+      address: { '@type': 'PostalAddress', addressLocality: 'Pune', addressRegion: 'Maharashtra', addressCountry: 'IN' },
+      areaServed: { '@type': 'City', name: 'Pune' },
+      sameAs: Object.values(club.social).filter(Boolean),
+      memberOf: { '@type': 'Organization', name: club.district },
+      parentOrganization: { '@type': 'Organization', name: club.sponsor, parentOrganization: { '@type': 'Organization', name: 'Rotary International', url: 'https://www.rotary.org' } },
+    },
+    { '@type': 'WebSite', '@id': `${SITE_URL}/#site`, name: club.name, alternateName: 'RACPCNG', url: SITE_URL, inLanguage: 'en-IN', publisher: { '@id': `${SITE_URL}/#club` } },
+  ],
 };
 
 // Runs before the page is drawn: decides whether the opening plays (once per visit; never for reduced motion, the

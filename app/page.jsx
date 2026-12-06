@@ -8,7 +8,7 @@ import Globe from '../components/globe';
 
 export const metadata = {
   title: { absolute: `${club.name} | An invitation to serve, beautifully` },
-  description: `${club.name} is a circle of students and young professionals in Pune who serve the city through Rotaract. ${club.district}.`,
+  description: `${club.name} (RACPCNG) is a Rotaract club in Pune: students and young professionals who serve the city, lead and grow together. ${club.district}, sponsored by the ${club.sponsor}.`,
 };
 export const revalidate = 3600; // re-check hourly so past events leave the Upcoming list
 

@@ -51,11 +51,8 @@ export const club = {
 };
 
 /** The public address of the site, for sitemap, share links and structured data. */
-export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL
-  || (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`)
-  || 'http://localhost:3000'
-).replace(/\/$/, '');
+// Always the live address (never a preview's or localhost), so search engines see one canonical site.
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://racpcng.vercel.app').replace(/\/$/, '');
 
 /** Optional form backend (Formspree, Getform, Google Apps Script). When set, forms POST here instead of opening email. */
 export const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT || '';
