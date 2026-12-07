@@ -1,6 +1,6 @@
 # Rotaract Club of Pune Camp Next Gen — website
 
-Built with Next.js, the same stack as the Khopoli club site.
+Built with Next.js.
 
 - **Voice:** refined and warm, never exclusive (membership stays open to anyone 18+). Accent words are set upright in cream; labels in spaced capitals. No italics anywhere.
 - **Design:** dark, warm, editorial: a full-bleed photo hero with a light headline, three even highlight tiles (quote, video, who we are) and an "Upcoming" event list with date tiles. Font: Manrope.
@@ -33,7 +33,7 @@ npm run build    # production build
 
 ## Pages
 
-Same page structure as the Khopoli club site, in this site's own dark, warm design. Each page has its own layout (statement heroes, an editorial avenue index, a magazine journal, a bento gallery, a step timeline and more), all built from the same palette and type. "Join us" appears on the home page only.
+In this site's own dark, warm design. Each page has its own layout (statement heroes, an editorial avenue index, a magazine journal, a bento gallery, a step timeline and more), all built from the same palette and type. "Join us" appears on the home page only.
 
 | URL | Page |
 |---|---|
@@ -50,9 +50,7 @@ Same page structure as the Khopoli club site, in this site's own dark, warm desi
 
 ## Admin Portal (`/admin`)
 
-Ported from the Khopoli site, in this site's ink-and-cream design. After signing in with `ADMIN_PASSWORD`, the board edits events (with the Instagram link), the team, gallery, reviews and club details (the files in `data/content/`), keeps the finance sheet and budgets, sees membership requests from the Join page, reads everything sent from the site's other forms in the **Inbox** (contact, patronage, reviews, board applications, avenue sign-ups; encrypted in `data/private/messages.enc.json`), downloads either as CSV, and settles reimbursement claims sent from `/reimbursement`. Every save is one commit to this repository. The portal and `/reimbursement` are hidden from search engines.
-
-Not carried over from Khopoli: the AI assistant, analytics, a newsletter and blog pagination.
+Ink-and-cream design. After signing in with `ADMIN_PASSWORD`, the board edits events (with the Instagram link), the team, gallery, reviews and club details (the files in `data/content/`), keeps the finance sheet and budgets, sees membership requests from the Join page, reads everything sent from the site's other forms in the **Inbox** (contact, patronage, reviews, board applications, avenue sign-ups; encrypted in `data/private/messages.enc.json`), downloads either as CSV, and settles reimbursement claims sent from `/reimbursement`. Every save is one commit to this repository. The portal and `/reimbursement` are hidden from search engines.
 
 Also included: a custom right-click menu (`components/ui/context-menu.jsx`; text boxes and Shift + right-click keep the browser's own), a sitemap, robots file, icon, link-preview image and structured data; a hidden spam trap on every form; the site's own dropdowns in forms (no browser select menus); on computers, a header whose three page groups open as dropdowns while the mouse rests on them, plus a "Sign in" link to the Admin Portal, shrinking into a bar that stays at the top once you scroll; on phones, a menu button that opens every page in three dropdowns (and Sign in).
 
